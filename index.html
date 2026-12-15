@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#171310">
 <title>Reisekasse · Namibia & Botswana 2027</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Fraunces:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#171310;
@@ -615,10 +615,10 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
 
 
 <style id="professional-travel-layout">
-.home-welcome{padding:10px 4px 18px;color:var(--sand)}
+.home-welcome{padding:18px 17px 19px;margin:5px 0 17px;border-radius:19px;background:linear-gradient(115deg,rgba(18,36,28,.88),rgba(28,48,38,.72));border:1px solid rgba(255,255,255,.22);box-shadow:0 7px 22px rgba(0,0,0,.18);color:#fff}
 .home-kicker{font:600 10px 'IBM Plex Mono',monospace;letter-spacing:.18em;color:var(--gold);margin-bottom:10px}
-.home-welcome h2{font:600 31px/1.08 'Fraunces',Georgia,serif;margin:0 0 9px;text-shadow:0 2px 8px rgba(0,0,0,.4)}
-.home-welcome p{font-size:13px;line-height:1.5;color:rgba(239,227,200,.82);margin:0;max-width:290px}
+.home-welcome h2{font:600 39px/1.12 'Dancing Script','Fraunces',cursive;margin:0 0 8px;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.55);letter-spacing:.01em}
+.home-welcome p{font:500 14px/1.55 'Inter',Arial,sans-serif;color:rgba(255,255,255,.96);margin:0;max-width:310px;text-shadow:0 1px 3px rgba(0,0,0,.35)}
 .home-trip-card{display:block;width:100%;padding:0;text-align:left;border:1px solid rgba(255,255,255,.26);border-radius:22px;overflow:hidden;background:rgba(248,242,228,.97);color:#26372f;box-shadow:0 10px 28px rgba(0,0,0,.22);margin:0 0 22px}
 .home-trip-image{height:142px;position:relative;overflow:hidden;background:linear-gradient(120deg,#65745c,#b58a54)}
 .home-trip-image:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,26,20,.20),rgba(12,26,20,.02) 70%);pointer-events:none}
@@ -633,9 +633,9 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
 .home-trip-dest span{padding:0 4px;color:#b48a4d}
 .home-trip-link{display:flex;justify-content:space-between;align-items:center;margin-top:13px;padding-top:10px;border-top:1px solid #e8e1d4;color:#315a4b;font-size:13px;font-weight:700}
 .home-trip-link b{font-size:23px;line-height:14px}
-.home-section-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:21px 3px 10px;color:var(--sand)}
-.home-section-head h3{font:600 20px 'Fraunces',Georgia,serif;margin:0;text-shadow:0 2px 6px rgba(0,0,0,.35)}
-.home-section-head span,.home-section-head button{font:10px 'IBM Plex Mono',monospace;color:var(--sand-dim);background:none;border:0;padding:0}
+.home-section-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:21px 3px 10px;color:#fff}
+.home-section-head h3{font:600 20px 'Fraunces',Georgia,serif;margin:0;color:#fff;text-shadow:0 2px 7px rgba(0,0,0,.75)}
+.home-section-head span,.home-section-head button{font:10px 'IBM Plex Mono',monospace;color:#fff;text-shadow:0 1px 5px rgba(0,0,0,.75);background:none;border:0;padding:0}
 .home-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .home-shortcut{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;padding:14px;border:1px solid rgba(255,255,255,.7);border-radius:17px;background:rgba(250,246,236,.96);color:#294537;box-shadow:0 5px 16px rgba(0,0,0,.12);min-height:112px}
 .home-shortcut-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:12px;background:#e8eee7;font-size:19px}
@@ -1099,6 +1099,8 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
   }
   state.form = blankForm();
 
+  // Datenkompatibilität: bewusst dieselben Schlüssel und dieselbe Cloud-ID wie in der bisherigen App.
+  // Dadurch bleiben Ausgaben, Einstellungen, Checklisten, Packlisten und Reiseeinträge beim Designwechsel erhalten.
   // ---------- Storage ----------
   // Nutzt window.storage, wenn die App innerhalb von Claude läuft.
   // Läuft die App als eigenständige Datei (z.B. auf dem iPhone geöffnet
@@ -1301,7 +1303,7 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
     var packedDone=packed.filter(function(x){return x.confirmedBy && x.assignTo && (x.assignTo==='both' ? ['Dirk','Antje'].every(function(p){return x.confirmedBy.indexOf(p)!==-1;}) : x.assignTo==='dirk' ? x.confirmedBy.indexOf('Dirk')!==-1 : x.confirmedBy.indexOf('Antje')!==-1);}).length;
     var tripName=state.settings.tripName||'Namibia & Botswana 2027';
     var dateRange=new Date(start+'T00:00:00').toLocaleDateString('de-DE',{day:'2-digit',month:'short'})+' – '+new Date(end+'T00:00:00').toLocaleDateString('de-DE',{day:'2-digit',month:'short',year:'numeric'});
-    var html='<section class="home-welcome"><div class="home-kicker">DEIN REISEPLANER</div><h2>Dein nächstes<br>Abenteuer wartet.</h2><p>Alles für eure Reise – übersichtlich an einem Ort.</p></section>';
+    var html='<section class="home-welcome"><div class="home-kicker">DEIN REISEPLANER</div><h2>Hallo Antje &amp; Dirk</h2><p class="home-greeting-sub">Euer nächstes Abenteuer erwartet euch.</p></section>';
     html+='<button type="button" class="home-trip-card" data-tab="trip">';
     var heroPhoto=(typeof LODGE_PHOTOS!=='undefined' && LODGE_PHOTOS['Aloegrove Safari Lodge'])?LODGE_PHOTOS['Aloegrove Safari Lodge']:'';
     html+='<div class="home-trip-image">'+(heroPhoto?'<img src="'+heroPhoto+'" alt="Safari-Reiseziel" style="width:100%;height:100%;object-fit:cover;display:block">':'')+'<span class="home-trip-tag">NÄCHSTE REISE</span><span class="home-trip-days">'+status+' <small>Tage</small></span></div>';
@@ -2021,8 +2023,11 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
       ['emergency','🆘','Notfallkontakte','Wichtige Telefonnummern'],
       ['settings','⚙️','Einstellungen','Personen und App-Verwaltung']
     ];
+    (state.settings.customTabs||[]).forEach(function(t){
+      tools.push([t.key,t.emoji||'📌',t.label||'Eigene Liste','Eigene Einträge']);
+    });
     var html='<div class="home-welcome"><div class="home-kicker">ALLE FUNKTIONEN</div><h2>Mehr für<br>eure Reise.</h2><p>Alle weiteren Werkzeuge an einem Platz.</p></div><div class="more-tools-grid">';
-    tools.forEach(function(t){html+='<button type="button" class="more-tool" data-tab="'+t[0]+'"><span>'+t[1]+'</span><b>'+t[2]+'</b><small>'+t[3]+'</small><i>›</i></button>';});
+    tools.forEach(function(t){html+='<button type="button" class="more-tool" data-tab="'+escapeAttr(t[0])+'"><span>'+escapeAttr(t[1])+'</span><b>'+escapeAttr(t[2])+'</b><small>'+escapeAttr(t[3])+'</small><i>›</i></button>';});
     html+='</div>'; return html;
   }
 
@@ -2273,6 +2278,17 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
 
   // ---------- Events ----------
   function bindEvents(){
+    document.querySelectorAll('#main [data-tab]').forEach(function(btn){
+      btn.addEventListener('click',function(){
+        var target=btn.getAttribute('data-tab');
+        if(!target) return;
+        state.tab=target;
+        if(target==='form' && state.editingId===null) state.form=blankForm();
+        state.pendingDelete=null;
+        render();
+        scheduleNavHide();
+      });
+    });
     if(state.tab==='personal-antje' || state.tab==='personal-dirk'){
       var person=state.tab==='personal-antje'?'Antje':'Dirk';
       if(!state.settings.personalPackingLists) state.settings.personalPackingLists={Antje:[],Dirk:[]};
