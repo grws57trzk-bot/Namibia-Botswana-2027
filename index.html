@@ -1782,27 +1782,10 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
     var tripName = state.settings.tripName || 'Namibia & Botswana 2027';
     var editEntry = state.editingTripId ? state.settings.itineraryEntries.find(function(e){return e.id===state.editingTripId;}) : null;
     var html='<div class="section-title">Reiseplan</div><div class="trip-hero"><h2>🗺️ '+escapeAttr(tripName)+'</h2><div class="route">'+dayLabel(state.settings.tripStart)+' bis '+dayLabel(state.settings.tripEnd)+'</div></div>';
-    html+='<div class="section-title">Reisename</div><div class="card">';
-    html+='<div class="field"><label>Name der Reise</label><input id="trip-name-input" type="text" value="'+escapeAttr(tripName)+'" placeholder="z. B. Namibia & Botswana 2027"></div>';
-    html+='<button class="save-btn" id="trip-name-save">Reisename speichern</button></div>';
-    html+='<div class="section-title">Reisezeitraum</div><div class="card">';
-    html+='<div class="fuel-grid"><div class="field"><label>Von</label><input id="trip-range-start" type="date" value="'+state.settings.tripStart+'"></div><div class="field"><label>Bis</label><input id="trip-range-end" type="date" value="'+state.settings.tripEnd+'"></div></div>';
-    html+='<button class="save-btn" id="trip-range-save">Reisezeitraum speichern</button></div>';
-    if(typeof state.tripAddOpen==='undefined') state.tripAddOpen=false;
-    if(editEntry) state.tripAddOpen=true;
-    html+='<button type="button" id="trip-add-toggle" class="section-title" aria-expanded="'+(state.tripAddOpen?'true':'false')+'" style="width:100%;display:flex;align-items:center;justify-content:space-between;text-align:left;background:transparent;border:0;padding:12px 4px;cursor:pointer"><span>'+(editEntry?'Etappe bearbeiten':'Etappe hinzufügen')+'</span><span style="font-size:18px">'+(state.tripAddOpen?'▾':'▸')+'</span></button>';
-    if(state.tripAddOpen) html+='<div class="section-title">Weitere Etappe hinzufügen</div>';
-    if(state.tripAddOpen) html+='<div class="card">';
-    if(state.tripAddOpen) html+='<div class="fuel-grid"><div class="field"><label>Von</label><input id="trip-date" type="date" value="'+(editEntry?editEntry.date:state.settings.tripStart)+'"></div><div class="field"><label>Bis</label><input id="trip-date-end" type="date" value="'+(editEntry?(editEntry.dateEnd||editEntry.date):state.settings.tripStart)+'"></div></div>';
-    if(state.tripAddOpen) html+='<div class="field"><label>Art</label><select id="trip-type">'+['🏨 Lodge','🏕️ Camping','🚙 Fahrt','🦁 Aktivität','✈️ Flug','📍 Sonstiges'].map(function(o){return '<option '+(editEntry&&editEntry.type===o?'selected':'')+'>'+o+'</option>';}).join('')+'</select></div>';
-    if(state.tripAddOpen) html+='<div class="field"><label>Titel</label><input id="trip-title" type="text" value="'+(editEntry?escapeAttr(editEntry.title):'')+'" placeholder="z. B. Sunbirds Lodge Chobe"></div>';
-    if(state.tripAddOpen) html+='<div class="field"><label>Ort / Strecke</label><input id="trip-place" type="text" value="'+(editEntry?escapeAttr(editEntry.place||''):'')+'" placeholder="z. B. Kasane, Botswana"></div>';
-    if(state.tripAddOpen) html+='<div class="field"><label>Notiz</label><input id="trip-note" type="text" value="'+(editEntry?escapeAttr(editEntry.note||''):'')+'" placeholder="Check-in, Buchungsnummer, Aktivität …"></div>';
-    if(state.tripAddOpen) html+='<div class="field"><label>Bestätigung (Foto/Dokument, optional)</label><div class="receipt-box"><button type="button" class="receipt-btn" id="trip-confirm-btn">📎 Bestätigung hinzufügen</button><input id="trip-confirm-input" type="file" accept="image/*"><div id="trip-confirm-preview">'+(editEntry&&editEntry.confirmation?'<div style="position:relative;margin-top:10px;"><img src="'+editEntry.confirmation+'" style="width:100%;max-height:220px;object-fit:contain;border-radius:9px;display:block"></div>':'')+'</div></div></div>';
-    if(state.tripAddOpen) html+='<button class="save-btn" id="trip-save">'+(editEntry?'Änderung speichern':'Etappe speichern')+'</button>';
-    if(editEntry) html+=' <button class="save-btn" id="trip-edit-cancel" style="background:transparent;border:1px solid var(--border-strong);color:var(--sand-dim);margin-top:8px">Abbrechen</button>';
-    if(state.tripAddOpen) html+='</div>';
-    html+='<div class="section-title">Eure Route</div>';
+    // Die Reisedaten bleiben gespeichert und werden oben angezeigt. Die Bearbeitungsfelder
+    // werden auf dieser Seite ausgeblendet, damit hier nur die gebuchten Lodges erscheinen.
+    state.tripAddOpen=false;
+    html+='<div class="route-heading" style="display:flex;align-items:center;gap:12px;margin:26px 4px 17px;padding:0 0 12px;border-bottom:1px solid rgba(125,105,73,.28)"><span style="display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:13px;background:linear-gradient(145deg,#f4dfb6,#e8bd79);color:#67451f;font-size:19px;box-shadow:0 4px 12px rgba(90,65,35,.12)">⌁</span><span style="font-family:Fraunces,Georgia,serif;font-size:27px;font-weight:700;letter-spacing:.01em;color:#f8edda;text-shadow:0 2px 8px rgba(0,0,0,.28)">Eure Route</span></div>';
     var booked=entries.filter(function(e){return e.catalogKey && e.catalogKey.indexOf('aloegrove2027-lodge-')===0;});
     if(!booked.length) html+='<div class="empty">Noch keine Reiseetappen eingetragen.</div>';
     booked.forEach(function(e,i){
@@ -1822,7 +1805,6 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
       html+='<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px">';
       html+='<div style="min-width:0;flex:1"><div style="font-family:Fraunces,Georgia,serif;font-size:21px;line-height:1.2;font-weight:700;color:#244638">'+escapeAttr(e.title)+'</div>';
       html+='<div style="font-size:13px;color:#68776f;margin-top:5px">'+escapeAttr(e.place||'')+'</div></div>';
-      html+='<button type="button" class="del-btn" data-trip-edit="'+e.id+'" style="color:#a56c28;flex-shrink:0" aria-label="Etappe bearbeiten">✎</button>';
       html+='</div>';
       html+='<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:13px">';
       html+='<span style="display:inline-flex;align-items:center;gap:6px;padding:8px 11px;border-radius:30px;background:#f1eee5;color:#35483e;font-size:13px;font-weight:600">📅 '+dateText+'</span>';
