@@ -856,7 +856,7 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
   var CURRENCIES = ['EUR','NAD','BWP','USD'];
   var CUR_SYMBOL = { EUR:'€', NAD:'N$', BWP:'P', USD:'$' };
 
-  var PAYERS = ['Dirk & Antje', 'Sven'];
+  var PAYERS = ['Dirk', 'Antje', 'Sven'];
   var PACKING_TEMPLATE = [{"category": "Dokumente", "text": "Reisepass (mind. 6 Monate gültig, mind. 2 leere Seiten)"}, {"category": "Dokumente", "text": "Nationaler Führerschein + Internationaler Führerschein"}, {"category": "Dokumente", "text": "Kreditkarten (mind. 2)"}, {"category": "Dokumente", "text": "Bargeld USD sowie NAD/BWP"}, {"category": "Dokumente", "text": "Auslandskranken- und Rückholversicherung"}, {"category": "Dokumente", "text": "Mietwagenvertrag inkl. Notfallnummer"}, {"category": "Dokumente", "text": "Buchungsbestätigungen"}, {"category": "Dokumente", "text": "Flugtickets"}, {"category": "Dokumente", "text": "Impfpass"}, {"category": "Dokumente", "text": "Passfotos"}, {"category": "Dokumente", "text": "Kopien wichtiger Dokumente – Papier + Cloud"}, {"category": "Dokumente", "text": "Kontakte der deutschen Botschaften"}, {"category": "Reisemedizin", "text": "Malariaprophylaxe nach ärztlicher Rücksprache"}, {"category": "Reisemedizin", "text": "Mückenschutz mit hohem DEET-Anteil"}, {"category": "Reisemedizin", "text": "Moskitonetz"}, {"category": "Reisemedizin", "text": "Persönliche Medikamente + Rezeptkopie"}, {"category": "Reisemedizin", "text": "Schmerz-/Fiebermittel"}, {"category": "Reisemedizin", "text": "Durchfallmittel + Elektrolyte"}, {"category": "Reisemedizin", "text": "Mittel gegen Übelkeit"}, {"category": "Reisemedizin", "text": "Antihistaminikum"}, {"category": "Reisemedizin", "text": "Pflaster und Verbandsmaterial"}, {"category": "Reisemedizin", "text": "Desinfektionsmittel"}, {"category": "Reisemedizin", "text": "Pinzette, Schere, Zeckenzange"}, {"category": "Reisemedizin", "text": "Fieberthermometer"}, {"category": "Reisemedizin", "text": "Sonnencreme + Lippenpflege mit LSF"}, {"category": "Reisemedizin", "text": "Aftersun"}, {"category": "Reisemedizin", "text": "Desinfektionsgel"}, {"category": "Kleidung", "text": "Zwiebellook, atmungsaktiv und schnelltrocknend"}, {"category": "Kleidung", "text": "Neutrale Farben: khaki, oliv, braun"}, {"category": "Kleidung", "text": "Lange Hosen und Langarmshirts"}, {"category": "Kleidung", "text": "T-Shirts und kurze Hosen"}, {"category": "Kleidung", "text": "Fleecejacke/Softshell"}, {"category": "Kleidung", "text": "Leichte Regenjacke"}, {"category": "Kleidung", "text": "Mütze und Handschuhe"}, {"category": "Kleidung", "text": "Geschlossene Schuhe/Wanderschuhe"}, {"category": "Kleidung", "text": "Sandalen"}, {"category": "Kleidung", "text": "Hut/Cap + Sonnenbrille"}, {"category": "Kleidung", "text": "Buff/Halstuch"}, {"category": "Kleidung", "text": "Badesachen"}, {"category": "Kleidung", "text": "Unterwäsche und Socken"}, {"category": "Auto", "text": "Werkzeugset"}, {"category": "Auto", "text": "2 Ersatzreifen + Reifenpannenset"}, {"category": "Auto", "text": "Kompressor + Luftdruckmesser"}, {"category": "Auto", "text": "Wagenheber + Radmutternschlüssel testen"}, {"category": "Auto", "text": "Abschleppseil"}, {"category": "Auto", "text": "Starterkabel"}, {"category": "Auto", "text": "Ersatzsicherungen und Glühbirnen"}, {"category": "Auto", "text": "Panzertape/Kabelbinder"}, {"category": "Auto", "text": "Erste-Hilfe-Kasten"}, {"category": "Auto", "text": "Warndreieck + Warnweste"}, {"category": "Auto", "text": "Sandbleche"}, {"category": "Auto", "text": "Sprit- und Wasserkanister"}, {"category": "Auto", "text": "Motoröl + Kühlwasser"}, {"category": "Auto", "text": "Arbeitshandschuhe"}, {"category": "Auto", "text": "Plane/Persenning"}, {"category": "Auto", "text": "GPS/Offline-Karten"}, {"category": "Auto", "text": "Satellitentelefon/Notfunkgerät"}, {"category": "Auto", "text": "Stirnlampe + Batterien"}, {"category": "Auto", "text": "Powerbank + Autoladekabel"}, {"category": "Sonstiges", "text": "Fernglas"}, {"category": "Sonstiges", "text": "Kamera + Akkus/Speicherkarten"}, {"category": "Sonstiges", "text": "Steckdosenadapter Typ D/M"}, {"category": "Sonstiges", "text": "Kühlbox"}, {"category": "Sonstiges", "text": "Wasserfilter/Reinigungstabletten"}, {"category": "Sonstiges", "text": "Insektenspray"}, {"category": "Sonstiges", "text": "Schlafsack/Decke"}, {"category": "Sonstiges", "text": "Müllbeutel"}, {"category": "Sonstiges", "text": "Multitool"}, {"category": "Sonstiges", "text": "Feuchttücher + Toilettenpapier"}];
   var MALDIVES_TEMPLATE = [
     {category:'Dokumente', text:'Reisepass (mind. 6 Monate gültig)'},
@@ -1016,7 +1016,7 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
       tripStart: '2027-08-22',
       tripEnd: '2027-09-18',
       budgets: { EUR:0, NAD:0, BWP:0, USD:0 },
-      payers: ['Dirk & Antje','Sven'],
+      payers: ['Dirk','Antje','Sven'],
       vehicles: ['Fahrzeug 1','Fahrzeug 2'],
       fuelEntries: [],
       wildlifeEntries: [],
@@ -1085,7 +1085,26 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
       if(!Array.isArray(state.settings.hiddenTabs)) state.settings.hiddenTabs=[];
       if(!state.settings.customEntries || typeof state.settings.customEntries!=='object') state.settings.customEntries={};
       state.settings.budgets = Object.assign({EUR:0,NAD:0,BWP:0,USD:0}, state.settings.budgets || {});
-      if(!Array.isArray(state.settings.payers) || !state.settings.payers.length) state.settings.payers=['Dirk & Antje','Sven'];
+      if(!Array.isArray(state.settings.payers) || !state.settings.payers.length) state.settings.payers=['Dirk','Antje','Sven'];
+      // Alte gemeinsame Personenauswahl in zwei getrennte Personen aufteilen.
+      if(state.settings.payers.indexOf('Dirk & Antje')!==-1){
+        state.settings.payers = state.settings.payers.filter(function(p){return p!=='Dirk & Antje';});
+        if(state.settings.payers.indexOf('Dirk')===-1) state.settings.payers.unshift('Dirk');
+        if(state.settings.payers.indexOf('Antje')===-1) state.settings.payers.splice(1,0,'Antje');
+      }
+      function splitOldPackingPerson(arr){
+        if(!Array.isArray(arr)) return;
+        arr.forEach(function(item){
+          if(!Array.isArray(item.confirmedBy)) item.confirmedBy=[];
+          if(item.confirmedBy.indexOf('Dirk & Antje')!==-1){
+            item.confirmedBy = item.confirmedBy.filter(function(p){return p!=='Dirk & Antje';});
+            if(item.confirmedBy.indexOf('Dirk')===-1) item.confirmedBy.push('Dirk');
+            if(item.confirmedBy.indexOf('Antje')===-1) item.confirmedBy.push('Antje');
+          }
+        });
+      }
+      splitOldPackingPerson(state.settings.checklistEntries);
+      Object.keys(state.settings.packingLists || {}).forEach(function(k){splitOldPackingPerson(state.settings.packingLists[k]);});
       if(!Array.isArray(state.settings.fuelEntries)) state.settings.fuelEntries=[];
       if(!Array.isArray(state.settings.vehicles) || !state.settings.vehicles.length) state.settings.vehicles=['Fahrzeug 1','Fahrzeug 2'];
       if(!Array.isArray(state.settings.wildlifeEntries)) state.settings.wildlifeEntries=[];
