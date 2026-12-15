@@ -1752,18 +1752,30 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
     html+='<div class="section-title">Eure Route</div>';
     var booked=entries.filter(function(e){return e.catalogKey && e.catalogKey.indexOf('aloegrove2027-lodge-')===0;});
     if(!booked.length) html+='<div class="empty">Noch keine Reiseetappen eingetragen.</div>';
-    else html+='<div class="card">';
-    booked.forEach(function(e){
+    booked.forEach(function(e,i){
       var start=new Date(e.date+'T00:00:00');
       var end=new Date((e.dateEnd||e.date)+'T00:00:00');
       var nights=Math.max(1,Math.round((end-start)/86400000));
       var dateText=dayLabel(e.date)+' – '+dayLabel(e.dateEnd||e.date);
-      html+='<div style="display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--border)">';
-      if(e.photo) html+='<img src="'+e.photo+'" alt="'+escapeAttr(e.title)+'" loading="lazy" style="width:104px;height:82px;object-fit:cover;border-radius:10px;flex-shrink:0">';
-      html+='<div class="meta" style="min-width:0"><div class="desc">'+escapeAttr(e.title)+'</div><div class="sub">'+dateText+'<br>'+nights+' '+(nights===1?'Nacht':'Nächte')+' · '+escapeAttr(e.place||'')+'</div></div>';
-      html+='<button type="button" class="del-btn" data-trip-edit="'+e.id+'" style="color:var(--gold)" aria-label="Etappe bearbeiten">✎</button></div>';
+      html+='<article style="position:relative;margin:0 0 18px;border-radius:20px;overflow:hidden;background:rgba(255,255,255,.97);box-shadow:0 8px 24px rgba(20,35,28,.13);border:1px solid rgba(255,255,255,.8)">';
+      if(e.photo){
+        html+='<div style="height:190px;position:relative;overflow:hidden;background:#d9ded6">';
+        html+='<img src="'+e.photo+'" alt="'+escapeAttr(e.title)+'" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">';
+        html+='<div style="position:absolute;inset:auto 0 0;height:68px;background:linear-gradient(transparent,rgba(0,0,0,.42))"></div>';
+        html+='<span style="position:absolute;left:13px;top:13px;padding:6px 10px;border-radius:30px;background:rgba(20,35,28,.72);color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em">ETAPPE '+(i+1)+'</span>';
+        html+='</div>';
+      }
+      html+='<div style="padding:15px 16px 16px;color:#26382f">';
+      html+='<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px">';
+      html+='<div style="min-width:0;flex:1"><div style="font-family:Fraunces,Georgia,serif;font-size:21px;line-height:1.2;font-weight:700;color:#244638">'+escapeAttr(e.title)+'</div>';
+      html+='<div style="font-size:13px;color:#68776f;margin-top:5px">'+escapeAttr(e.place||'')+'</div></div>';
+      html+='<button type="button" class="del-btn" data-trip-edit="'+e.id+'" style="color:#a56c28;flex-shrink:0" aria-label="Etappe bearbeiten">✎</button>';
+      html+='</div>';
+      html+='<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:13px">';
+      html+='<span style="display:inline-flex;align-items:center;gap:6px;padding:8px 11px;border-radius:30px;background:#f1eee5;color:#35483e;font-size:13px;font-weight:600">📅 '+dateText+'</span>';
+      html+='<span style="display:inline-flex;align-items:center;gap:6px;padding:8px 11px;border-radius:30px;background:#e8eee8;color:#315b49;font-size:13px;font-weight:700">🌙 '+nights+' '+(nights===1?'Nacht':'Nächte')+'</span>';
+      html+='</div></div></article>';
     });
-    if(booked.length) html+='</div>';
     return html;
   }
 
@@ -2110,10 +2122,10 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
       html+='<div class="section-title">'+escapeAttr(cat)+' <span style="float:right">'+group.filter(function(x){return x.done;}).length+' von '+group.length+'</span></div>';
       html+='<div class="card list-transparent">';
       group.forEach(function(x){
-        html+='<div style="display:flex;align-items:center;gap:12px;padding:13px 4px;border-bottom:1px solid var(--border)">';
-        html+='<button type="button" data-personal-packed="'+x.id+'" aria-label="Als eingepackt markieren" style="width:28px;height:28px;flex-shrink:0;border:2px solid var(--green);border-radius:5px;background:'+(x.done?'var(--green)':'transparent')+';color:#fff;font-size:18px;line-height:1"> '+(x.done?'✓':'')+'</button>';
-        html+='<div style="flex:1;min-width:0;font-size:16px;'+(x.done?'text-decoration:line-through;opacity:.55;':'')+'">'+escapeAttr(x.text)+'</div>';
-        html+='<button type="button" data-personal-del="'+x.id+'" aria-label="Eintrag löschen" style="border:0;background:transparent;color:var(--sand-dim);font-size:21px;padding:5px 8px">⌫</button>';
+        html+='<div style="display:flex;align-items:center;gap:14px;padding:15px 13px;margin:0 0 9px;background:rgba(255,255,255,.97);border:1px solid rgba(47,82,67,.12);border-radius:13px;color:#24352e;box-shadow:0 3px 12px rgba(0,0,0,.06)">';
+        html+='<button type="button" data-personal-packed="'+x.id+'" aria-label="Als eingepackt markieren" style="width:30px;height:30px;flex-shrink:0;border:2px solid #315c4d;border-radius:5px;background:'+(x.done?'#315c4d':'#fff')+';color:#fff;font-size:20px;font-weight:700;line-height:1;display:flex;align-items:center;justify-content:center">'+(x.done?'✓':'')+'</button>';
+        html+='<div style="flex:1;min-width:0;font-size:17px;font-weight:600;color:#24352e;'+(x.done?'text-decoration:line-through;opacity:.55;':'')+'">'+escapeAttr(x.text)+'</div>';
+        html+='<button type="button" data-personal-del="'+x.id+'" aria-label="Eintrag löschen" style="border:0;background:transparent;color:#52645c;font-size:22px;padding:5px 8px">⌫</button>';
         html+='</div>';
       });
       html+='</div>';
