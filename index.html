@@ -846,6 +846,7 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
     { key:'einkaufe', label:'Einkäufe', hint:'Supermarkt & Vorräte', icon:'🛒' },
     { key:'nationalparks', label:'Nationalparks', hint:'Eintritt & Concession Fees', icon:'🎟️' },
     { key:'mietwagen', label:'Mietwagen', hint:'Miete, Versicherung, Permits', icon:'🚙' },
+    { key:'sattelefon', label:'Sat Telefon', hint:'Miete, Kauf & Gebühren für das Satellitentelefon', icon:'📡' },
     { key:'grenzgebuhren', label:'Grenzgebühren', hint:'Grenzübergänge Namibia/Botswana', icon:'💰' },
     { key:'souvenirs', label:'Souvenirs', hint:'Andenken & Geschenke', icon:'🎁' }
   ];
@@ -1099,9 +1100,20 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
     checkAccessGate();
     authSession = readAuthSession();
     state.loaded = true;
+
+    // Die gebuchten Lodges auch ohne aktive Cloud-Anmeldung lokal anzeigen.
+    // Nach dem Cloud-Laden wird derselbe Import erneut geprüft; vorhandene
+    // Einträge werden anhand Kategorie + Name nicht doppelt angelegt.
+    importAloegroveLodgesOnce();
     render();
+
     if(authSession){
-      loadCloudData().then(function(){ importAloegroveLodgesOnce(); checkAccessGate(); render(); startCloudSync(); });
+      loadCloudData().then(function(){
+        importAloegroveLodgesOnce();
+        checkAccessGate();
+        render();
+        startCloudSync();
+      });
     }
     var logoutButton = document.getElementById('auth-logout');
     if(logoutButton) logoutButton.addEventListener('click', signOut);
