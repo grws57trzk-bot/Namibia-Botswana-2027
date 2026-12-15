@@ -1483,7 +1483,7 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
     if(!Array.isArray(state.settings.checklistEntries)) state.settings.checklistEntries=[];
     var existing = state.settings.checklistEntries.find(function(c){return c.fromPacking===item.id;});
     if(existing){
-      existing.soloBy = item.soloBy || null;
+      existing.assignTo = item.assignTo || 'both';
       return;
     }
     state.settings.checklistEntries.push({
@@ -1492,7 +1492,7 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
       category: CHECKLIST_CAT_MAP[item.category] || 'Sonstiges',
       done: false,
       confirmedBy: [],
-      soloBy: item.soloBy || null,
+      assignTo: item.assignTo || 'both',
       fromPacking: item.id
     });
   }
@@ -1503,7 +1503,8 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
   }
 
   function updateChecklistSyncFor(item){
-    var allConfirmed = !!item.soloBy || PAYERS.every(function(p){return item.confirmedBy.indexOf(p)!==-1;});
+    var owners = item.assignTo==='dirk' ? ['Dirk'] : (item.assignTo==='antje' ? ['Antje'] : ['Dirk','Antje']);
+    var allConfirmed = owners.every(function(p){return item.confirmedBy.indexOf(p)!==-1;});
     if(allConfirmed) syncPackingItemToChecklist(item);
     else removePackingItemFromChecklist(item);
     return allConfirmed;
@@ -1514,117 +1515,64 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
     var listNames = Object.keys(state.settings.packingLists);
     var activeName = state.settings.activePackingList;
     var items = getActivePackingItems();
-    items.forEach(function(x){ if(!Array.isArray(x.confirmedBy)) x.confirmedBy=[]; });
-    var done=items.filter(function(x){return x.soloBy || PAYERS.every(function(p){return x.confirmedBy.indexOf(p)!==-1;});}).length;
-    var view = state.packView || 'alle';
+    items.forEach(function(x){
+      if(!Array.isArray(x.confirmedBy)) x.confirmedBy=[];
+      if(!x.assignTo) x.assignTo='both';
+      if(x.assignTo==='Dirk & Antje') x.assignTo='both';
+      if(x.assignTo==='Dirk') x.assignTo='dirk';
+      if(x.assignTo==='Antje') x.assignTo='antje';
+      if(x.assignTo==='both' && x.confirmedBy.indexOf('Dirk & Antje')!==-1){
+        x.confirmedBy=x.confirmedBy.filter(function(p){return p!=='Dirk & Antje';});
+        if(x.confirmedBy.indexOf('Dirk')===-1)x.confirmedBy.push('Dirk');
+        if(x.confirmedBy.indexOf('Antje')===-1)x.confirmedBy.push('Antje');
+      }
+    });
+    function responsible(x){return x.assignTo==='dirk'?['Dirk']:x.assignTo==='antje'?['Antje']:['Dirk','Antje'];}
+    function ready(x){return responsible(x).every(function(p){return x.confirmedBy.indexOf(p)!==-1;});}
+    var done=items.filter(ready).length;
     var html='<div class="section-title">Packlisten</div><div class="filters">';
     listNames.forEach(function(n){html+='<span class="chip'+(n===activeName?' active':'')+'" data-pack-list="'+escapeAttr(n)+'">'+escapeAttr(n)+'</span>';});
     html+='</div>';
     if(state.packNewListOpen){
-      html+='<div class="card"><div class="field"><label>Name der neuen Liste</label><input id="pack-new-list-name" placeholder="z. B. Skiurlaub 2027"></div><button class="save-btn" id="pack-new-list-save">Liste anlegen</button> <button class="save-btn" id="pack-new-list-cancel" style="background:transparent;border:1px solid var(--border-strong);color:var(--sand-dim);margin-top:8px">Abbrechen</button></div>';
-    } else {
-      html+='<div class="card" id="pack-new-list-toggle" style="cursor:pointer;text-align:center;color:var(--gold);font-size:13px">＋ Neue Packliste anlegen</div>';
-    }
-    html+='<div class="section-title">'+escapeAttr(activeName)+'</div><div class="trip-hero"><h2>🎒 '+escapeAttr(activeName)+'</h2><div class="route">'+done+' von '+items.length+' von allen bestätigt</div><div class="progress"><i style="width:'+(items.length?Math.round(done/items.length*100):0)+'%"></i></div></div>';
-    html+='<div class="section-title">Ansicht</div><div class="filters">';
-    html+='<span class="chip'+(view==='alle'?' active':'')+'" data-pack-view="alle">Alle</span>';
-    PAYERS.forEach(function(p){html+='<span class="chip'+(view===p?' active':'')+'" data-pack-view="'+escapeAttr(p)+'">'+escapeAttr(p)+'</span>';});
-    html+='</div>';
-    var existingCats = []; items.forEach(function(x){ if(existingCats.indexOf(x.category)===-1) existingCats.push(x.category); });
-    html+='<div class="section-title">Neuer Eintrag</div><div class="card"><div class="field"><label>Gegenstand</label><input id="pack-text" placeholder="Gegenstand hinzufügen"></div>';
-    html+='<div class="field"><label>Kategorie</label><input id="pack-cat" list="pack-cat-options" placeholder="z. B. Kleidung" value="'+(existingCats[0]?escapeAttr(existingCats[0]):'')+'"><datalist id="pack-cat-options">'+existingCats.map(function(c){return '<option value="'+escapeAttr(c)+'">';}).join('')+'</datalist></div>';
-    html+='<button class="save-btn" id="pack-add">Hinzufügen</button></div>';
+      html+='<div class="card"><div class="field"><label>Name der neuen Liste</label><input id="pack-new-list-name" placeholder="z. B. Safari 2027"></div><button class="save-btn" id="pack-new-list-save">Liste anlegen</button> <button class="save-btn" id="pack-new-list-cancel" style="background:transparent;border:1px solid var(--border-strong);color:var(--sand-dim);margin-top:8px">Abbrechen</button></div>';
+    } else html+='<div class="card" id="pack-new-list-toggle" style="cursor:pointer;text-align:center;color:var(--gold);font-size:13px">＋ Neue Packliste anlegen</div>';
+    html+='<div class="section-title">'+escapeAttr(activeName)+'</div><div class="trip-hero"><h2>🎒 '+escapeAttr(activeName)+'</h2><div class="route">'+done+' von '+items.length+' bereit für die Checkliste</div><div class="progress"><i style="width:'+(items.length?Math.round(done/items.length*100):0)+'%"></i></div></div>';
+    var existingCats=[];items.forEach(function(x){if(existingCats.indexOf(x.category)===-1)existingCats.push(x.category);});
+    html+='<div class="section-title">Neuer Eintrag</div><div class="card"><div class="field"><label>Gegenstand</label><input id="pack-text" placeholder="Gegenstand hinzufügen"></div><div class="field"><label>Kategorie</label><input id="pack-cat" list="pack-cat-options" placeholder="z. B. Kleidung" value="'+(existingCats[0]?escapeAttr(existingCats[0]):'')+'"><datalist id="pack-cat-options">'+existingCats.map(function(c){return '<option value="'+escapeAttr(c)+'">';}).join('')+'</datalist></div><button class="save-btn" id="pack-add">Hinzufügen</button></div>';
     existingCats.forEach(function(cat){
-      var list=items.filter(function(x){return x.category===cat;}); if(!list.length)return;
+      var list=items.filter(function(x){return x.category===cat;});if(!list.length)return;
       html+='<div class="section-title">'+escapeAttr(cat)+'</div><div class="card list-transparent">';
       list.forEach(function(x){
-        var confirmedCount = PAYERS.filter(function(p){return x.confirmedBy.indexOf(p)!==-1;}).length;
-        var isSolo = !!x.soloBy;
-        var light = isSolo ? 'green' : (confirmedCount===0 ? 'red' : (confirmedCount<PAYERS.length ? 'yellow' : 'green'));
-        var lightColor = light==='green' ? '#5fae6b' : (light==='yellow' ? '#e0b23c' : '#c15b4a');
-        html+='<div class="check-row '+(light==='green'?'done':'')+'" style="flex-direction:column;align-items:stretch;gap:8px">';
-        html+='<div style="display:flex;align-items:center;gap:10px">';
-        html+='<span style="width:12px;height:12px;border-radius:50%;background:'+lightColor+';flex-shrink:0;box-shadow:0 0 6px '+lightColor+'"></span>';
-        html+='<div class="check-text" style="flex:1">'+escapeAttr(x.text)+'</div>';
-        html+='<button class="del-btn" data-pack-del="'+x.id+'" style="position:static">✕</button>';
-        html+='</div>';
+        var people=responsible(x), complete=ready(x);
+        html+='<div class="check-row" style="flex-direction:column;align-items:stretch;gap:9px"><div style="display:flex;align-items:center;gap:10px"><span style="width:12px;height:12px;border-radius:50%;background:'+(complete?'#5fae6b':(x.confirmedBy.length?'#e0b23c':'#c15b4a'))+';flex-shrink:0"></span><div class="check-text" style="flex:1">'+escapeAttr(x.text)+'</div><button class="del-btn" data-pack-del="'+x.id+'" style="position:static">✕</button></div>';
+        html+='<div class="field" style="margin:0;padding-left:22px"><label>Wer packt diesen Gegenstand?</label><select data-pack-owner="'+x.id+'"><option value="both"'+(x.assignTo==='both'?' selected':'')+'>Dirk und Antje</option><option value="dirk"'+(x.assignTo==='dirk'?' selected':'')+'>Nur Dirk</option><option value="antje"'+(x.assignTo==='antje'?' selected':'')+'>Nur Antje</option></select></div>';
         html+='<div style="display:flex;gap:6px;flex-wrap:wrap;padding-left:22px">';
-        if(isSolo){
-          html+='<span class="chip confirm-chip active" style="cursor:default">👤 '+escapeAttr(x.soloBy)+' hat es allein erledigt</span>';
-          html+='<span class="chip" data-pack-alone="'+x.id+'" style="cursor:pointer;border-color:var(--gold);color:var(--gold)">Zurücknehmen</span>';
-        } else if(state.packAloneSelecting===x.id){
-          html+='<span style="width:100%;font-size:11.5px;color:var(--sand-dim)">Wer hat es allein erledigt?</span>';
-          PAYERS.forEach(function(p){
-            html+='<span class="chip" data-pack-alone-confirm="'+x.id+'" data-pack-alone-person="'+escapeAttr(p)+'" style="cursor:pointer;border-color:var(--gold);color:var(--gold)">'+escapeAttr(p)+'</span>';
-          });
-          html+='<span class="chip" data-pack-alone-cancel="'+x.id+'" style="cursor:pointer">Abbrechen</span>';
-        } else {
-          if(view==='alle'){
-            PAYERS.forEach(function(p){
-              var confirmed = x.confirmedBy.indexOf(p)!==-1;
-              html+='<span class="chip confirm-chip'+(confirmed?' active':'')+'" data-pack-confirm="'+x.id+'" data-pack-person="'+escapeAttr(p)+'" style="cursor:pointer">'+(confirmed?'✓ ':'○ ')+escapeAttr(p)+'</span>';
-            });
-          } else {
-            var myConfirmed = x.confirmedBy.indexOf(view)!==-1;
-            html+='<span class="chip confirm-chip'+(myConfirmed?' active':'')+'" data-pack-confirm="'+x.id+'" data-pack-person="'+escapeAttr(view)+'" style="cursor:pointer">'+(myConfirmed?'✓ Erledigt':'○ Erledigt')+'</span>';
-          }
-          html+='<span class="chip" data-pack-alone="'+x.id+'" style="cursor:pointer;border-color:var(--gold);color:var(--gold)">👤 Alleine erledigt</span>';
-        }
+        people.forEach(function(person){var checked=x.confirmedBy.indexOf(person)!==-1;html+='<span class="chip confirm-chip'+(checked?' active':'')+'" data-pack-confirm="'+x.id+'" data-pack-person="'+person+'" style="cursor:pointer">'+(checked?'✓ ':'○ ')+person+' – vorbereitet</span>';});
+        if(complete)html+='<span class="chip active" style="cursor:default">✓ In Checkliste übernommen</span>';
         html+='</div></div>';
       });
       html+='</div>';
     });
-    if(!items.length) html+='<div class="empty">Noch keine Einträge.</div>';
+    if(!items.length)html+='<div class="empty">Noch keine Einträge.</div>';
     return html;
   }
 
   function renderChecklist(){
     var items=state.settings.checklistEntries;
-    items.forEach(function(x){ if(!Array.isArray(x.confirmedBy)) x.confirmedBy = x.done ? PAYERS.slice() : []; });
-    var done=items.filter(function(x){return x.soloBy ? x.confirmedBy.indexOf(x.soloBy)!==-1 : PAYERS.every(function(p){return x.confirmedBy.indexOf(p)!==-1;});}).length;
-    var view = state.checkView || 'alle';
-    var html='<div class="section-title">Reise-Checkliste</div><div class="trip-hero"><h2>✅ Vorbereitung</h2><div class="route">'+done+' von '+items.length+' von allen bestätigt eingepackt</div><div class="progress"><i style="width:'+(items.length?Math.round(done/items.length*100):0)+'%"></i></div></div>';
-    html+='<div class="section-title">Ansicht</div><div class="filters">';
-    html+='<span class="chip'+(view==='alle'?' active':'')+'" data-check-view="alle">Alle</span>';
-    PAYERS.forEach(function(p){html+='<span class="chip'+(view===p?' active':'')+'" data-check-view="'+escapeAttr(p)+'">'+escapeAttr(p)+'</span>';});
-    html+='</div>';
-    var editEntry = state.editingChecklistId ? items.find(function(e){return e.id===state.editingChecklistId;}) : null;
-    html+='<div class="section-title">'+(editEntry?'Aufgabe bearbeiten':'Neue Aufgabe')+'</div><div class="card"><div class="fuel-grid"><div class="field"><label>Aufgabe</label><input id="check-text" type="text" placeholder="z. B. Reisepässe einpacken" value="'+(editEntry?escapeAttr(editEntry.text):'')+'"></div><div class="field"><label>Kategorie</label><select id="check-cat"><option'+(editEntry&&editEntry.category==='Dokumente'?' selected':'')+'>Dokumente</option><option'+(editEntry&&editEntry.category==='Gepäck'?' selected':'')+'>Gepäck</option><option'+(editEntry&&editEntry.category==='Gesundheit'?' selected':'')+'>Gesundheit</option><option'+(editEntry&&editEntry.category==='Schutz vor Wildtieren'?' selected':'')+'>Schutz vor Wildtieren</option><option'+(editEntry&&editEntry.category==='Technik'?' selected':'')+'>Technik</option><option'+(editEntry&&editEntry.category==='Fahrzeug'?' selected':'')+'>Fahrzeug</option><option'+(editEntry&&editEntry.category==='Buchungen'?' selected':'')+'>Buchungen</option><option'+(editEntry&&editEntry.category==='Sonstiges'?' selected':'')+'>Sonstiges</option></select></div></div><button class="save-btn" id="check-add">'+(editEntry?'Änderung speichern':'Aufgabe hinzufügen')+'</button>'+(editEntry?' <button class="save-btn" id="check-cancel" style="background:transparent;border:1px solid var(--border-strong);color:var(--sand-dim);margin-top:8px">Abbrechen</button>':'')+'</div>';
+    var done=items.filter(function(x){return !!x.done;}).length;
+    var html='<div class="section-title">Reise-Checkliste</div><div class="trip-hero"><h2>✅ Tatsächlich eingepackt</h2><div class="route">'+done+' von '+items.length+' eingepackt</div><div class="progress"><i style="width:'+(items.length?Math.round(done/items.length*100):0)+'%"></i></div></div>';
+    var editEntry=state.editingChecklistId?items.find(function(e){return e.id===state.editingChecklistId;}):null;
+    html+='<div class="section-title">'+(editEntry?'Aufgabe bearbeiten':'Neue Aufgabe')+'</div><div class="card"><div class="fuel-grid"><div class="field"><label>Aufgabe</label><input id="check-text" type="text" placeholder="z. B. Reisepässe einpacken" value="'+(editEntry?escapeAttr(editEntry.text):'')+'"></div><div class="field"><label>Kategorie</label><select id="check-cat"><option>Dokumente</option><option>Gepäck</option><option>Gesundheit</option><option>Schutz vor Wildtieren</option><option>Technik</option><option>Fahrzeug</option><option>Buchungen</option><option>Sonstiges</option></select></div></div><button class="save-btn" id="check-add">'+(editEntry?'Änderung speichern':'Aufgabe hinzufügen')+'</button>'+(editEntry?' <button class="save-btn" id="check-cancel" style="background:transparent;border:1px solid var(--border-strong);color:var(--sand-dim);margin-top:8px">Abbrechen</button>':'')+'</div>';
     var cats=['Dokumente','Buchungen','Gepäck','Gesundheit','Schutz vor Wildtieren','Technik','Fahrzeug','Sonstiges'];
     cats.forEach(function(cat){
-      var list=items.filter(function(x){return x.category===cat;}); if(!list.length)return;
+      var list=items.filter(function(x){return x.category===cat;});if(!list.length)return;
       html+='<div class="section-title">'+cat+'</div><div class="card list-transparent">';
       list.forEach(function(x){
-        var isSolo = !!x.soloBy;
-        var confirmedCount = PAYERS.filter(function(p){return x.confirmedBy.indexOf(p)!==-1;}).length;
-        var light = isSolo ? (x.confirmedBy.indexOf(x.soloBy)!==-1 ? 'green' : 'red') : (confirmedCount===0 ? 'red' : (confirmedCount<PAYERS.length ? 'yellow' : 'green'));
-        var lightColor = light==='green' ? '#5fae6b' : (light==='yellow' ? '#e0b23c' : '#c15b4a');
-        html+='<div class="check-row '+(light==='green'?'done':'')+'" style="flex-direction:column;align-items:stretch;gap:8px">';
-        html+='<div style="display:flex;align-items:center;gap:10px">';
-        html+='<span style="width:12px;height:12px;border-radius:50%;background:'+lightColor+';flex-shrink:0;box-shadow:0 0 6px '+lightColor+'"></span>';
-        html+='<div class="check-text" style="flex:1;'+(light==='green'?'text-decoration:line-through;opacity:.7':'')+'">'+escapeAttr(x.text)+(isSolo?' <span style="color:var(--gold-dim);font-size:11px">· '+escapeAttr(x.soloBy)+'</span>':'')+'</div>';
-        html+='<button class="del-btn" data-check-edit="'+x.id+'" style="position:static;color:var(--gold)">✎</button>';
-        html+='<button class="del-btn" data-check-del="'+x.id+'" style="position:static">✕</button>';
-        html+='</div>';
-        html+='<div style="display:flex;gap:6px;flex-wrap:wrap;padding-left:22px">';
-        if(isSolo){
-          var soloConfirmed = x.confirmedBy.indexOf(x.soloBy)!==-1;
-          html+='<span class="chip confirm-chip'+(soloConfirmed?' active':'')+'" data-check-confirm="'+x.id+'" data-check-person="'+escapeAttr(x.soloBy)+'" style="cursor:pointer">'+(soloConfirmed?'✓ ':'○ ')+escapeAttr(x.soloBy)+' hat es wirklich eingepackt</span>';
-        } else if(view==='alle'){
-          PAYERS.forEach(function(p){
-            var confirmed = x.confirmedBy.indexOf(p)!==-1;
-            html+='<span class="chip confirm-chip'+(confirmed?' active':'')+'" data-check-confirm="'+x.id+'" data-check-person="'+escapeAttr(p)+'" style="cursor:pointer">'+(confirmed?'✓ ':'○ ')+escapeAttr(p)+'</span>';
-          });
-        } else {
-          var myConfirmed = x.confirmedBy.indexOf(view)!==-1;
-          html+='<span class="chip confirm-chip'+(myConfirmed?' active':'')+'" data-check-confirm="'+x.id+'" data-check-person="'+escapeAttr(view)+'" style="cursor:pointer">'+(myConfirmed?'✓ Wirklich eingepackt':'○ Wirklich eingepackt')+'</span>';
-        }
-        if(!isSolo) html+='<span class="chip" data-check-alone="'+x.id+'" style="cursor:pointer;border-color:var(--gold);color:var(--gold)">👤 Alleine erledigt</span>';
-        html+='</div></div>';
+        html+='<div class="check-row '+(x.done?'done':'')+'" style="display:flex;align-items:center;gap:10px"><button class="chip confirm-chip'+(x.done?' active':'')+'" data-check-packed="'+x.id+'" style="cursor:pointer;flex-shrink:0">'+(x.done?'✓ Eingepackt':'○ Noch einzupacken')+'</button><div class="check-text" style="flex:1;'+(x.done?'text-decoration:line-through;opacity:.7':'')+'">'+escapeAttr(x.text)+'</div><button class="del-btn" data-check-edit="'+x.id+'" style="position:static;color:var(--gold)">✎</button><button class="del-btn" data-check-del="'+x.id+'" style="position:static">✕</button></div>';
       });
       html+='</div>';
     });
-    if(!items.length)html+='<div class="empty">Noch keine Aufgaben angelegt.</div>';
+    if(!items.length)html+='<div class="empty">Noch keine Gegenstände bereit. Bestätige sie zuerst in der Packliste.</div>';
     return html;
   }
 
@@ -2167,50 +2115,20 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
         state.packNewListOpen=false;
         persistSettings();render();showToast('Liste "'+name+'" angelegt');
       });
-      var pa=document.getElementById('pack-add'); if(pa)pa.addEventListener('click',function(){var t=document.getElementById('pack-text').value.trim();if(!t)return;var cat=document.getElementById('pack-cat').value.trim()||'Sonstiges';getActivePackingItems().push({id:Date.now(),text:t,category:cat,confirmedBy:[]});persistSettings();render();showToast('Eintrag hinzugefügt');});
-      document.querySelectorAll('[data-pack-view]').forEach(function(el){el.addEventListener('click',function(){state.packView=el.getAttribute('data-pack-view');render();});});
+      var pa=document.getElementById('pack-add'); if(pa)pa.addEventListener('click',function(){var t=document.getElementById('pack-text').value.trim();if(!t)return;var cat=document.getElementById('pack-cat').value.trim()||'Sonstiges';getActivePackingItems().push({id:Date.now(),text:t,category:cat,assignTo:'both',confirmedBy:[]});persistSettings();render();showToast('Eintrag hinzugefügt');});
+      document.querySelectorAll('[data-pack-owner]').forEach(function(el){el.addEventListener('change',function(){
+        var x=getActivePackingItems().find(function(i){return i.id===Number(el.getAttribute('data-pack-owner'));});
+        if(!x)return;x.assignTo=el.value;x.confirmedBy=[];
+        updateChecklistSyncFor(x);persistSettings();render();
+        showToast('Zuständigkeit geändert: '+x.text);
+      });});
       document.querySelectorAll('[data-pack-confirm]').forEach(function(el){el.addEventListener('click',function(){
-        var id=Number(el.getAttribute('data-pack-confirm'));
-        var person=el.getAttribute('data-pack-person');
-        var x=getActivePackingItems().find(function(i){return i.id===id;});
-        if(!x) return;
-        if(!Array.isArray(x.confirmedBy)) x.confirmedBy=[];
-        var idx=x.confirmedBy.indexOf(person);
-        if(idx===-1) x.confirmedBy.push(person); else x.confirmedBy.splice(idx,1);
-        var allConfirmed = updateChecklistSyncFor(x);
-        persistSettings();render();
-        showToast(allConfirmed ? ('✅ Von allen bestätigt: '+x.text+' · in Checkliste übernommen') : ('Bestätigung zurückgenommen: '+x.text));
-      });});
-      document.querySelectorAll('[data-pack-alone]').forEach(function(el){el.addEventListener('click',function(){
-        var id=Number(el.getAttribute('data-pack-alone'));
-        var x=getActivePackingItems().find(function(i){return i.id===id;});
-        if(!x) return;
-        if(x.soloBy){
-          x.soloBy=null;
-          x.confirmedBy=[];
-          updateChecklistSyncFor(x);
-          persistSettings();render();
-          showToast('Zurückgenommen: '+x.text);
-        } else {
-          state.packAloneSelecting = id;
-          render();
-        }
-      });});
-      document.querySelectorAll('[data-pack-alone-cancel]').forEach(function(el){el.addEventListener('click',function(){
-        state.packAloneSelecting = null;
-        render();
-      });});
-      document.querySelectorAll('[data-pack-alone-confirm]').forEach(function(el){el.addEventListener('click',function(){
-        var id=Number(el.getAttribute('data-pack-alone-confirm'));
-        var person=el.getAttribute('data-pack-alone-person');
-        var x=getActivePackingItems().find(function(i){return i.id===id;});
-        if(!x) return;
-        x.soloBy = person;
-        x.confirmedBy = [person];
-        state.packAloneSelecting = null;
-        updateChecklistSyncFor(x);
-        persistSettings();render();
-        showToast('✅ '+person+' hat es allein erledigt: '+x.text+' · in Checkliste übernommen');
+        var x=getActivePackingItems().find(function(i){return i.id===Number(el.getAttribute('data-pack-confirm'));});
+        if(!x)return;if(!Array.isArray(x.confirmedBy))x.confirmedBy=[];
+        var person=el.getAttribute('data-pack-person'),idx=x.confirmedBy.indexOf(person);
+        if(idx<0)x.confirmedBy.push(person);else x.confirmedBy.splice(idx,1);
+        var ready=updateChecklistSyncFor(x);persistSettings();render();
+        showToast(ready?'✓ Zuständigkeit bestätigt – in Checkliste übernommen':'Bestätigung gespeichert');
       });});
       document.querySelectorAll('[data-pack-del]').forEach(function(b){b.addEventListener('click',function(){if(confirm('Eintrag löschen?')){var id=Number(b.getAttribute('data-pack-del'));var items=getActivePackingItems();var idx=items.findIndex(function(i){return i.id===id;});if(idx!==-1)items.splice(idx,1);if(Array.isArray(state.settings.checklistEntries))state.settings.checklistEntries=state.settings.checklistEntries.filter(function(c){return c.fromPacking!==id;});persistSettings();render();}});});
     }
@@ -2236,28 +2154,11 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
         render();
       });});
       document.querySelectorAll('[data-check-view]').forEach(function(el){el.addEventListener('click',function(){state.checkView=el.getAttribute('data-check-view');render();});});
-      document.querySelectorAll('[data-check-confirm]').forEach(function(el){el.addEventListener('click',function(){
-        var id=Number(el.getAttribute('data-check-confirm'));
-        var person=el.getAttribute('data-check-person');
+      document.querySelectorAll('[data-check-packed]').forEach(function(el){el.addEventListener('click',function(){
+        var id=Number(el.getAttribute('data-check-packed'));
         var x=state.settings.checklistEntries.find(function(i){return i.id===id;});
-        if(!x) return;
-        if(!Array.isArray(x.confirmedBy)) x.confirmedBy=[];
-        var idx=x.confirmedBy.indexOf(person);
-        if(idx===-1) x.confirmedBy.push(person); else x.confirmedBy.splice(idx,1);
-        x.done = x.soloBy ? x.confirmedBy.indexOf(x.soloBy)!==-1 : PAYERS.every(function(p){return x.confirmedBy.indexOf(p)!==-1;});
-        persistSettings();render();
-        showToast(x.done ? ('✅ Eingepackt bestätigt: '+x.text) : ('Bestätigung zurückgenommen: '+x.text));
-      });});
-      document.querySelectorAll('[data-check-alone]').forEach(function(el){el.addEventListener('click',function(){
-        var id=Number(el.getAttribute('data-check-alone'));
-        var x=state.settings.checklistEntries.find(function(i){return i.id===id;});
-        if(!x) return;
-        if(!Array.isArray(x.confirmedBy)) x.confirmedBy=[];
-        var isFullyConfirmed = PAYERS.every(function(p){return x.confirmedBy.indexOf(p)!==-1;});
-        x.confirmedBy = isFullyConfirmed ? [] : PAYERS.slice();
-        x.done = !isFullyConfirmed;
-        persistSettings();render();
-        showToast(isFullyConfirmed ? ('Zurückgenommen: '+x.text) : ('✅ Alleine erledigt: '+x.text));
+        if(!x)return;x.done=!x.done;persistSettings();render();
+        showToast(x.done?'✓ Wirklich eingepackt: '+x.text:'Eintrag wieder geöffnet: '+x.text);
       });});
       document.querySelectorAll('[data-check-del]').forEach(function(b){b.addEventListener('click',function(){var id=Number(b.getAttribute('data-check-del'));state.settings.checklistEntries=state.settings.checklistEntries.filter(function(i){return i.id!==id;});if(state.editingChecklistId===id)state.editingChecklistId=null;persistSettings();render();});});
     }
