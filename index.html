@@ -2028,16 +2028,16 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
     if(BOOKED_ROUTE_MAP) html+='<div class="card" style="padding:8px;overflow:hidden"><img src="'+BOOKED_ROUTE_MAP+'" alt="Routenkarte Namibia und Botswana mit Lodge-Markierungen" style="display:block;width:100%;height:auto;border-radius:12px"></div>';
     html+='<div class="section-title">Unterkünfte in Reise-Reihenfolge</div>';
     var lodgeInfo=[
-      ["21.06.–22.06.","1 Nacht","231,50 €","Anzahlung 115,75 € bezahlt · Rest im April 2027"],
-      ["22.06.–25.06.","3 Nächte","377,00 €","Zahlung in der Unterkunft"],
-      ["25.06.–26.06.","1 Nacht","111,30 €","Bereits bezahlt"],
-      ["26.06.–28.06.","2 Nächte","461,14 €","Bereits bezahlt"],
-      ["28.06.–01.07.","3 Nächte","384,12 €","Bereits bezahlt"],
-      ["01.07.–02.07.","1 Nacht","142,00 €","Zahlung ggf. in der Lodge"],
-      ["02.07.–05.07.","3 Nächte","794,00 €","Bereits bezahlt"],
-      ["05.07.–08.07.","3 Nächte","783,27 €","Bereits bezahlt"],
-      ["08.07.–09.07.","1 Nacht","152,00 €","Zahlung in der Unterkunft"],
-      ["09.07.–10.07.","1 Nacht","236,92 €","Noch offen"]
+      ["21.06.–22.06.","1 Nacht"],
+      ["22.06.–25.06.","3 Nächte"],
+      ["25.06.–26.06.","1 Nacht"],
+      ["26.06.–28.06.","2 Nächte"],
+      ["28.06.–01.07.","3 Nächte"],
+      ["01.07.–02.07.","1 Nacht"],
+      ["02.07.–05.07.","3 Nächte"],
+      ["05.07.–08.07.","3 Nächte"],
+      ["08.07.–09.07.","1 Nacht"],
+      ["09.07.–10.07.","1 Nacht"]
     ];
     var names=["Aloegrove Safari Lodge", "Mobola Island Lodge", "Namushasha River Camping2Go", "Chobe River Camp", "Travelodge Kasane / River View", "Nata Lodge", "Leopard Plains", "Boteti Tented Safari Lodge", "Kukama Bush Camp", "Eningu Kalahari Lodge"];
     names.forEach(function(name,i){
@@ -2046,7 +2046,7 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
       html+='<div class="card" style="padding:0;overflow:hidden;margin-bottom:12px">';
       if(photo) html+='<img src="'+photo+'" alt="'+escapeAttr(name)+'" loading="lazy" style="width:100%;height:145px;object-fit:cover;display:block">';
       html+='<div style="padding:13px 15px"><div style="font-family:Fraunces,serif;font-size:19px;margin-bottom:5px">'+(i+1)+'. '+escapeAttr(name)+'</div>';
-      html+='<div class="sub">'+info[0]+' · '+info[1]+'</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><b style="color:var(--gold);font-size:17px">'+info[2]+'</b><span class="sub">'+escapeAttr(info[3])+'</span></div></div></div>';
+      html+='<div class="sub">'+info[0]+' · '+info[1]+'</div></div></div>';
     });
     html+='<div class="section-title">Fahr-Etappen</div><div class="card">';
     BOOKED_ROUTE_STAGES.forEach(function(x,i){
@@ -2054,7 +2054,7 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
       html+='<div style="padding:12px 0;'+border+'"><div style="font-size:11px;color:var(--sand-dim);margin-bottom:4px">ETAPPE '+(i+1)+' · '+escapeAttr(x[2])+'</div>';
       html+='<div style="font-weight:600;line-height:1.35">'+escapeAttr(x[0])+'</div><div style="text-align:center;color:var(--gold);font-size:12px;padding:4px 0">↓ 🚙 '+escapeAttr(x[3])+' · '+escapeAttr(x[4])+'</div>';
       html+='<div style="font-weight:600;line-height:1.35">'+escapeAttr(x[1])+'</div>';
-      if(x[5] && x[5]!=='Rückflug 10.07.2027') html+='<div class="sub" style="margin-top:4px">'+escapeAttr(x[5])+' · Unterkunft '+escapeAttr(x[6])+'</div>';
+      if(x[5] && x[5]!=='Rückflug 10.07.2027') html+='<div class="sub" style="margin-top:4px">'+escapeAttr(x[5])+'</div>';
       if(x[7]) html+='<div class="sub" style="margin-top:3px">'+escapeAttr(x[7])+'</div>';
       html+='</div>';
     });
