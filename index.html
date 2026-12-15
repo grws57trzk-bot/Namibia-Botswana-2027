@@ -1108,6 +1108,9 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
       if(!Array.isArray(state.settings.fuelEntries)) state.settings.fuelEntries=[];
       if(!Array.isArray(state.settings.vehicles) || !state.settings.vehicles.length) state.settings.vehicles=['Fahrzeug 1','Fahrzeug 2'];
       if(!Array.isArray(state.settings.wildlifeEntries)) state.settings.wildlifeEntries=[];
+      if(!state.settings.personalPackingLists || typeof state.settings.personalPackingLists!=='object') state.settings.personalPackingLists={};
+      if(!Array.isArray(state.settings.personalPackingLists.Antje)) state.settings.personalPackingLists.Antje=[];
+      if(!Array.isArray(state.settings.personalPackingLists.Dirk)) state.settings.personalPackingLists.Dirk=[];
       if(!Array.isArray(state.settings.itineraryEntries)) state.settings.itineraryEntries=[];
       if(!Array.isArray(state.settings.checklistEntries)) state.settings.checklistEntries=[];
       if(!Array.isArray(state.settings.insuranceEntries)) state.settings.insuranceEntries=[];
@@ -1914,7 +1917,8 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
     { key:'dashboard', label:'Übersicht', icon:ICONS.dashboard },
     { key:'form', label:'Neu', icon:ICONS.plus },
     { key:'history', label:'Verlauf', icon:ICONS.list },
-    { key:'settlement', label:'Ausgleich', icon:ICONS.scale },
+    { key:'personal-antje', label:'Antjes Liste', emoji:'👩🏻‍🧳' },
+    { key:'personal-dirk', label:'Dirks Liste', emoji:'👨🏻‍🧳' },
     { key:'packing', label:'Packliste', icon:ICONS.packing },
     { key:'checklist', label:'Checkliste', icon:ICONS.checklist },
     { key:'stats', label:'Statistik', icon:ICONS.stats },
@@ -2086,6 +2090,38 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
     return html;
   }
 
+
+  // ---------- Persönliche Packlisten (unabhängig von der gemeinsamen Packliste) ----------
+  function renderPersonalPacking(person){
+    if(!state.settings.personalPackingLists) state.settings.personalPackingLists={Antje:[],Dirk:[]};
+    if(!Array.isArray(state.settings.personalPackingLists[person])) state.settings.personalPackingLists[person]=[];
+    var items=state.settings.personalPackingLists[person];
+    var done=items.filter(function(x){return x.done;}).length;
+    var categories=['Kleidung','Persönliches'];
+    items.forEach(function(x){if(categories.indexOf(x.category)===-1)categories.push(x.category);});
+    var html='<div class="section-title">Persönliche Packliste</div>';
+    html+='<div class="trip-hero"><h2>'+(person==='Antje'?'👩🏻 Antjes Packliste':'👨🏻 Dirks Packliste')+'</h2><div class="route">'+done+' von '+items.length+' eingepackt</div><div class="progress"><i style="width:'+(items.length?Math.round(done/items.length*100):0)+'%"></i></div></div>';
+    html+='<div class="card"><div class="field"><label>Gegenstand</label><input id="personal-pack-text" placeholder="z. B. T-Shirts, Rasierer, Sonnenbrille"></div>';
+    html+='<div class="field"><label>Kategorie</label><select id="personal-pack-category"><option>Kleidung</option><option>Persönliches</option><option>Schuhe</option><option>Hygiene</option><option>Sonstiges</option></select></div>';
+    html+='<button class="save-btn" id="personal-pack-add">＋ Hinzufügen</button></div>';
+    categories.forEach(function(cat){
+      var group=items.filter(function(x){return x.category===cat;});
+      if(!group.length)return;
+      html+='<div class="section-title">'+escapeAttr(cat)+' <span style="float:right">'+group.filter(function(x){return x.done;}).length+' von '+group.length+'</span></div>';
+      html+='<div class="card list-transparent">';
+      group.forEach(function(x){
+        html+='<div style="display:flex;align-items:center;gap:12px;padding:13px 4px;border-bottom:1px solid var(--border)">';
+        html+='<button type="button" data-personal-packed="'+x.id+'" aria-label="Als eingepackt markieren" style="width:28px;height:28px;flex-shrink:0;border:2px solid var(--green);border-radius:5px;background:'+(x.done?'var(--green)':'transparent')+';color:#fff;font-size:18px;line-height:1"> '+(x.done?'✓':'')+'</button>';
+        html+='<div style="flex:1;min-width:0;font-size:16px;'+(x.done?'text-decoration:line-through;opacity:.55;':'')+'">'+escapeAttr(x.text)+'</div>';
+        html+='<button type="button" data-personal-del="'+x.id+'" aria-label="Eintrag löschen" style="border:0;background:transparent;color:var(--sand-dim);font-size:21px;padding:5px 8px">⌫</button>';
+        html+='</div>';
+      });
+      html+='</div>';
+    });
+    if(!items.length) html+='<div class="empty">Deine persönliche Liste ist noch leer. Füge Kleidung und persönliche Gegenstände hinzu.</div>';
+    return html;
+  }
+
   function render(){
     var titleEl = document.getElementById('app-title');
     if(titleEl){
@@ -2125,7 +2161,8 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
     if(state.tab==='dashboard') html = renderDashboard();
     else if(state.tab==='form') html = renderForm();
     else if(state.tab==='history') html = renderHistory();
-    else if(state.tab==='settlement') html = renderSettlement();
+    else if(state.tab==='personal-antje') html = renderPersonalPacking('Antje');
+    else if(state.tab==='personal-dirk') html = renderPersonalPacking('Dirk');
     else if(state.tab==='packing') html = renderPacking();
     else if(state.tab==='checklist') html = renderChecklist();
     else if(state.tab==='stats') html = renderStats();
@@ -2170,6 +2207,29 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
 
   // ---------- Events ----------
   function bindEvents(){
+    if(state.tab==='personal-antje' || state.tab==='personal-dirk'){
+      var person=state.tab==='personal-antje'?'Antje':'Dirk';
+      if(!state.settings.personalPackingLists) state.settings.personalPackingLists={Antje:[],Dirk:[]};
+      var addPersonal=document.getElementById('personal-pack-add');
+      if(addPersonal) addPersonal.addEventListener('click',function(){
+        var field=document.getElementById('personal-pack-text');
+        var text=field.value.trim();
+        if(!text){showToast('Bitte einen Gegenstand eingeben');return;}
+        var category=document.getElementById('personal-pack-category').value||'Sonstiges';
+        state.settings.personalPackingLists[person].push({id:Date.now()+Math.floor(Math.random()*1000),text:text,category:category,done:false});
+        persistSettings();render();showToast('Zur persönlichen Packliste hinzugefügt');
+      });
+      document.querySelectorAll('[data-personal-packed]').forEach(function(el){el.addEventListener('click',function(){
+        var id=Number(el.getAttribute('data-personal-packed'));
+        var item=state.settings.personalPackingLists[person].find(function(x){return x.id===id;});
+        if(!item)return;item.done=!item.done;persistSettings();render();
+      });});
+      document.querySelectorAll('[data-personal-del]').forEach(function(el){el.addEventListener('click',function(){
+        var id=Number(el.getAttribute('data-personal-del'));
+        state.settings.personalPackingLists[person]=state.settings.personalPackingLists[person].filter(function(x){return x.id!==id;});
+        persistSettings();render();showToast('Eintrag gelöscht');
+      });});
+    }
     if(state.tab==='packing'){
       document.querySelectorAll('[data-pack-list]').forEach(function(el){el.addEventListener('click',function(){state.settings.activePackingList=el.getAttribute('data-pack-list');persistSettings();render();});});
       var packNewListToggle=document.getElementById('pack-new-list-toggle');
