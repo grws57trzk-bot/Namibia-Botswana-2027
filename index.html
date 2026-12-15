@@ -784,6 +784,39 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
     }
   }
 
+  
+  // ---------- Einmaliger Import der gebuchten Unterkünfte aus dem Reisekatalog ----------
+  function importAloegroveLodgesOnce(){
+    if(state.settings.lodgeCatalogImportedAloegrove2027) return;
+    var bookings = [{"description":"Aloegrove Safari Lodge","amount":231.5,"date":"2027-06-21","note":"21.06.–22.06.2027 · 1 Nacht · Frühstück · nicht erstattbar · Anzahlung 115,75 € bereits bezahlt; Rest 115,75 € fällig im April 2027."},{"description":"Mobola Island Lodge","amount":377.0,"date":"2027-06-22","note":"22.06.–25.06.2027 · 3 Nächte · Frühstück für 11 € pro Person verfügbar · kostenlos stornierbar bis 22.05.2027, 23:59 Uhr · Zahlung in der Unterkunft · Booking."},{"description":"Namushasha River Camping2Go","amount":111.3,"date":"2027-06-25","category":"camping","note":"25.06.–26.06.2027 · 1 Nacht · Frühstück auf Anfrage · kostenlos stornierbar bis 24.06.2027, 18:00 Uhr · bereits bezahlt · Expedia."},{"description":"Chobe River Camp","amount":461.14,"date":"2027-06-26","note":"26.06.–28.06.2027 · 2 Nächte · Frühstück · kostenlos stornierbar bis 25.06.2027, 18:00 Uhr · bereits bezahlt · Expedia."},{"description":"Travelodge Kasane / River View","amount":384.12,"date":"2027-06-28","note":"28.06.–01.07.2027 · 3 Nächte · Frühstück · kostenlos stornierbar bis 27.06.2027, 18:00 Uhr · bereits bezahlt · Expedia."},{"description":"Nata Lodge","amount":142.0,"date":"2027-07-01","note":"01.07.–02.07.2027 · 1 Nacht · Frühstück · kostenlos stornierbar bis 24.06.2027, 18:00 Uhr · möglicherweise erst in der Lodge zu bezahlen · Expedia."},{"description":"Leopard Plains","amount":794.0,"date":"2027-07-02","note":"02.07.–05.07.2027 · 3 Nächte · Frühstück · kostenlos stornierbar bis 18.05.2027, 18:00 Uhr · bereits bezahlt · Expedia."},{"description":"Boteti Tented Safari Lodge","amount":783.27,"date":"2027-07-05","note":"05.07.–08.07.2027 · 3 Nächte · Frühstück laut Katalog mit Fragezeichen · kostenlos stornierbar bis 04.07.2027, 18:00 Uhr · bereits bezahlt · Expedia."},{"description":"Kukama Bush Camp","amount":152.0,"date":"2027-07-08","note":"08.07.–09.07.2027 · 1 Nacht · ohne Frühstück · kostenlos stornierbar bis 05.07.2027, 23:59 Uhr · Zahlung in der Unterkunft · Booking."},{"description":"Eningu Kalahari Lodge","amount":236.92,"date":"2027-07-09","note":"09.07.–10.07.2027 · 1 Nacht · Abendessen und Frühstück · kostenlos stornierbar bis 24.06.2027, 23:59 Uhr; danach 50 % Stornogebühr · noch offen · Booking."}];
+    var added = 0;
+    bookings.forEach(function(b, i){
+      var category = b.category || 'lodges';
+      var exists = state.expenses.some(function(e){
+        return e.category === category && e.description === b.description;
+      });
+      if(exists) return;
+      state.expenses.push({
+        id: Date.now() + i,
+        category: category,
+        description: b.description,
+        amount: b.amount,
+        currency: 'EUR',
+        payer: 'Dirk & Antje',
+        date: b.date,
+        type: 'gemeinsam',
+        receipt: null,
+        note: b.note,
+        owedBy: ''
+      });
+      added++;
+    });
+    state.settings.lodgeCatalogImportedAloegrove2027 = true;
+    persist();
+    persistSettings();
+    if(added) showToast(added + ' Unterkunftskosten aus dem Reisekatalog übernommen');
+  }
+
   function queueCloudSave(){
     if(!authSession) return;
     lastLocalChangeAt = Date.now();
@@ -1068,7 +1101,7 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
     state.loaded = true;
     render();
     if(authSession){
-      loadCloudData().then(function(){ checkAccessGate(); render(); startCloudSync(); });
+      loadCloudData().then(function(){ importAloegroveLodgesOnce(); checkAccessGate(); render(); startCloudSync(); });
     }
     var logoutButton = document.getElementById('auth-logout');
     if(logoutButton) logoutButton.addEventListener('click', signOut);
