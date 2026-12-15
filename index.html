@@ -613,6 +613,53 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
 }
 </style>
 
+
+<style id="professional-travel-layout">
+.home-welcome{padding:10px 4px 18px;color:var(--sand)}
+.home-kicker{font:600 10px 'IBM Plex Mono',monospace;letter-spacing:.18em;color:var(--gold);margin-bottom:10px}
+.home-welcome h2{font:600 31px/1.08 'Fraunces',Georgia,serif;margin:0 0 9px;text-shadow:0 2px 8px rgba(0,0,0,.4)}
+.home-welcome p{font-size:13px;line-height:1.5;color:rgba(239,227,200,.82);margin:0;max-width:290px}
+.home-trip-card{display:block;width:100%;padding:0;text-align:left;border:1px solid rgba(255,255,255,.26);border-radius:22px;overflow:hidden;background:rgba(248,242,228,.97);color:#26372f;box-shadow:0 10px 28px rgba(0,0,0,.22);margin:0 0 22px}
+.home-trip-image{height:142px;position:relative;overflow:hidden;background:linear-gradient(120deg,#65745c,#b58a54)}
+.home-trip-image:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,26,20,.20),rgba(12,26,20,.02) 70%);pointer-events:none}
+.home-trip-tag,.home-trip-days{z-index:1}
+.home-trip-tag{position:absolute;top:13px;left:14px;padding:6px 10px;border-radius:20px;background:rgba(24,43,34,.78);color:#fff;font:600 9px 'IBM Plex Mono',monospace;letter-spacing:.12em}
+.home-trip-days{position:absolute;right:13px;top:12px;padding:8px 12px;border-radius:20px;background:#315a4b;color:#fff;font-size:23px;font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.home-trip-days small{font-size:11px;font-weight:500}
+.home-trip-info{padding:15px 17px 16px}
+.home-trip-name{font:600 23px/1.15 'Fraunces',Georgia,serif;color:#254536}
+.home-trip-dates{font-size:13px;color:#68776f;margin-top:7px}
+.home-trip-dest{font-size:12px;color:#52675b;margin-top:6px}
+.home-trip-dest span{padding:0 4px;color:#b48a4d}
+.home-trip-link{display:flex;justify-content:space-between;align-items:center;margin-top:13px;padding-top:10px;border-top:1px solid #e8e1d4;color:#315a4b;font-size:13px;font-weight:700}
+.home-trip-link b{font-size:23px;line-height:14px}
+.home-section-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:21px 3px 10px;color:var(--sand)}
+.home-section-head h3{font:600 20px 'Fraunces',Georgia,serif;margin:0;text-shadow:0 2px 6px rgba(0,0,0,.35)}
+.home-section-head span,.home-section-head button{font:10px 'IBM Plex Mono',monospace;color:var(--sand-dim);background:none;border:0;padding:0}
+.home-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.home-shortcut{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;padding:14px;border:1px solid rgba(255,255,255,.7);border-radius:17px;background:rgba(250,246,236,.96);color:#294537;box-shadow:0 5px 16px rgba(0,0,0,.12);min-height:112px}
+.home-shortcut-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:12px;background:#e8eee7;font-size:19px}
+.home-shortcut b{font-size:14px;line-height:1.15}
+.home-shortcut small{font-size:11px;color:#728078}
+.home-finance-card{padding:15px;border-radius:18px;background:rgba(248,242,228,.97);color:#26372f;box-shadow:0 5px 18px rgba(0,0,0,.13)}
+.home-finance-top{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#52675b}
+.home-finance-top b{font-size:20px;color:#254536}
+.home-total-pills{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+.home-finance-card .pill{background:#e8eee7;color:#294537;border:0}
+.home-finance-card .pill b{color:#315a4b}
+.home-finance-link{border:0;background:none;color:#315a4b;font-weight:700;padding:8px 0 0;font-size:13px}
+.more-tools-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.more-tool{position:relative;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:7px;min-height:112px;padding:14px;border:1px solid rgba(255,255,255,.68);border-radius:17px;background:rgba(248,242,228,.96);color:#294537;box-shadow:0 5px 16px rgba(0,0,0,.12)}
+.more-tool>span{font-size:22px}.more-tool b{font-size:13px}.more-tool small{font-size:10px;color:#718078;line-height:1.3}
+.more-tool i{position:absolute;right:12px;top:13px;font-style:normal;font-size:22px;color:#718078}
+#nav{justify-content:space-around!important;overflow:hidden!important;padding:7px 8px calc(7px + env(safe-area-inset-bottom))!important;background:rgba(250,246,236,.97)!important;backdrop-filter:blur(16px);border-top:1px solid rgba(115,82,48,.18)!important}
+#nav>button{flex:1 1 25%!important;width:25%!important;min-width:0!important;max-width:none!important;height:60px!important;color:#6b756e!important}
+#nav>button.active{color:#315a4b!important}
+#nav>button .primary-nav-icon{font-size:22px!important;font-weight:600;line-height:1!important}
+#nav>button .nav-label{font-size:10px!important;font-weight:600!important}
+@media(min-width:420px){.home-trip-image{height:165px}.home-welcome h2{font-size:35px}}
+</style>
+
 </head>
 <body>
 <div id="app">
@@ -1245,55 +1292,40 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
 
   // ---------- Render: Dashboard ----------
   function renderDashboard(){
-    var html = '<div class="final-badge">✓ DESERT & DELTA EDITION · REISEBEREIT</div>';
     var today=todayISO(), start=state.settings.tripStart, end=state.settings.tripEnd;
     var until=daysBetween(today,start), duration=daysBetween(start,end)+1;
     var status=until>0 ? until : (daysBetween(today,end)>=0 ? 0 : daysBetween(end,today));
-    html += '<div class="trip-hero"><h2>🦁 Safari 2027</h2><div class="route">'+escapeAttr(state.settings.tripName||'Namibia & Botswana 2027')+' · '+dayLabel(start)+' bis '+dayLabel(end)+'</div>';
-    html += '<div class="count-grid"><div class="count-box"><b>'+status+'</b><span>'+(until>0?'Tage bis Start':(daysBetween(today,end)>=0?'Reise läuft':'Tage zurück'))+'</span></div>';
-    html += '<div class="count-box"><b>'+duration+'</b><span>Reisetage</span></div><div class="count-box"><b>'+state.expenses.length+'</b><span>Ausgaben</span></div></div></div>';
-
-    html += '<div class="section-title">Gesamt</div><div class="totals-strip">'+totalsPill(state.expenses)+'</div>';
     var openTasks=state.settings.checklistEntries.filter(function(x){return !x.done;}).length;
-    html += '<div class="stat-grid" style="margin-top:12px"><div class="stat-card"><b>'+openTasks+'</b><span>Offene Aufgaben</span></div><div class="stat-card"><b>'+state.settings.itineraryEntries.length+'</b><span>Reiseetappen</span></div><div class="stat-card"><b>'+state.settings.fuelEntries.length+'</b><span>Tankstopps</span></div><div class="stat-card"><b>'+state.settings.wildlifeEntries.length+'</b><span>Sichtungen</span></div></div>';
-
-    html += '<div class="section-title">Budget</div><div class="card">';
+    ensurePackingLists();
+    var packed=getActivePackingItems();
+    var packedDone=packed.filter(function(x){return x.confirmedBy && x.assignTo && (x.assignTo==='both' ? ['Dirk','Antje'].every(function(p){return x.confirmedBy.indexOf(p)!==-1;}) : x.assignTo==='dirk' ? x.confirmedBy.indexOf('Dirk')!==-1 : x.confirmedBy.indexOf('Antje')!==-1);}).length;
+    var tripName=state.settings.tripName||'Namibia & Botswana 2027';
+    var dateRange=new Date(start+'T00:00:00').toLocaleDateString('de-DE',{day:'2-digit',month:'short'})+' – '+new Date(end+'T00:00:00').toLocaleDateString('de-DE',{day:'2-digit',month:'short',year:'numeric'});
+    var html='<section class="home-welcome"><div class="home-kicker">DEIN REISEPLANER</div><h2>Dein nächstes<br>Abenteuer wartet.</h2><p>Alles für eure Reise – übersichtlich an einem Ort.</p></section>';
+    html+='<button type="button" class="home-trip-card" data-tab="trip">';
+    var heroPhoto=(typeof LODGE_PHOTOS!=='undefined' && LODGE_PHOTOS['Aloegrove Safari Lodge'])?LODGE_PHOTOS['Aloegrove Safari Lodge']:'';
+    html+='<div class="home-trip-image">'+(heroPhoto?'<img src="'+heroPhoto+'" alt="Safari-Reiseziel" style="width:100%;height:100%;object-fit:cover;display:block">':'')+'<span class="home-trip-tag">NÄCHSTE REISE</span><span class="home-trip-days">'+status+' <small>Tage</small></span></div>';
+    html+='<div class="home-trip-info"><div class="home-trip-name">'+escapeAttr(tripName)+'</div><div class="home-trip-dates">'+dateRange+'</div><div class="home-trip-dest">🇳🇦 Namibia <span>·</span> 🇧🇼 Botswana</div><div class="home-trip-link">Reise öffnen <b>›</b></div></div></button>';
+    html+='<div class="home-section-head"><h3>Euer Reisealltag</h3><span>Direktzugriff</span></div><div class="home-shortcuts">';
+    html+='<button type="button" class="home-shortcut" data-tab="checklist"><span class="home-shortcut-icon">☑️</span><b>Checkliste</b><small>'+openTasks+' offen</small></button>';
+    html+='<button type="button" class="home-shortcut" data-tab="packing"><span class="home-shortcut-icon">🎒</span><b>Packliste</b><small>'+packedDone+' von '+packed.length+' gepackt</small></button>';
+    html+='<button type="button" class="home-shortcut" data-tab="personal-antje"><span class="home-shortcut-icon">👩🏻‍🧳</span><b>Antjes Liste</b><small>Persönlich</small></button>';
+    html+='<button type="button" class="home-shortcut" data-tab="personal-dirk"><span class="home-shortcut-icon">👨🏻‍🧳</span><b>Dirks Liste</b><small>Persönlich</small></button>';
+    html+='<button type="button" class="home-shortcut" data-tab="route"><span class="home-shortcut-icon">🗺️</span><b>Reiseroute</b><small>Fahrtage und Kilometer</small></button>';
+    html+='<button type="button" class="home-shortcut" data-tab="wildlife"><span class="home-shortcut-icon">🦁</span><b>Safari</b><small>Sichtungen</small></button></div>';
+    html+='<div class="home-section-head"><h3>Reisekasse</h3><button type="button" data-tab="history">Alle Ausgaben ›</button></div>';
+    html+='<div class="home-finance-card"><div class="home-finance-top"><span>Erfasste Ausgaben</span><b>'+state.expenses.length+'</b></div><div class="home-total-pills">'+totalsPill(state.expenses)+'</div><button type="button" class="home-finance-link" data-tab="form">＋ Ausgabe hinzufügen</button></div>';
+    html+='<div class="home-section-head"><h3>Budget im Blick</h3><span>Währung getrennt</span></div><div class="card">';
     var totals=totalsByCurrency(state.expenses);
     CURRENCIES.forEach(function(cur){
       var budget=Number(state.settings.budgets[cur]||0), used=Number(totals[cur]||0);
       var pct=budget>0?Math.min(100,Math.round(used/budget*100)):0, left=budget-used;
-      html += '<div class="budget-row"><div class="budget-head"><span>'+cur+' · '+fmt(used,cur)+' ausgegeben</span><b>'+(budget?fmt(left,cur)+' frei':'kein Budget')+'</b></div>';
-      html += '<div class="progress"><i style="width:'+pct+'%"></i></div><div class="budget-meta"><span>'+pct+' % genutzt</span><span>'+(budget?'Budget '+fmt(budget,cur):'unten festlegen')+'</span></div></div>';
+      html+='<div class="budget-row"><div class="budget-head"><span>'+cur+' · '+fmt(used,cur)+' ausgegeben</span><b>'+(budget?fmt(left,cur)+' frei':'kein Budget')+'</b></div><div class="progress"><i style="width:'+pct+'%"></i></div><div class="budget-meta"><span>'+pct+' % genutzt</span><span>'+(budget?'Budget '+fmt(budget,cur):'Budget festlegen')+'</span></div></div>';
     });
-    html += '</div>';
-
-    html += '<div class="section-title">Budgets festlegen</div><div class="card"><div class="budget-inputs">';
-    CURRENCIES.forEach(function(cur){ html += '<label>'+cur+'<input type="number" inputmode="decimal" min="0" step="0.01" data-budget="'+cur+'" value="'+(state.settings.budgets[cur]||'')+'" placeholder="0"></label>'; });
-    html += '</div><button class="save-btn" id="save-budgets">Budgets speichern</button></div>';
-
-    html += '<div class="section-title">Datensicherung</div><div class="card"><div class="tool-grid"><button class="tool-btn" id="backup-export">⬇️ Backup erstellen</button><button class="tool-btn" id="backup-import">⬆️ Backup laden</button></div>';
-    html += '<input id="backup-file" type="file" accept=".json,application/json" style="display:none"><div class="sub" style="margin-top:10px;line-height:1.45">Sichert Ausgaben und Budgets als JSON-Datei. Bewahre sie z. B. in iCloud Drive auf.</div></div>';
-
-    html += '<div class="section-title">Nach Kategorie</div><div class="card">';
-    CATEGORIES.forEach(function(cat, i){
-      var list=state.expenses.filter(function(e){return e.category===cat.key;}), t=totalsByCurrency(list), keys=Object.keys(t).sort();
-      var amounts=keys.length?keys.map(function(c){return fmt(t[c],c);}).join('<br>'):'—';
-      html += '<div class="cat-row" style="'+(i?'border-top:1px solid var(--border);':'')+'"><div class="stamp sm">'+cat.icon+'</div><div class="meta"><div class="label">'+cat.label+'</div><div class="sub">'+cat.hint+'</div></div><div class="amounts">'+amounts+'</div></div>';
-    });
-    html += '</div>';
-
-    html += '<div class="section-title">Nach Zahler</div><div class="card">';
-    var byCur={};
-    state.expenses.forEach(function(e){byCur[e.currency]=byCur[e.currency]||{};byCur[e.currency][e.payer]=(byCur[e.currency][e.payer]||0)+Number(e.amount||0);});
-    var curKeys=Object.keys(byCur).sort();
-    if(!curKeys.length) html += '<div class="empty" style="padding:20px;">Noch keine Einträge vorhanden.</div>';
-    else curKeys.forEach(function(cur,idx){
-      var sum=0; PAYERS.forEach(function(p){sum+=byCur[cur][p]||0;}); sum=sum||1;
-      html += '<div style="'+(idx?'margin-top:16px;':'')+'"><div class="sub" style="font-family:\'IBM Plex Mono\',monospace;">'+cur+'</div>';
-      PAYERS.forEach(function(p){var val=byCur[cur][p]||0;html+='<div class="budget-meta" style="margin-top:7px"><span>'+p+'</span><span>'+fmt(val,cur)+'</span></div><div class="progress"><i style="width:'+Math.round(val/sum*100)+'%"></i></div>';});
-      html += '</div>';
-    });
-    html += '</div><div class="sub" style="margin:8px 4px 0;">Enthält gemeinsame & persönliche Ausgaben. Im „Ausgleich" zählen nur gemeinsame.</div>';
+    html+='<div class="section-title" style="margin-left:0">Budgets festlegen</div><div class="budget-inputs">';
+    CURRENCIES.forEach(function(cur){html+='<label>'+cur+'<input type="number" inputmode="decimal" min="0" step="0.01" data-budget="'+cur+'" value="'+(state.settings.budgets[cur]||'')+'" placeholder="0"></label>';});
+    html+='</div><button class="save-btn" id="save-budgets">Budgets speichern</button></div>';
+    html+='<div class="home-section-head"><h3>Datensicherung</h3></div><div class="card"><div class="tool-grid"><button class="tool-btn" id="backup-export">⬇️ Backup erstellen</button><button class="tool-btn" id="backup-import">⬆️ Backup laden</button></div><input id="backup-file" type="file" accept=".json,application/json" style="display:none"><div class="sub" style="margin-top:10px;line-height:1.45">Sichert Ausgaben und Reisedaten als JSON-Datei.</div></div>';
     return html;
   }
 
@@ -1952,10 +1984,11 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
   }
 
   function renderNav(){
-    return getActiveTabs().map(function(t){
-      var iconHtml = t.icon ? svg(t.icon) : '<span style="font-size:20px;line-height:1">'+(t.emoji||'📌')+'</span>';
-      return '<button data-tab="'+t.key+'" class="'+(state.tab===t.key?'active':'')+'">'+
-        iconHtml+'<span>'+escapeAttr(t.label)+'</span></button>';
+    var items=[['dashboard','⌂','Start'],['trip','▣','Reise'],['packing','🎒','Packliste'],['more','•••','Mehr']];
+    return items.map(function(t){
+      var moreTabs=['history','form','stats','route','checklist','personal-antje','personal-dirk','wildlife','fuel','insurance','emergency','settings'];
+      var active=state.tab===t[0] || (t[0]==='more' && moreTabs.indexOf(state.tab)!==-1);
+      return '<button data-tab="'+t[0]+'" class="'+(active?'active':'')+'"><span class="primary-nav-icon">'+t[1]+'</span><span class="nav-label">'+t[2]+'</span></button>';
     }).join('');
   }
 
@@ -1971,6 +2004,26 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
     if(!items.length) html+='<div class="empty">Noch keine Einträge.</div>';
     else html+='<div class="card">'+items.map(function(x){return '<div class="check-row '+(x.done?'done':'')+'"><div class="check-text" data-custom-toggle="'+x.id+'">'+escapeAttr(x.text)+'</div><button class="del-btn" data-custom-del="'+x.id+'">✕</button></div>';}).join('')+'</div>';
     return html;
+  }
+
+  function renderMore(){
+    var tools=[
+      ['history','📒','Ausgabenverlauf','Alle Buchungen und Belege'],
+      ['form','＋','Neue Ausgabe','Kosten erfassen'],
+      ['stats','📊','Statistik','Auswertung und Überblick'],
+      ['route','🗺️','Reiseroute','Fahrtage und Kilometer'],
+      ['checklist','☑️','Checkliste','Aufgaben vor der Abreise'],
+      ['personal-antje','👩🏻‍🧳','Antjes Packliste','Kleidung und Persönliches'],
+      ['personal-dirk','👨🏻‍🧳','Dirks Packliste','Kleidung und Persönliches'],
+      ['wildlife','🦁','Safari-Tagebuch','Tiersichtungen festhalten'],
+      ['fuel','⛽','Tankbuch','Tankstopps und Verbrauch'],
+      ['insurance','🛡️','Versicherungen','Policen und wichtige Daten'],
+      ['emergency','🆘','Notfallkontakte','Wichtige Telefonnummern'],
+      ['settings','⚙️','Einstellungen','Personen und App-Verwaltung']
+    ];
+    var html='<div class="home-welcome"><div class="home-kicker">ALLE FUNKTIONEN</div><h2>Mehr für<br>eure Reise.</h2><p>Alle weiteren Werkzeuge an einem Platz.</p></div><div class="more-tools-grid">';
+    tools.forEach(function(t){html+='<button type="button" class="more-tool" data-tab="'+t[0]+'"><span>'+t[1]+'</span><b>'+t[2]+'</b><small>'+t[3]+'</small><i>›</i></button>';});
+    html+='</div>'; return html;
   }
 
   // ---------- Supabase Login ----------
@@ -2171,6 +2224,7 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
     }
     var html = '';
     if(state.tab==='dashboard') html = renderDashboard();
+    else if(state.tab==='more') html = renderMore();
     else if(state.tab==='form') html = renderForm();
     else if(state.tab==='history') html = renderHistory();
     else if(state.tab==='personal-antje') html = renderPersonalPacking('Antje');
