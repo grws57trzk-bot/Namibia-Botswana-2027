@@ -805,6 +805,16 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
 .notes-shared-hint{margin:4px 0 18px;padding:13px 15px;border-radius:14px;background:rgba(235,242,231,.96);color:#3f5b49;font-size:11px;line-height:1.5}
 </style>
 
+
+<style id="notes-entry-card-style">
+.notes-entry-card{width:100%;display:flex;align-items:center;gap:13px;text-align:left;padding:17px 16px;margin:0 0 14px;border:1px solid rgba(255,255,255,.9);border-radius:18px;background:rgba(255,250,237,.97);color:#294b3b;box-shadow:0 6px 17px rgba(0,0,0,.13);cursor:pointer}
+.notes-entry-icon{width:46px;height:46px;border-radius:14px;background:#e8eee5;display:grid;place-items:center;font-size:25px;flex-shrink:0}
+.notes-entry-copy{display:flex;flex-direction:column;gap:4px;flex:1;min-width:0}
+.notes-entry-copy b{font:650 16px 'DM Sans',system-ui,sans-serif;color:#294b3b}
+.notes-entry-copy small{font-size:11px;line-height:1.35;color:#69786e}
+.notes-entry-arrow{font-size:27px;color:#b87932}
+</style>
+
 </head>
 <body>
 <div id="app">
@@ -2174,7 +2184,6 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
       ['currency','💱','Währungsrechner','Euro · Namibia-Dollar · Botswana-Pula'],
       ['country-info','🌍','Länderinfos','Namibia & Botswana · Fakten · Einreise · Kultur'],
       ['park-fees','🦓','Nationalparks & Eintritt','Eintritt · Fahrzeug · Öffnungszeiten · Selbstfahrer'],
-      ['notes','📝','Persönliche Notizen','Antjes und Dirks Notizen · für beide sichtbar'],
       ['checklist','☑️','Checkliste','Aufgaben vor der Abreise'],
       ['personal-antje','👩🏻‍🧳','Antjes Packliste','Kleidung und Persönliches'],
       ['personal-dirk','👨🏻‍🧳','Dirks Packliste','Kleidung und Persönliches'],
@@ -2187,7 +2196,9 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
     (state.settings.customTabs||[]).forEach(function(t){
       tools.push([t.key,t.emoji||'📌',t.label||'Eigene Liste','Eigene Einträge']);
     });
-    var html='<div class="home-welcome"><div class="home-kicker">ALLE FUNKTIONEN</div><h2>Mehr für<br>eure Reise.</h2><p>Alle weiteren Werkzeuge an einem Platz.</p></div><div class="more-tools-grid">';
+    var html='<div class="home-welcome"><div class="home-kicker">ALLE FUNKTIONEN</div><h2>Mehr für<br>eure Reise.</h2><p>Alle weiteren Werkzeuge an einem Platz.</p></div>';
+    html+='<button type="button" class="notes-entry-card" data-tab="notes"><span class="notes-entry-icon">📝</span><span class="notes-entry-copy"><b>Persönliche Notizen</b><small>Antjes und Dirks eigene Notizbücher · beide können alles sehen</small></span><span class="notes-entry-arrow">›</span></button>';
+    html+='<div class="more-tools-grid">';
     tools.forEach(function(t){html+='<button type="button" class="more-tool" data-tab="'+escapeAttr(t[0])+'"><span>'+escapeAttr(t[1])+'</span><b>'+escapeAttr(t[2])+'</b><small>'+escapeAttr(t[3])+'</small><i>›</i></button>';});
     html+='</div>'; return html;
   }
