@@ -786,6 +786,25 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
 #fab-add{display:none!important;visibility:hidden!important;pointer-events:none!important}
 </style>
 
+
+<style id="personal-travel-notes-style">
+.notes-hero{padding:24px 21px 22px;margin:0 0 15px;border-radius:22px;background:linear-gradient(140deg,rgba(24,62,49,.96),rgba(47,91,72,.88));color:#fff;box-shadow:0 9px 24px rgba(0,0,0,.16)}
+.notes-kicker{font:600 10px 'IBM Plex Mono',monospace;letter-spacing:.14em;color:#e9b879}
+.notes-hero h2{font:italic 600 32px/1.12 'Fraunces',Georgia,serif;color:#fff;margin:16px 0 8px}
+.notes-hero p{font-size:13px;line-height:1.5;color:#f5f2e9;margin:0}
+.notes-card{border-radius:20px;padding:15px;margin:0 0 15px;background:rgba(255,253,246,.97);box-shadow:0 7px 19px rgba(0,0,0,.13);border:1px solid rgba(255,255,255,.9)}
+.notes-card-head{display:flex;align-items:center;gap:11px;margin:0 0 13px}
+.notes-avatar{width:43px;height:43px;border-radius:50%;background:#e8eee5;display:grid;place-items:center;font-size:23px;flex-shrink:0}
+.notes-card-head h3{margin:0 0 3px;color:#294c3c;font:600 19px 'Fraunces',Georgia,serif}
+.notes-card-head small{display:block;color:#758078;font-size:10px;line-height:1.3}
+.notes-live{margin-left:auto;font-size:9px;color:#52745f;background:#e8f0e7;border-radius:20px;padding:6px 8px;white-space:nowrap}
+.travel-note-input{display:block;width:100%;min-height:210px;resize:vertical;box-sizing:border-box;border:1px solid #e6e1d5;border-radius:14px;padding:16px;background:linear-gradient(180deg,#fffefa,#fffdf7);color:#293a31;font:400 15px/1.65 'DM Sans',system-ui,sans-serif;outline:none}
+.travel-note-input:focus{border-color:#b98548;box-shadow:0 0 0 3px rgba(185,133,72,.12)}
+.travel-note-input::placeholder{color:#858b82;font-style:italic}
+.notes-foot{padding:9px 3px 0;color:#7a8279;font-size:10px}
+.notes-shared-hint{margin:4px 0 18px;padding:13px 15px;border-radius:14px;background:rgba(235,242,231,.96);color:#3f5b49;font-size:11px;line-height:1.5}
+</style>
+
 </head>
 <body>
 <div id="app">
@@ -2129,6 +2148,22 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
     return html;
   }
 
+
+  function renderNotes(){
+    if(!state.settings.travelNotes || typeof state.settings.travelNotes!=='object'){
+      state.settings.travelNotes={Antje:'',Dirk:''};
+    }
+    var notes=state.settings.travelNotes;
+    var esc=function(v){return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');};
+    var html='<div class="notes-hero"><div class="notes-kicker">EURE REISE · GEDANKEN & MERKZETTEL</div><h2>Deine Notizen</h2><p>Jeder hat seinen eigenen Bereich. Ihr könnt beide alle Notizen lesen.</p></div>';
+    html+='<div class="notes-card notes-antje"><div class="notes-card-head"><span class="notes-avatar">👩🏻</span><div><h3>Antjes Notizen</h3><small>Persönliche Gedanken und Erinnerungen</small></div><span class="notes-live">Gemeinsam sichtbar</span></div>';
+    html+='<textarea class="travel-note-input" data-travel-note="Antje" rows="9" placeholder="Restaurantempfehlungen, Türcodes, was du nicht vergessen willst …">'+esc(notes.Antje)+'</textarea><div class="notes-foot">Wird automatisch gespeichert.</div></div>';
+    html+='<div class="notes-card notes-dirk"><div class="notes-card-head"><span class="notes-avatar">👨🏻</span><div><h3>Dirks Notizen</h3><small>Persönliche Gedanken und Erinnerungen</small></div><span class="notes-live">Gemeinsam sichtbar</span></div>';
+    html+='<textarea class="travel-note-input" data-travel-note="Dirk" rows="9" placeholder="Ideen, Adressen, Erinnerungen und alles Wichtige …">'+esc(notes.Dirk)+'</textarea><div class="notes-foot">Wird automatisch gespeichert.</div></div>';
+    html+='<div class="notes-shared-hint">☁️ Beide Notizbereiche werden über eure gemeinsame App-Synchronisierung geteilt. Antje und Dirk können beide lesen und bearbeiten.</div>';
+    return html;
+  }
+
   function renderMore(){
     var tools=[
       ['history','📒','Ausgabenverlauf','Alle Buchungen und Belege'],
@@ -2139,6 +2174,7 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
       ['currency','💱','Währungsrechner','Euro · Namibia-Dollar · Botswana-Pula'],
       ['country-info','🌍','Länderinfos','Namibia & Botswana · Fakten · Einreise · Kultur'],
       ['park-fees','🦓','Nationalparks & Eintritt','Eintritt · Fahrzeug · Öffnungszeiten · Selbstfahrer'],
+      ['notes','📝','Persönliche Notizen','Antjes und Dirks Notizen · für beide sichtbar'],
       ['checklist','☑️','Checkliste','Aufgaben vor der Abreise'],
       ['personal-antje','👩🏻‍🧳','Antjes Packliste','Kleidung und Persönliches'],
       ['personal-dirk','👨🏻‍🧳','Dirks Packliste','Kleidung und Persönliches'],
@@ -2611,6 +2647,7 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
     else if(state.tab==='experiences') html = renderLodgeExperiences();
     else if(state.tab==='country-info') html = renderCountryInfo();
     else if(state.tab==='park-fees') html = renderParkFees();
+    else if(state.tab==='notes') html = renderNotes();
     else if(state.tab==='currency') html = renderCurrency();
     else if(state.tab==='wildlife') html = renderWildlife();
     else if(state.tab==='fuel') html = renderFuel();
@@ -2668,6 +2705,17 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
         scheduleNavHide();
       });
     });
+    if(state.tab==='notes'){
+      document.querySelectorAll('[data-travel-note]').forEach(function(area){
+        area.addEventListener('input',function(){
+          if(!state.settings.travelNotes || typeof state.settings.travelNotes!=='object'){
+            state.settings.travelNotes={Antje:'',Dirk:''};
+          }
+          state.settings.travelNotes[area.getAttribute('data-travel-note')]=area.value;
+          persistSettings();
+        });
+      });
+    }
     if(state.tab==='park-fees'){
       document.querySelectorAll('[data-park-country]').forEach(function(btn){
         btn.addEventListener('click',function(){parkCountry=btn.getAttribute('data-park-country');render();});
