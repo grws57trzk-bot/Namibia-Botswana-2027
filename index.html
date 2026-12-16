@@ -701,6 +701,49 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
 }
 </style>
 
+
+<style id="currency-converter-styles">
+.currency-panel{padding:18px;border:1px solid rgba(255,255,255,.62);border-radius:22px;background:rgba(250,246,236,.97);color:#293a31;box-shadow:0 10px 26px rgba(0,0,0,.17)}
+.currency-live-head{display:flex;align-items:center;gap:10px;padding-bottom:15px;border-bottom:1px solid #e8e0d1}
+.currency-live-head>div{display:flex;flex-direction:column;gap:3px;flex:1}.currency-live-head b{font-size:13px;color:#315a4b}.currency-live-head small{font-size:11px;color:#778078}
+.currency-live-head button{width:38px;height:38px;border:0;border-radius:50%;background:#e8eee7;color:#315a4b;font-size:25px}
+.currency-live-dot{width:9px;height:9px;border-radius:50%;background:#3b9b68;box-shadow:0 0 0 4px #e2eee5}
+.currency-label{display:block;margin:18px 0 7px;font-size:11px;font-weight:700;letter-spacing:.1em;color:#66736a;text-transform:uppercase}
+.currency-amount{width:100%;padding:16px;border:1px solid #d8d0c1;border-radius:13px;background:#fffdf6;color:#293a31;font-size:25px;font-weight:650;box-sizing:border-box}
+.currency-select-row{display:grid;grid-template-columns:minmax(0,1fr) 38px minmax(0,1fr);align-items:end;gap:8px;margin-top:16px}
+.currency-select-row label{display:flex;flex-direction:column;gap:7px;min-width:0}.currency-select-row label span{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#778078}
+.currency-select-row select{width:100%;min-width:0;padding:12px 7px;border:1px solid #d8d0c1;border-radius:12px;background:#fffdf6;color:#293a31;font-size:12px}
+.currency-swap{height:42px;width:38px;border:0;border-radius:50%;background:#315a4b;color:#fff;font-size:22px}
+.currency-result{margin-top:19px;padding:18px 15px;border-radius:17px;background:linear-gradient(135deg,#315a4b,#244638);color:#fff;display:flex;flex-direction:column;gap:5px}
+.currency-result small{font-size:10px;letter-spacing:.16em;color:#d4e4d8}.currency-result strong{font-size:29px;line-height:1.2;overflow-wrap:anywhere}.currency-result span{font-size:12px;color:#e3ece5}
+.currency-rate{margin-top:13px;padding:11px 12px;border-radius:11px;background:#edf0e8;color:#425c4d;font-size:11px;line-height:1.5}
+.currency-disclaimer{margin:14px 0 5px;color:#69756d;font-size:10px;line-height:1.5}.currency-source{font-size:10px;color:#7a817b}.currency-source a{color:#315a4b;text-decoration:underline}
+</style>
+
+
+<style id="country-info-style">
+.country-hero{position:relative;min-height:180px;padding:27px 22px 22px;border-radius:22px 22px 0 0;color:#fff;overflow:hidden;background:linear-gradient(115deg,rgba(13,40,31,.85),rgba(13,40,31,.22)),linear-gradient(140deg,#315a4b,#b07b43)}
+.country-hero.botswana{background:linear-gradient(115deg,rgba(13,40,31,.78),rgba(13,40,31,.12)),linear-gradient(140deg,#477a91,#315a4b)}
+.country-hero-kicker{font:600 10px 'IBM Plex Mono',monospace;letter-spacing:.16em;color:#f0c18c}
+.country-hero-title{font:500 17px 'Inter',sans-serif;margin-top:27px;line-height:1.2}
+.country-hero-title strong{display:block;font:600 35px/1.1 'Fraunces',Georgia,serif;margin-top:3px}
+.country-flag{position:absolute;right:20px;bottom:22px;font-size:43px;filter:drop-shadow(0 3px 4px #0005)}
+.country-switch{display:flex;gap:9px;padding:12px;background:rgba(248,242,228,.97);border-radius:0 0 20px 20px}
+.country-switch button,.country-tabs button{border:0;border-radius:30px;padding:10px 14px;background:#fff;color:#294537;font-weight:650;font-size:13px;flex:1}
+.country-switch button.selected,.country-tabs button.selected{background:#315a4b;color:#fff}
+.country-tabs{display:flex;gap:7px;overflow-x:auto;padding:16px 2px 12px;scrollbar-width:none}
+.country-tabs button{white-space:nowrap;flex:0 0 auto;padding:10px 13px}
+.country-card,.country-source-card{background:#fffdf8;color:#26372f;border-radius:19px;padding:18px;margin:0 0 12px;box-shadow:0 5px 16px rgba(0,0,0,.10);border:1px solid rgba(255,255,255,.8)}
+.country-card h3,.country-source-card>b{display:block;color:#315a4b;font-size:17px;font-weight:750;margin:0 0 10px}
+.country-card p,.country-source-card p{font-size:14px;line-height:1.58;margin:0;color:#34433b}
+.country-fact-row{display:flex;flex-direction:column;gap:3px;padding:11px 0;border-top:1px solid #ece6db}
+.country-fact-row:first-of-type{margin-top:12px}
+.country-fact-row span{font-size:11px;color:#7a817a}
+.country-fact-row b{font-size:14px;font-weight:650;line-height:1.4}
+.country-source-card a{display:block;color:#315a4b;font-weight:650;text-decoration:underline;margin-top:12px;font-size:13px}
+.country-footnote{font-size:11px;line-height:1.5;color:#fff;background:rgba(22,39,31,.8);border-radius:12px;padding:12px;margin:6px 0 18px}
+</style>
+
 </head>
 <body>
 <div id="app">
@@ -2024,7 +2067,7 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
   function renderNav(){
     var items=[['dashboard','⌂','Start'],['trip','▣','Reise'],['packing','🎒','Packliste'],['more','•••','Mehr']];
     return items.map(function(t){
-      var moreTabs=['history','form','stats','route','experiences','checklist','personal-antje','personal-dirk','wildlife','fuel','insurance','emergency','settings'];
+      var moreTabs=['history','form','stats','route','experiences','currency','checklist','personal-antje','personal-dirk','wildlife','fuel','insurance','emergency','settings'];
       var active=state.tab===t[0] || (t[0]==='more' && moreTabs.indexOf(state.tab)!==-1);
       return '<button data-tab="'+t[0]+'" class="'+(active?'active':'')+'"><span class="primary-nav-icon">'+t[1]+'</span><span class="nav-label">'+t[2]+'</span></button>';
     }).join('');
@@ -2051,6 +2094,8 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
       ['stats','📊','Statistik','Auswertung und Überblick'],
       ['route','🗺️','Reiseroute','Fahrtage und Kilometer'],
       ['experiences','🌅','Lodge-Erlebnisse & Tagesplanung','Aktivitäten nach Unterkunft und Datum'],
+      ['currency','💱','Währungsrechner','Euro · Namibia-Dollar · Botswana-Pula'],
+      ['country-info','🌍','Länderinfos','Namibia & Botswana · Fakten · Einreise · Kultur'],
       ['checklist','☑️','Checkliste','Aufgaben vor der Abreise'],
       ['personal-antje','👩🏻‍🧳','Antjes Packliste','Kleidung und Persönliches'],
       ['personal-dirk','👨🏻‍🧳','Dirks Packliste','Kleidung und Persönliches'],
@@ -2066,6 +2111,138 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
     var html='<div class="home-welcome"><div class="home-kicker">ALLE FUNKTIONEN</div><h2>Mehr für<br>eure Reise.</h2><p>Alle weiteren Werkzeuge an einem Platz.</p></div><div class="more-tools-grid">';
     tools.forEach(function(t){html+='<button type="button" class="more-tool" data-tab="'+escapeAttr(t[0])+'"><span>'+escapeAttr(t[1])+'</span><b>'+escapeAttr(t[2])+'</b><small>'+escapeAttr(t[3])+'</small><i>›</i></button>';});
     html+='</div>'; return html;
+  }
+
+
+  var countryInfoSelection='namibia';
+  var countryInfoSection='facts';
+  var countryInfoData={
+    namibia:{
+      name:'Namibia',flag:'🇳🇦',capital:'Windhoek',currency:'Namibia-Dollar (NAD)',languages:'Englisch (Amtssprache); Afrikaans und Deutsch sind ebenfalls verbreitet.',timezone:'UTC+2 · im Juni/Juli gleiche Uhrzeit wie Deutschland (MESZ)',intro:'Weite Wüstenlandschaften, die Namib, der Atlantik und beeindruckende Tierbeobachtungen prägen Namibia.',
+      facts:[
+        ['Klima & Reisezeit','Juni und Juli liegen in der Trockenzeit. Tagsüber ist es oft angenehm sonnig, nachts kann es besonders im Inland und in der Wüste deutlich abkühlen. Für Safaris ist die trockene Jahreszeit häufig günstig, weil Tiere an Wasserstellen leichter zu entdecken sind.'],
+        ['Landschaften','Namib-Wüste und Sossusvlei, Atlantikküste, Damaraland und Etosha gehören zu den bekanntesten Landschafts- und Naturregionen.'],
+        ['Unterwegs','Es herrscht Linksverkehr. Viele Nebenstrecken sind Schotterpisten. Plant Fahrten mit ausreichend Zeit, Pausen, Wasser und Treibstoffreserve. Überlandfahrten bei Dunkelheit möglichst vermeiden.']
+      ],
+      entry:[
+        ['Visum für deutsche Staatsangehörige','Für touristische Reisen ist seit April 2025 ein Visum erforderlich. Das Auswärtige Amt empfiehlt, das E-Visum vor der Abreise zu beantragen. Eine Beantragung bei Ankunft ist an zugelassenen Grenzübergängen ebenfalls vorgesehen.'],
+        ['Reisepass','Mindestens sechs Monate über das Reiseende hinaus gültig, mindestens drei freie Seiten, unbeschädigt und gut lesbar. Personalausweis reicht nicht.'],
+        ['Sicherheit unterwegs','Wertsachen nicht sichtbar im Fahrzeug lassen, Türen verriegeln, nur an belebten Tankstellen und Rastplätzen halten und möglichst bewachte Unterkünfte nutzen. In Windhuk und abgelegenen Gebieten besonders aufmerksam sein.'],
+        ['Gesundheit & Natur','Regionale und saisonale Gesundheitsrisiken beachten. Mückenschutz und eine reisemedizinische Beratung sind wichtig. In abgelegenen Gebieten kann medizinische Hilfe weit entfernt sein.']
+      ],
+      culture:[
+        ['Begrüßung & Umgang','Eine freundliche Begrüßung und ein respektvoller Umgang werden geschätzt. Vor dem Fotografieren von Menschen immer um Erlaubnis fragen.'],
+        ['Trinkgeld','In Restaurants sind etwa 10 % häufig üblich, sofern kein Servicebetrag enthalten ist. Für Guides und Fahrer ist ein freiwilliges Trinkgeld möglich.'],
+        ['Essen & Spezialitäten','Biltong (Trockenfleisch), Potjiekos (Eintopf) sowie an der Küste Fisch und Meeresfrüchte gehören zu bekannten kulinarischen Eindrücken.'],
+        ['Regeln beachten','Militärische und sicherheitsrelevante Einrichtungen nicht fotografieren. Natur- und Schutzgebietsregeln sowie lokale Hinweise respektieren.']
+      ],
+      official:'https://www.auswaertiges-amt.de/de/service/laender/namibia-node/namibiasicherheit-208314',
+      visa:'https://eservices.mhaiss.gov.na'
+    },
+    botswana:{
+      name:'Botswana',flag:'🇧🇼',capital:'Gaborone',currency:'Botswanischer Pula (BWP)',languages:'Englisch und Setswana.',timezone:'UTC+2 · im Juni/Juli gleiche Uhrzeit wie Deutschland (MESZ)',intro:'Das Okavango-Delta, der Chobe und die Weiten der Kalahari machen Botswana zu einem außergewöhnlichen Ziel für Natur- und Safari-Erlebnisse.',
+      facts:[
+        ['Klima & Reisezeit','Juni und Juli gehören zur trockenen, kühleren Jahreszeit. Die Tage sind oft sonnig, morgens und nachts kann es empfindlich kalt werden. Im Norden sind Wasserstände und Tierbewegungen regional unterschiedlich.'],
+        ['Natur & Tierwelt','Okavango-Delta, Chobe, Makgadikgadi-Salzpfannen und Kalahari prägen das Land. Botswana schützt große Naturräume und ist für seine Elefantenbestände bekannt.'],
+        ['Unterwegs','Es herrscht Linksverkehr. Nachtfahrten auf Überlandstraßen möglichst vermeiden: Wild- und Nutztiere können auf der Fahrbahn stehen. In abgelegenen Gebieten sind Tankstellen selten – Treibstoff und Wasser vorausplanen.']
+      ],
+      entry:[
+        ['Visum für deutsche Staatsangehörige','Mit regulärem deutschem Reisepass ist für touristische Aufenthalte kein Visum erforderlich. Die gebührenfreie Einreiseerlaubnis wird an der Grenze erteilt; maximal 90 Tage pro Kalenderjahr.'],
+        ['Reisepass','Mindestens sechs Monate gültig; mindestens vier freie Seiten werden empfohlen. Personalausweis reicht nicht.'],
+        ['Sicherheit unterwegs','Wertsachen und Dokumente nicht im Auto zurücklassen, Türen und Fenster verriegeln und nach Einbruch der Dunkelheit besonders vorsichtig sein. Demonstrationen meiden.'],
+        ['Gesundheit & Versorgung','Die medizinische Versorgung außerhalb größerer Zentren ist eingeschränkt. Eine Reiseversicherung mit medizinischer Evakuierung ist sinnvoll. Das Malariarisiko ist regional und saisonal unterschiedlich; im Norden einschließlich Chobe besteht auch im Juni/Juli ein Risiko.']
+      ],
+      culture:[
+        ['Begrüßung & Umgang','Eine höfliche Begrüßung ist wichtig. „Dumela“ ist ein gebräuchlicher Gruß. Lokale Bräuche respektieren und vor Fotos von Menschen um Erlaubnis fragen.'],
+        ['Trinkgeld','In Restaurants sind etwa 10 % üblich, wenn kein Servicebetrag enthalten ist. Für Safari-Guides ist ein freiwilliges Trinkgeld verbreitet.'],
+        ['Essen & Spezialitäten','Seswaa (langsam gegartes Fleisch), Bogobe (Hirse- oder Sorghumbrei), frischer Fisch aus dem Okavango und Vetkoek sind typische Speisen.'],
+        ['Natur & Gesetze','Wildtiere nicht füttern oder stören. Regeln in Schutzgebieten einhalten. Militärische und sicherheitsrelevante Einrichtungen nicht fotografieren.']
+      ],
+      official:'https://www.auswaertiges-amt.de/de/reiseundsicherheit/botsuanasicherheit-219522',
+      visa:'https://embassyofbotswana.de/en/faq/'
+    }
+  };
+  function renderCountryInfo(){
+    var c=countryInfoData[countryInfoSelection]||countryInfoData.namibia;
+    var tabs=[['facts','Facts'],['entry','Einreise & Sicherheit'],['culture','Kultur']];
+    var html='<section class="country-hero '+countryInfoSelection+'"><div class="country-hero-kicker">EURE REISEINFORMATIONEN</div><div class="country-hero-title">Deine Reise nach<br><strong>'+c.name+'</strong></div><div class="country-flag">'+c.flag+'</div></section>';
+    html+='<div class="country-switch"><button type="button" data-country="namibia" class="'+(countryInfoSelection==='namibia'?'selected':'')+'">🇳🇦 Namibia</button><button type="button" data-country="botswana" class="'+(countryInfoSelection==='botswana'?'selected':'')+'">🇧🇼 Botswana</button></div>';
+    html+='<div class="country-tabs">'+tabs.map(function(t){return '<button type="button" data-info-tab="'+t[0]+'" class="'+(countryInfoSection===t[0]?'selected':'')+'">'+t[1]+'</button>';}).join('')+'</div>';
+    if(countryInfoSection==='facts'){
+      html+='<section class="country-card"><h3>🌍 '+c.name+' im Überblick</h3><p>'+c.intro+'</p><div class="country-fact-row"><span>Hauptstadt</span><b>'+c.capital+'</b></div><div class="country-fact-row"><span>Währung</span><b>'+c.currency+'</b></div><div class="country-fact-row"><span>Sprache(n)</span><b>'+c.languages+'</b></div><div class="country-fact-row"><span>Zeitzone</span><b>'+c.timezone+'</b></div></section>';
+    }
+    var sections=countryInfoSection==='facts'?c.facts:(countryInfoSection==='entry'?c.entry:c.culture);
+    sections.forEach(function(item,i){html+='<section class="country-card"><h3>'+((countryInfoSection==='entry'&&i===0)?'🛂 ':countryInfoSection==='entry'&&i===2?'🛡️ ':countryInfoSection==='culture'&&i===2?'🍲 ':'✦ ')+item[0]+'</h3><p>'+item[1]+'</p></section>';});
+    if(countryInfoSection==='entry'){
+      html+='<section class="country-source-card"><b>Offizielle Informationen</b><p>Diese Hinweise sind eine Orientierung und sollten vor Abreise erneut geprüft werden. Stand der eingebundenen Informationen: 16.12.2026.</p><a href="'+c.official+'" target="_blank" rel="noopener">Auswärtiges Amt – Reise- und Sicherheitshinweise ↗</a><a href="'+c.visa+'" target="_blank" rel="noopener">Offizielle Einreiseinformationen ↗</a></section>';
+    }
+    html+='<div class="country-footnote">Hinweis: Einreise-, Sicherheits- und Gesundheitshinweise können sich bis zu eurer Reise im Juni/Juli 2027 ändern. Bitte vor Abflug erneut amtlich prüfen.</div>';
+    return html;
+  }
+
+  function renderCurrency(){
+    return '<div class="home-welcome"><div class="home-kicker">UNTERWEGS GUT RECHNEN</div><h2>Währungsrechner</h2><p>Euro, Namibia-Dollar und Botswana-Pula schnell umrechnen.</p></div>'+
+      '<section class="currency-panel">'+
+      '<div class="currency-live-head"><span class="currency-live-dot"></span><div><b>Tagesaktuelle Referenzkurse</b><small id="currency-updated">Kurse werden geladen …</small></div><button type="button" id="currency-refresh" aria-label="Kurse aktualisieren">↻</button></div>'+
+      '<label class="currency-label" for="currency-amount">Betrag</label><input id="currency-amount" class="currency-amount" type="number" inputmode="decimal" min="0" step="0.01" value="100" placeholder="Betrag eingeben">'+
+      '<div class="currency-select-row"><label><span>Von</span><select id="currency-from"><option value="EUR">🇪🇺 Euro (EUR)</option><option value="NAD">🇳🇦 Namibia-Dollar (NAD)</option><option value="BWP">🇧🇼 Botswana-Pula (BWP)</option></select></label><button type="button" id="currency-swap" class="currency-swap" aria-label="Währungen tauschen">⇄</button><label><span>Nach</span><select id="currency-to"><option value="NAD">🇳🇦 Namibia-Dollar (NAD)</option><option value="BWP">🇧🇼 Botswana-Pula (BWP)</option><option value="EUR">🇪🇺 Euro (EUR)</option></select></label></div>'+
+      '<div class="currency-result"><small>ERGEBNIS</small><strong id="currency-result-value">—</strong><span id="currency-result-name">Bitte Betrag eingeben</span></div>'+
+      '<div class="currency-rate" id="currency-rate-info">Wechselkurs wird abgerufen …</div>'+
+      '<p class="currency-disclaimer">Unverbindliche Referenzkurse zur Orientierung. Banken, Kartenanbieter und Wechselstuben können abweichende Kurse und Gebühren berechnen.</p>'+
+      '<div class="currency-source">Kursquelle: <a href="https://open-rates.currencyfreaks.com/rates?base=EUR" target="_blank" rel="noopener">CurrencyFreaks – Open Rates</a> · tägliche Aktualisierung</div>'+
+      '</section>';
+  }
+
+  var currencyRates = null;
+  var currencyRateDate = '';
+  function updateCurrencyResult(){
+    var amountEl=document.getElementById('currency-amount');
+    var fromEl=document.getElementById('currency-from');
+    var toEl=document.getElementById('currency-to');
+    if(!amountEl||!fromEl||!toEl||!currencyRates)return;
+    var amount=Number(String(amountEl.value).replace(',','.'));
+    var from=fromEl.value,to=toEl.value;
+    var resultEl=document.getElementById('currency-result-value');
+    var nameEl=document.getElementById('currency-result-name');
+    var rateEl=document.getElementById('currency-rate-info');
+    var fromRate=from==='EUR'?1:Number(currencyRates[from]);
+    var toRate=to==='EUR'?1:Number(currencyRates[to]);
+    if(!Number.isFinite(amount)||!Number.isFinite(fromRate)||!Number.isFinite(toRate)||fromRate<=0){
+      resultEl.textContent='—';nameEl.textContent='Bitte einen gültigen Betrag eingeben';return;
+    }
+    var rate=toRate/fromRate, result=amount*rate;
+    var symbols={EUR:'€',NAD:'N$',BWP:'P'};
+    resultEl.textContent=new Intl.NumberFormat('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2}).format(result)+' '+symbols[to];
+    nameEl.textContent=new Intl.NumberFormat('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2}).format(amount)+' '+from+' entsprechen';
+    rateEl.textContent='1 '+from+' = '+new Intl.NumberFormat('de-DE',{minimumFractionDigits:4,maximumFractionDigits:4}).format(rate)+' '+to+' · Stand: '+(currencyRateDate||'unbekannt');
+  }
+  async function loadCurrencyRates(force){
+    var updated=document.getElementById('currency-updated');
+    var cacheKey='nb2027_currency_rates_v1';
+    try{
+      var cached=null;
+      try{cached=JSON.parse(localStorage.getItem(cacheKey)||'null');}catch(e){}
+      if(!force&&cached&&cached.rates&&cached.savedAt&&Date.now()-cached.savedAt<6*60*60*1000){
+        currencyRates=cached.rates;currencyRateDate=cached.date||'';
+        if(updated)updated.textContent='Kursstand '+currencyRateDate+' · gespeichert';
+        updateCurrencyResult();return;
+      }
+      if(updated)updated.textContent='Aktuelle Tageskurse werden abgerufen …';
+      var response=await fetch('https://open-rates.currencyfreaks.com/rates?base=EUR',{cache:'no-store'});
+      if(!response.ok)throw new Error('Kursdienst nicht erreichbar');
+      var data=await response.json();
+      var rates=data.rates||data.data||{};
+      if(!rates.NAD||!rates.BWP)throw new Error('NAD/BWP fehlen in der Kursantwort');
+      currencyRates={NAD:Number(rates.NAD),BWP:Number(rates.BWP)};
+      currencyRateDate=data.date||data.updated||new Date().toISOString().slice(0,10);
+      localStorage.setItem(cacheKey,JSON.stringify({rates:currencyRates,date:currencyRateDate,savedAt:Date.now()}));
+      if(updated)updated.textContent='Kursstand '+currencyRateDate+' · täglich aktualisiert';
+      updateCurrencyResult();
+    }catch(err){
+      if(cached&&cached.rates){currencyRates=cached.rates;currencyRateDate=cached.date||'';if(updated)updated.textContent='Verbindung fehlgeschlagen · letzter gespeicherter Kurs '+currencyRateDate;updateCurrencyResult();}
+      else if(updated)updated.textContent='Kurse derzeit nicht abrufbar. Bitte später erneut versuchen.';
+      var rateEl=document.getElementById('currency-rate-info');if(rateEl&&!currencyRates)rateEl.textContent='Keine Kursdaten verfügbar.';
+    }
   }
 
   // ---------- Supabase Login ----------
@@ -2349,6 +2526,8 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
     else if(state.tab==='trip') html = renderTrip();
     else if(state.tab==='route') html = renderRoute();
     else if(state.tab==='experiences') html = renderLodgeExperiences();
+    else if(state.tab==='country-info') html = renderCountryInfo();
+    else if(state.tab==='currency') html = renderCurrency();
     else if(state.tab==='wildlife') html = renderWildlife();
     else if(state.tab==='fuel') html = renderFuel();
     else if(state.tab==='settings') html = renderSettings();
@@ -2405,6 +2584,23 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
         scheduleNavHide();
       });
     });
+    if(state.tab==='country-info'){
+      document.querySelectorAll('[data-country]').forEach(function(btn){btn.addEventListener('click',function(){countryInfoSelection=btn.getAttribute('data-country');render();});});
+      document.querySelectorAll('[data-info-tab]').forEach(function(btn){btn.addEventListener('click',function(){countryInfoSection=btn.getAttribute('data-info-tab');render();});});
+    }
+    if(state.tab==='currency'){
+      var amount=document.getElementById('currency-amount');
+      var from=document.getElementById('currency-from');
+      var to=document.getElementById('currency-to');
+      var swap=document.getElementById('currency-swap');
+      var refresh=document.getElementById('currency-refresh');
+      if(amount)amount.addEventListener('input',updateCurrencyResult);
+      if(from)from.addEventListener('change',updateCurrencyResult);
+      if(to)to.addEventListener('change',updateCurrencyResult);
+      if(swap)swap.addEventListener('click',function(){var v=from.value;from.value=to.value;to.value=v;updateCurrencyResult();});
+      if(refresh)refresh.addEventListener('click',function(){loadCurrencyRates(true);});
+      loadCurrencyRates(false);
+    }
     if(state.tab==='personal-antje' || state.tab==='personal-dirk'){
       var person=state.tab==='personal-antje'?'Antje':'Dirk';
       if(!state.settings.personalPackingLists) state.settings.personalPackingLists={Antje:[],Dirk:[]};
