@@ -744,6 +744,42 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
 .country-footnote{font-size:11px;line-height:1.5;color:#fff;background:rgba(22,39,31,.8);border-radius:12px;padding:12px;margin:6px 0 18px}
 </style>
 
+
+<style id="park-fees-style">
+.parkfees-hero{padding:24px 21px 23px;border-radius:22px;background:linear-gradient(125deg,rgba(18,45,34,.94),rgba(40,78,59,.84)),linear-gradient(135deg,#315a4b,#b47b3f);color:#fff;margin-bottom:12px}
+.parkfees-kicker{font:600 10px 'IBM Plex Mono',monospace;letter-spacing:.15em;color:#edbd82}
+.parkfees-hero h2{font:600 29px/1.08 'Fraunces',Georgia,serif;margin:20px 0 8px;color:#fff}
+.parkfees-hero p{font-size:13px;line-height:1.5;color:#f5f2e9;margin:0}
+.parkfees-switch{display:flex;gap:8px;padding:5px;margin:12px 0 14px;background:rgba(255,251,240,.9);border-radius:16px}
+.parkfees-switch button{flex:1;border:0;border-radius:12px;padding:12px 8px;background:transparent;color:#315a4b;font-weight:700}
+.parkfees-switch button.active{background:#315a4b;color:#fff;box-shadow:0 3px 9px #0002}
+.parkfees-alert{padding:14px 15px;border-radius:15px;background:#edf3e9;color:#2d4d3d;font-size:12px;line-height:1.55;margin-bottom:14px;border:1px solid #d5e1d3}
+.parkfees-alert.warning{background:#fff2df;border-color:#f0d2a8;color:#65451f}
+.parkfees-card{background:#fffdf7;border-radius:19px;padding:16px;margin:0 0 13px;color:#293a31;box-shadow:0 6px 18px rgba(0,0,0,.12);border:1px solid rgba(255,255,255,.85)}
+.parkfees-card-top{display:flex;gap:12px;align-items:center;margin-bottom:14px}
+.parkfees-icon{width:48px;height:48px;border-radius:15px;background:#e8eee5;display:grid;place-items:center;font-size:27px;flex-shrink:0}
+.parkfees-card-heading h3{margin:0 0 4px;color:#2d5141;font:600 19px/1.15 'Fraunces',Georgia,serif}
+.parkfees-card-heading small{font-size:11px;color:#778078}
+.parkfees-prices{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.parkfees-prices>div{background:#f3f1e8;border-radius:12px;padding:10px}
+.parkfees-prices small{display:block;color:#70786f;font-size:10px;line-height:1.3}
+.parkfees-prices b{display:block;color:#2d5141;font-size:17px;margin-top:5px}
+.parkfees-total{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid #e8e4da;font-size:11px;color:#647068}
+.parkfees-total strong{font-size:14px;color:#b56d25;text-align:right}
+.parkfees-hours{padding:12px 0 7px;display:grid;gap:5px}
+.parkfees-hours span{font-size:11px;color:#315a4b}
+.parkfees-hours>strong{font-size:13px;color:#2d3e34}
+.parkfees-hours>small{font-size:10px;line-height:1.4;color:#737b73}
+.parkfees-card p{font-size:12px;line-height:1.55;color:#49564d;margin:9px 0}
+.parkfees-card>a{font-size:11px;color:#315a4b;text-decoration:underline;font-weight:650}
+.parkfees-proposed,.parkfees-note{background:rgba(255,252,242,.96);border-radius:16px;padding:15px;margin:12px 0;color:#35473c;font-size:12px;line-height:1.55}
+.parkfees-proposed{border-left:4px solid #d79b47}
+.parkfees-proposed p{margin:7px 0 0}
+.parkfees-note ul{padding-left:18px;margin:8px 0 0}
+.parkfees-note li{margin:5px 0}
+.parkfees-footer{font-size:10px;color:#fff;text-align:center;padding:8px 0 18px;text-shadow:0 1px 3px #0008}
+</style>
+
 </head>
 <body>
 <div id="app">
@@ -2096,6 +2132,7 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
       ['experiences','🌅','Lodge-Erlebnisse & Tagesplanung','Aktivitäten nach Unterkunft und Datum'],
       ['currency','💱','Währungsrechner','Euro · Namibia-Dollar · Botswana-Pula'],
       ['country-info','🌍','Länderinfos','Namibia & Botswana · Fakten · Einreise · Kultur'],
+      ['park-fees','🦓','Nationalparks & Eintritt','Eintritt · Fahrzeug · Öffnungszeiten · Selbstfahrer'],
       ['checklist','☑️','Checkliste','Aufgaben vor der Abreise'],
       ['personal-antje','👩🏻‍🧳','Antjes Packliste','Kleidung und Persönliches'],
       ['personal-dirk','👨🏻‍🧳','Dirks Packliste','Kleidung und Persönliches'],
@@ -2177,6 +2214,46 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
       html+='<section class="country-source-card"><b>Offizielle Informationen</b><p>Diese Hinweise sind eine Orientierung und sollten vor Abreise erneut geprüft werden. Stand der eingebundenen Informationen: 16.12.2026.</p><a href="'+c.official+'" target="_blank" rel="noopener">Auswärtiges Amt – Reise- und Sicherheitshinweise ↗</a><a href="'+c.visa+'" target="_blank" rel="noopener">Offizielle Einreiseinformationen ↗</a></section>';
     }
     html+='<div class="country-footnote">Hinweis: Einreise-, Sicherheits- und Gesundheitshinweise können sich bis zu eurer Reise im Juni/Juli 2027 ändern. Bitte vor Abflug erneut amtlich prüfen.</div>';
+    return html;
+  }
+
+
+  var parkCountry='namibia';
+  var parkFeeData={
+    namibia:[
+      {name:'Bwabwata National Park',area:'Zambezi Region · Namibia',icon:'🐘',person:200,vehicle:60,hours:'Sonnenaufgang bis Sonnenuntergang',hoursNote:'Für Mahango wird ungefähr 06:00–18:00 genannt; saisonale Abweichungen möglich.',detail:'Der Park umfasst mehrere Core Areas. Eintritt wird an den jeweiligen Ranger-/Parkzugängen geregelt. Für ausländische Erwachsene gilt der Tarif der Kategorie 2.',source:'https://www.meft.gov.na/frequently-asked-questions/what-are-the-entry-permit-requirements-for-the-various-parks-in-namibia-/136/'},
+      {name:'Bwabwata · Mahango Core Area',area:'Mahango Gate · nahe Divundu',icon:'🦛',person:200,vehicle:60,hours:'Sonnenaufgang bis Sonnenuntergang',hoursNote:'Orientierungswert etwa 06:00–18:00; vor Ort bestätigen.',detail:'Zufahrt über Mahango Gate. Für die Fluss-Schleifen ist ein 4x4 empfehlenswert. Die Gebühren sind die Bwabwata-Kategorie-2-Gebühren, kein zusätzlicher eigener Parktarif.',source:'https://campesa.org/parks/mahango-game-reserve'},
+      {name:'Bwabwata · Kwando Core Area',area:'Susuwe Gate · östlicher Bwabwata',icon:'🦒',person:200,vehicle:60,hours:'Sonnenaufgang bis Sonnenuntergang',hoursNote:'Keine verlässlich publizierte feste Uhrzeit für Susuwe Gate gefunden.',detail:'Der offizielle Bwabwata-Managementplan nennt Susuwe Gate als Zugang zur Kwando Core Area. Tarif wie Bwabwata Kategorie 2; Gate-Zeit vor dem Besuch lokal bestätigen.',source:'https://meft.gov.na/files/files/Bwabwata%20National%20Park%20Management%20Plan.pdf'}
+    ],
+    botswana:[
+      {name:'Chobe National Park',area:'Sedudu / Ngoma / weitere Gates · Botswana',icon:'🐘',person:270,vehicle:115,hours:'April–September: 06:00–18:30',hoursNote:'Oktober–März: 05:30–19:00. Für eure Reise im Juni/Juli gilt der saisonale Zeitraum April–September.',detail:'Zuletzt bestätigter Tarif für internationale Selbstfahrer: 270 BWP je Erwachsenem und Tag plus 115 BWP je ausländisch zugelassenem Privatfahrzeug unter 3.500 kg und Tag. Der 2026 vorgeschlagene neue Tarif wurde laut HATAB am 27.03.2026 noch nicht umgesetzt. Gültigkeit nach 31.03.2027 offen.',source:'https://chobenationalpark.co.za/chobe-national-park-gates-rules/'},
+      {name:'Makgadikgadi Pans National Park',area:'Botswana · Kategorie B',icon:'🦓',person:190,vehicle:75,hours:'April–September: tagsüber; saisonale Gate-Zeiten prüfen',hoursNote:'Einheitliche saisonale Zeiten werden für mehrere DWNP-Parks genannt; eine separate offizielle Zeitangabe für jedes Gate war nicht auffindbar.',detail:'Zuletzt bestätigter Tarif für internationale Selbstfahrer: 190 BWP je Erwachsenem und Tag plus 75 BWP je ausländisch zugelassenem Privatfahrzeug unter 3.500 kg und Tag. Gültigkeit nach 31.03.2027 offen.',source:'https://travelafrica.guide/de/fees/'},
+      {name:'Nxai Pan National Park',area:'Botswana · Kategorie B',icon:'🦒',person:190,vehicle:75,hours:'April–September: 06:00–18:30',hoursNote:'Oktober–März: 05:30–19:00. Gate-Zeiten können saisonal angepasst werden.',detail:'Zuletzt bestätigter Tarif für internationale Selbstfahrer: 190 BWP je Erwachsenem und Tag plus 75 BWP je ausländisch zugelassenem Privatfahrzeug unter 3.500 kg und Tag. Die Zufahrt ist sandig; 4x4 erforderlich. Gültigkeit nach 31.03.2027 offen.',source:'https://campesa.org/parks/nxai-pan-national-park'}
+    ]
+  };
+  function renderParkFees(){
+    var nam=parkCountry==='namibia';
+    var list=parkFeeData[parkCountry];
+    var html='<section class="parkfees-hero"><div class="parkfees-kicker">SELBSTFAHRER · NATIONALPARKS</div><h2>Parkeintritt &amp;<br>Fahrzeuggebühren</h2><p>Was ihr für eure Safari mit dem eigenen Mietwagen einplanen solltet.</p></section>';
+    html+='<div class="parkfees-switch"><button type="button" data-park-country="namibia" class="'+(nam?'active':'')+'">🇳🇦 Namibia</button><button type="button" data-park-country="botswana" class="'+(!nam?'active':'')+'">🇧🇼 Botswana</button></div>';
+    if(nam){
+      html+='<div class="parkfees-alert"><b>Namibia · Tarif ab 01.04.2026</b><br>Ausländische Erwachsene: 200 NAD pro Person/Tag. Mietwagen bis 10 Sitzplätze: 60 NAD/Tag. Für 2 Erwachsene + 1 Fahrzeug: <strong>460 NAD pro Tag</strong>. Die Gebühr gilt für Bwabwata (Kategorie 2).</div>';
+    }else{
+      html+='<div class="parkfees-alert warning"><b>Botswana · Reisezeit Juni/Juli 2027</b><br>Die folgenden Werte sind die zuletzt bestätigten Tarife bis 31.03.2027. Eine Erhöhung wurde 2026 vorgeschlagen, aber am 27.03.2026 laut HATAB noch nicht umgesetzt. Für eure Reisedaten ist der neue Tarif noch offen.</div>';
+    }
+    list.forEach(function(p){
+      var pair=p.person*2+p.vehicle;
+      html+='<article class="parkfees-card"><div class="parkfees-card-top"><span class="parkfees-icon">'+p.icon+'</span><div class="parkfees-card-heading"><h3>'+p.name+'</h3><small>'+p.area+'</small></div></div>';
+      html+='<div class="parkfees-prices"><div><small>Erwachsene · pro Person/Tag</small><b>'+p.person+' '+(nam?'NAD':'BWP')+'</b></div><div><small>Fahrzeug · pro Tag</small><b>'+p.vehicle+' '+(nam?'NAD':'BWP')+'</b></div></div>';
+      html+='<div class="parkfees-total"><span>2 Erwachsene + 1 Fahrzeug</span><strong>'+pair+' '+(nam?'NAD':'BWP')+' / Tag</strong></div>';
+      html+='<div class="parkfees-hours"><span>🕒 <b>Öffnungszeiten</b></span><strong>'+p.hours+'</strong><small>'+p.hoursNote+'</small></div>';
+      html+='<p>'+p.detail+'</p><a href="'+p.source+'" target="_blank" rel="noopener">Quelle &amp; weitere Informationen ↗</a></article>';
+    });
+    if(!nam){
+      html+='<section class="parkfees-proposed"><b>Vorgeschlagene, aber nicht als umgesetzt bestätigte Erhöhung 2026</b><p>Im veröffentlichten Entwurf standen für internationale Selbstfahrer 500 BWP pro Erwachsenem + 138 BWP Fahrzeug im Chobe sowie 380 BWP pro Erwachsenem + 90 BWP Fahrzeug in den übrigen Parks. Diese Werte sind <strong>keine bestätigten Tarife</strong> und werden deshalb nicht als gültige Preise angesetzt.</p></section>';
+    }
+    html+='<section class="parkfees-note"><b>Wichtig für eure Planung</b><ul><li>Gebühren werden pro Person und pro Fahrzeug berechnet.</li><li>Bei Botswana hängen die Fahrzeugkosten von der Zulassung ab. Hier ist ein ausländisch zugelassener Mietwagen unter 3.500 kg angenommen.</li><li>Mahango und Kwando sind Core Areas innerhalb des Bwabwata National Park. Die App zeigt denselben Bwabwata-Tarif, nicht zwei unterschiedliche Preislisten.</li><li>Gebühren und Öffnungszeiten vor der Fahrt nochmals beim Park bzw. der Behörde bestätigen. Preise für 2027/28 können sich ändern.</li></ul></section>';
+    html+='<div class="parkfees-footer">Recherche-Stand: 16. Dezember 2026 · Keine verbindliche Gebührenzusage.</div>';
     return html;
   }
 
@@ -2527,6 +2604,7 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
     else if(state.tab==='route') html = renderRoute();
     else if(state.tab==='experiences') html = renderLodgeExperiences();
     else if(state.tab==='country-info') html = renderCountryInfo();
+    else if(state.tab==='park-fees') html = renderParkFees();
     else if(state.tab==='currency') html = renderCurrency();
     else if(state.tab==='wildlife') html = renderWildlife();
     else if(state.tab==='fuel') html = renderFuel();
@@ -2584,6 +2662,11 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
         scheduleNavHide();
       });
     });
+    if(state.tab==='park-fees'){
+      document.querySelectorAll('[data-park-country]').forEach(function(btn){
+        btn.addEventListener('click',function(){parkCountry=btn.getAttribute('data-park-country');render();});
+      });
+    }
     if(state.tab==='country-info'){
       document.querySelectorAll('[data-country]').forEach(function(btn){btn.addEventListener('click',function(){countryInfoSelection=btn.getAttribute('data-country');render();});});
       document.querySelectorAll('[data-info-tab]').forEach(function(btn){btn.addEventListener('click',function(){countryInfoSection=btn.getAttribute('data-info-tab');render();});});
