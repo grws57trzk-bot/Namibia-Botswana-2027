@@ -2569,7 +2569,7 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
       var travelDay = i===0 ? '20.06.2027' : x[2];
       html+='<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;'+(i?'border-top:1px solid var(--border);':'')+'">';
       html+='<div style="min-width:0"><div style="font-size:11px;color:var(--sand-dim);margin-bottom:4px">FAHRTAG · '+escapeAttr(travelDay)+'</div>';
-      html+='<div style="font-weight:600;line-height:1.35">'+escapeAttr(x[0])+' → '+escapeAttr(x[1])+'</div></div>';
+      html+='<div style="font-weight:600;line-height:1.35">'+escapeAttr(x[0])+' → '+escapeAttr(x[1])+(i===0 ? ' <span style="color:#d00000;font-weight:900;font-size:22px" aria-label="Test Pluszeichen">+</span>' : '')+'</div></div>';
       html+='<div style="flex-shrink:0;font-size:17px;font-weight:700;color:var(--gold)">'+escapeAttr(x[3])+'</div></div>';
     });
     html+='</div>';
