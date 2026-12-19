@@ -2706,13 +2706,32 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
       html+='<div class="card" style="padding:8px;overflow:hidden"><img src="'+BOOKED_ROUTE_MAP+'" alt="Reiseroute Namibia und Botswana mit den Lodge-Standorten" style="display:block;width:100%;height:auto;border-radius:12px"></div>';
     }
     html+='<div class="section-title">Fahretappen</div><div class="card">';
+    var ROUTE_TIMING = [
+      {depart:'Nach Mietwagenübernahme, möglichst bis 10:00',arrive:'ca. 3 Std. 17 Min. später',note:'Ankunftstag: erst einchecken und erholen. Die Abfahrt hängt von eurer tatsächlichen Flugankunft und Mietwagenübernahme ab.'},
+      {depart:'06:00 Uhr',arrive:'ca. 12:45 Uhr',note:'Lange Etappe. Früh losfahren, damit ihr vor dem Abend ankommt und am 23.06. ausgeruht früh zum Mahango Core Area starten könnt.'},
+      {depart:'08:00 Uhr',arrive:'ca. 10:48 Uhr',note:'Kurze bis mittlere Etappe. Genug Zeit zum Ankommen und für einen entspannten Nachmittag an der Lodge.'},
+      {depart:'08:00 Uhr',arrive:'ca. 10:17 Uhr',note:'Ankunft mit ausreichend Puffer. Der geplante Game Drive Richtung Ngoma Gate ist am 27.06. vorgesehen.'},
+      {depart:'08:00 Uhr',arrive:'ca. 09:00 Uhr',note:'Grenzübertritt einplanen – die tatsächliche Ankunft kann sich durch Formalitäten verzögern. Für die Bootssafari am Nachmittag genügend Reserve lassen.'},
+      {depart:'07:30 Uhr',arrive:'ca. 12:05 Uhr',note:'Mit Tank- und Pausenpuffer rechnen. So bleibt nach dem Einchecken noch etwas vom Nachmittag.'},
+      {depart:'07:00 Uhr',arrive:'ca. 10:10 Uhr',note:'Früh ankommen und ausruhen. Am 03.07. ist der Selbstfahrer-Ausflug zum Nxai Pan National Park und zu den Baines Baobabs geplant.'},
+      {depart:'08:00 Uhr',arrive:'ca. 09:00 Uhr',note:'Kurze Etappe. Früh ankommen und den Nachmittag entspannt am Boteti River verbringen; die Ausflüge starten am Folgetag.'},
+      {depart:'07:00 Uhr',arrive:'ca. 10:30 Uhr',note:'Früh starten, damit ihr am Ziel noch Zeit zum Einchecken und Erholen habt.'},
+      {depart:'06:00 Uhr',arrive:'ca. 12:00–13:00 Uhr',note:'Lange Fahrt mit Grenzübertritt. Unbedingt Zeit für die Grenze und Pausen einplanen; möglichst nicht später losfahren.'},
+      {depart:'15:30 Uhr',arrive:'ca. 16:30 Uhr',note:'Für den Rückflug um 20:35 Uhr. Damit bleibt Reserve für Verkehr, Tankstopp und Mietwagenrückgabe. Bei Verzögerungen entsprechend früher starten.'}
+    ];
     BOOKED_ROUTE_STAGES.forEach(function(x,i){
       var travelDay = i===0 ? '20.06.2027' : x[2];
-      html+='<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;'+(i?'border-top:1px solid var(--border);':'')+'">';
-      html+='<div style="min-width:0"><div style="font-size:11px;color:var(--sand-dim);margin-bottom:4px">FAHRTAG · '+escapeAttr(travelDay)+'</div>';
+      var timing = ROUTE_TIMING[i];
+      html+='<div style="padding:15px 0;'+(i?'border-top:1px solid var(--border);':'')+'">';
+      html+='<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px">';
+      html+='<div style="min-width:0;flex:1"><div style="font-size:11px;color:var(--sand-dim);margin-bottom:5px">FAHRTAG · '+escapeAttr(travelDay)+'</div>';
       html+='<div style="font-weight:600;line-height:1.35">'+escapeAttr(x[0])+' → '+escapeAttr(x[1])+'</div></div>';
-      html+='<div style="flex-shrink:0;font-size:17px;font-weight:700;color:var(--gold)">'+escapeAttr(x[3])+'</div></div>';
+      html+='<div style="flex-shrink:0;text-align:right"><div style="font-size:17px;font-weight:700;color:var(--gold)">'+escapeAttr(x[3])+'</div><div style="font-size:12px;color:var(--sand-dim);margin-top:3px">⏱ '+escapeAttr(x[4])+'</div></div></div>';
+      html+='<div style="margin-top:12px;padding:12px 13px;border-radius:13px;background:rgba(201,154,70,.12);border:1px solid rgba(201,154,70,.2);color:var(--sand)">';
+      html+='<div style="display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;font-weight:600"><span>🚙 Abfahrt: '+escapeAttr(timing.depart)+'</span><span>📍 Ankunft: '+escapeAttr(timing.arrive)+'</span></div>';
+      html+='<div style="font-size:12px;line-height:1.5;color:var(--sand-dim);margin-top:7px">'+escapeAttr(timing.note)+'</div></div></div>';
     });
+    html+='<p class="note" style="margin-top:14px">Fahrzeiten sind die Werte aus eurer Reisemappe. Die Ankunftszeiten sind daraus abgeleitete Richtwerte und enthalten nicht automatisch längere Pausen, Grenzformalitäten oder Verzögerungen auf Schotter- und Sandpisten. Plant dafür zusätzliche Zeit ein.</p>';
     html+='</div>';
     return html;
   }
