@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#171310">
-<title>Reisekasse · Namibia & Botswana 2027</title>
+<title>TEST · Reisekasse Namibia & Botswana 2027</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Fraunces:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -2559,6 +2559,19 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
   }
 
   function renderRoute(){
+    var routeAdvice = [
+      {depart:"Abhängig von der Landung und Fahrzeugübernahme",arrival:"Nach Mietwagenübernahme",note:"Erster Fahrtag. Plane Zeit für Einreise, Gepäck und Fahrzeugübernahme ein. Keine feste Sundowner-Zusage einplanen.",roads:"B6 ab Flughafen Richtung Windhoek, anschließend über die B1 nach Norden Richtung Otjiwarongo. Die Lodge liegt laut Betreiber 18 km abseits der B1 auf einer Schotterzufahrt. Höher gelegener Wagen empfohlen; die letzten Kilometer sind ausdrücklich Gravel.",surface:"B6/B1 asphaltiert; letzte ca. 18 km Schotter (Lodge-Zufahrt)."},
+      {depart:"06:00 Uhr",arrival:"ca. 14:00–15:00 Uhr",note:"Lange Etappe. Früh starten und unterwegs nur kurze Pausen einplanen. Bei pünktlicher Ankunft bleibt eventuell Zeit für eine Aktivität am späten Nachmittag – bitte vorab bei Mobola bestätigen.",roads:"Voraussichtlich ab Aloegrove zurück zur B1, dann über B1/B8 Richtung Rundu/Divundu; die letzten Kilometer zur Mobola Lodge über lokale Zufahrtsstraßen. Mobola beschreibt die Anfahrt ab Rundu über die B8 und anschließend über Abzweige zur Lodge.",surface:"Hauptstraßen B1/B8; lokale Lodge-Zufahrt. Exakte Streckenführung und Zustand der Nebenstraßen vor Abfahrt prüfen."},
+      {depart:"08:30 Uhr",arrival:"ca. 12:00 Uhr",note:"Relativ kurze Etappe. Bei normalem Verlauf bleibt ausreichend Zeit zum Einchecken und für eine Nachmittags- oder Sundowner-Aktivität in Namushasha. Aktivität vorab reservieren.",roads:"Mobola liegt bei Divundu; Namushasha River Camping2Go liegt weiter westlich im Bwabwata-/Kongola-Gebiet. Die genaue Zufahrt und Straßenfolge bitte mit aktueller Navigation und Unterkunftsangaben abgleichen.",surface:"Hauptverbindung in der Region überwiegend über die B8; Zufahrt zur Unterkunft separat prüfen. Keine verlässliche Aussage zum gesamten Belag der letzten Zufahrt."},
+      {depart:"06:30 Uhr",arrival:"ca. 12:00–13:30 Uhr",note:"Grenzübertritt nach Botswana einplanen. Die reine Fahrzeit enthält mögliche Wartezeiten an der Grenze nicht zuverlässig. Früh losfahren; Nachmittagsaktivitäten nur nach bestätigter Ankunftszeit buchen.",roads:"Die Etappe führt Richtung Katima Mulilo und über den Grenzübergang Ngoma nach Botswana zum Chobe River Camp. Grenzformalitäten und mögliche Wartezeiten zusätzlich berücksichtigen. Exakte Straßenfolge ab Namushasha vor Abfahrt mit Navigation prüfen.",surface:"B8/Region Katima Mulilo: genaue Zufahrt, Belag und Zustand im Grenz- und Lodgebereich aktuell prüfen."},
+      {depart:"09:00 Uhr",arrival:"ca. 10:30–11:00 Uhr",note:"Kurze Etappe innerhalb der Kasane-Region. Genügend Zeit für Check-in und eigene Unternehmungen.",roads:"Kurze Verbindung vom Chobe River Camp in die Kasane-Region. Die genaue Route hängt von der Unterkunftszufahrt und dem gewählten Grenz-/Straßenverlauf ab; Navigation vor Ort verwenden.",surface:"Straßenbelag auf der konkreten Zufahrt nicht verifiziert; auf Wildwechsel und Tiere am Straßenrand achten."},
+      {depart:"07:00 Uhr",arrival:"ca. 12:30–13:30 Uhr",note:"Mittellange Etappe. Pausen einplanen und früh starten, damit am Nachmittag noch Zeit in der Nata Lodge bleibt.",roads:"Kasane–Nata führt über die A33/A3-Verbindungen der Region; Nata Lodge beschreibt ihre Lage rund 10 km südlich von Nata an der A3. Die konkrete Abzweigung anhand aktueller Navigation prüfen.",surface:"A3 als Hauptverbindung; Lodge-Zufahrt und mögliche Baustellen/Schäden aktuell prüfen. Mit Rindern, Eseln und Wildtieren auch auf Asphalt rechnen."},
+      {depart:"07:00 Uhr",arrival:"ca. 11:00–12:00 Uhr",note:"Bei normalem Verlauf bleibt der Nachmittag zur Erholung und für Aktivitäten in Leopard Plains. Sundowner- oder Pirschfahrtzeiten direkt mit der Lodge abstimmen.",roads:"Leopard Plains liegt laut Lodge an der A3, etwa 80 km östlich von Maun bzw. rund 210 km von Nata; die letzten ca. 2 km führen vom Gate zum Camp.",surface:"A3-Hauptstraße; letzte Zufahrt ab Gate. Kein 4x4 laut Lodge erforderlich; aktuellen Zustand der Zufahrt prüfen."},
+      {depart:"09:00 Uhr",arrival:"ca. 10:30–11:00 Uhr",note:"Kurze Etappe. Der Tag bleibt weitgehend für die Aktivitäten in Boteti frei.",roads:"Die beiden Unterkünfte liegen im weiteren Makgadikgadi-/Boteti-Gebiet. Die genaue Verbindung und Zufahrt sind anhand der aktuellen Lodge-Wegbeschreibung zu prüfen.",surface:"Belag und Zustand der konkreten Verbindung nicht verifiziert. Vor Abfahrt klären, ob Sand-/Schotterabschnitte oder saisonale Einschränkungen bestehen."},
+      {depart:"06:30 Uhr",arrival:"ca. 11:00–12:30 Uhr",note:"Früh starten und Pausen einplanen. Nach Ankunft bleibt voraussichtlich Zeit für den Nachmittag; Sundowner-Aktivität vorher mit Kukama abstimmen.",roads:"Die Route führt aus dem Boteti-/Makgadikgadi-Gebiet Richtung Kukama Bush Camp. Die genaue Straßenfolge hängt von den tatsächlichen Camp-Koordinaten und der Zufahrt ab; bitte vorab direkt beim Camp bestätigen.",surface:"Straßenbelag nicht verifiziert. Für mögliche Schotter-, Sand- oder Farmzufahrten genügend Zeit einplanen."},
+      {depart:"06:00 Uhr",arrival:"ca. 13:00–15:00 Uhr",note:"Lange Etappe mit Grenzübertritt nach Namibia. Zusätzliche Zeit für Grenzformalitäten einplanen. Keine Aktivität fest buchen, bevor die Lodge die späteste Ankunft bestätigt hat.",roads:"Grenzübertritt über Buitepos/Mamuno ist für diese Verbindung naheliegend; danach Richtung Gobabis und weiter zur Eningu-Zufahrt. Eningu nennt ab Gobabis die B6, anschließend M51 und Straße 1471 mit Farmzufahrt.",surface:"B6/M51 und lokale Straßen; die letzten Kilometer zur Lodge führen über Farmzufahrten. Zustand und genaue Route vorab mit Eningu bestätigen."},
+      {depart:"Ca. 15:00 Uhr (spätestens nach bestätigter Planung)",arrival:"ca. 16:00 Uhr",note:"Rückfahrt zum Flughafen. Für Mietwagenrückgabe und internationalen Rückflug ausreichend Reserve einplanen. Abfahrtszeit anhand Check-in-Vorgaben und Mietwagenrückgabe bestätigen.",roads:"Eningu beschreibt die direkte Anfahrt zum Flughafen: Farmzufahrt zurück zur Straße 1471, dann M51 Richtung B6; auf der B6 weiter zum Hosea-Kutako-Flughafen.",surface:"Farmzufahrt zunächst unbefestigt; anschließend M51/B6. Die genaue Zufahrt ist ausgeschildert, aber vor Abfahrt mit der Lodge abstimmen."}
+    ];
     var html='<div class="section-title">Reiseroute · Namibia & Botswana 2027</div>';
     html+='<div class="trip-hero"><h2>🗺️ Unsere Reiseroute</h2><div class="route">20. Juni – 10. Juli 2027</div></div>';
     if(BOOKED_ROUTE_MAP){
@@ -2567,12 +2580,24 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
     html+='<div class="section-title">Fahretappen</div><div class="card">';
     BOOKED_ROUTE_STAGES.forEach(function(x,i){
       var travelDay = i===0 ? '20.06.2027' : x[2];
-      html+='<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;'+(i?'border-top:1px solid var(--border);':'')+'">';
-      html+='<div style="min-width:0"><div style="font-size:11px;color:var(--sand-dim);margin-bottom:4px">FAHRTAG · '+escapeAttr(travelDay)+'</div>';
-      html+='<div style="font-weight:600;line-height:1.35">'+escapeAttr(x[0])+' → '+escapeAttr(x[1])+(i===0 ? ' <span style="color:#d00000;font-weight:900;font-size:22px" aria-label="Test Pluszeichen">+</span>' : '')+'</div></div>';
-      html+='<div style="flex-shrink:0;font-size:17px;font-weight:700;color:var(--gold)">'+escapeAttr(x[3])+'</div></div>';
+      var a=routeAdvice[i] || {};
+      html+='<details style="border-top:'+(i?'1px solid var(--border)':'none')+';padding:0">';
+      html+='<summary style="list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0;cursor:pointer">';
+      html+='<div style="min-width:0;flex:1"><div style="font-size:11px;color:var(--sand-dim);margin-bottom:4px">FAHRTAG · '+escapeAttr(travelDay)+'</div>';
+      html+='<div style="font-weight:600;line-height:1.35">'+escapeAttr(x[0])+' → '+escapeAttr(x[1])+'</div></div>';
+      html+='<div style="display:flex;align-items:center;gap:9px;flex-shrink:0"><span style="font-size:17px;font-weight:700;color:var(--gold)">'+escapeAttr(x[3])+'</span><span aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;width:27px;height:27px;border-radius:50%;background:var(--gold);color:white;font-size:19px;font-weight:600">+</span></div></summary>';
+      html+='<div style="padding:2px 0 15px 0;border-top:1px solid var(--border);font-size:13px;line-height:1.5">';
+      html+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 0">';
+      html+='<div><div style="font-size:10px;color:var(--sand-dim);text-transform:uppercase">Empfohlene Abfahrt</div><strong>'+escapeAttr(a.depart||'Bitte vor Ort abstimmen')+'</strong></div>';
+      html+='<div><div style="font-size:10px;color:var(--sand-dim);text-transform:uppercase">Reine Fahrzeit</div><strong>'+escapeAttr(x[4]||'Nicht angegeben')+'</strong></div>';
+      html+='<div><div style="font-size:10px;color:var(--sand-dim);text-transform:uppercase">Geschätzte Ankunft</div><strong>'+escapeAttr(a.arrival||'Abhängig von Pausen')+'</strong></div>';
+      html+='<div><div style="font-size:10px;color:var(--sand-dim);text-transform:uppercase">Aufenthalt</div><strong>'+escapeAttr(x[5]||'')+'</strong></div></div>';
+      html+='<div style="background:rgba(190,130,55,.10);border-radius:10px;padding:10px 12px"><strong>Hinweis zur Tagesplanung</strong><div style="margin-top:4px">'+escapeAttr(a.note||'Pausen und Ankunftszeit vor Ort berücksichtigen.')+'</div></div>';
+      html+='<div style="margin-top:10px;background:rgba(124,154,95,.10);border:1px solid rgba(124,154,95,.22);border-radius:10px;padding:10px 12px"><strong>🛣️ Straßen &amp; Fahrbahnbelag</strong><div style="margin-top:5px">'+escapeAttr(a.roads||'Straßenfolge und Zufahrt vor Abfahrt anhand aktueller Navigation und Lodge-Angaben prüfen.')+'</div><div style="margin-top:6px;color:var(--sand-dim)"><strong>Belag:</strong> '+escapeAttr(a.surface||'Nicht verifiziert – bitte vor Abfahrt prüfen.')+'</div><div style="margin-top:6px;color:var(--sand-dim);font-size:11px">Hinweis: Straßen- und Zufahrtszustand kann sich ändern. Keine Garantie für Schlaglöcher, Sand- oder Baustellenfreiheit.</div></div>';
+      html+='</div></details>';
     });
     html+='</div>';
+    html+='<p style="font-size:11px;color:var(--sand-dim);line-height:1.45;margin:10px 2px">Abfahrts- und Ankunftszeiten sind Planungsvorschläge, keine garantierten Zeiten. Pausen, Straßenverhältnisse und Grenzformalitäten können die Fahrtdauer verlängern. Aktivitäten und Sundowner bitte direkt bei der jeweiligen Lodge bestätigen.</p>';
     return html;
   }
 
@@ -2669,8 +2694,21 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
     updateCloudStatusDot();
     var prevScroll = main.scrollTop;
     var tabChanged = (state.tab !== lastRenderedTab);
+    // Geöffnete Fahretappen beim Neuzeichnen (z.B. Cloud-Synchronisierung) offen halten.
+    var openDetails = [];
+    if(!tabChanged){
+      Array.prototype.forEach.call(main.querySelectorAll('details'), function(el, index){
+        if(el.open) openDetails.push(index);
+      });
+    }
     main.innerHTML = html;
     nav.innerHTML = homeLogoOpened ? renderNav() : '';
+    if(!tabChanged && openDetails.length){
+      var newDetails = main.querySelectorAll('details');
+      openDetails.forEach(function(index){
+        if(newDetails[index]) newDetails[index].open = true;
+      });
+    }
     main.scrollTop = tabChanged ? 0 : prevScroll;
     lastRenderedTab = state.tab;
     bindEvents();
