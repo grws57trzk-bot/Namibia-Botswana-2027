@@ -1334,6 +1334,7 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
       if(!Array.isArray(state.settings.personalPackingLists.Dirk)) state.settings.personalPackingLists.Dirk=[];
       if(!Array.isArray(state.settings.itineraryEntries)) state.settings.itineraryEntries=[];
       if(!Array.isArray(state.settings.checklistEntries)) state.settings.checklistEntries=[];
+      if(!Array.isArray(state.settings.shoppingList)) state.settings.shoppingList=[];
       if(!Array.isArray(state.settings.insuranceEntries)) state.settings.insuranceEntries=[];
       if(!Array.isArray(state.settings.emergencyContacts)) state.settings.emergencyContacts=[];
       if(typeof state.settings.accessCode !== 'string') state.settings.accessCode='';
@@ -1777,6 +1778,39 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
       html+='</div>';
     });
     if(!items.length)html+='<div class="empty">Noch keine Einträge.</div>';
+    return html;
+  }
+
+  
+  function renderShoppingList(){
+    var items = Array.isArray(state.settings.shoppingList) ? state.settings.shoppingList : [];
+    var open = items.filter(function(x){ return !x.done; }).length;
+    var done = items.length - open;
+    var html = '<div class="section-title">Einkaufsliste Namibia</div>';
+    html += '<div class="trip-hero"><h2>🛒 Was brauchen wir?</h2><div class="route">'+open+' offen · '+done+' erledigt</div>';
+    html += '<div class="progress"><i style="width:'+(items.length?Math.round(done/items.length*100):0)+'%"></i></div></div>';
+    html += '<div class="section-title">Neuen Einkauf eintragen</div><div class="card">';
+    html += '<div class="field"><label>Was möchten oder müssen wir einkaufen?</label><input id="shop-text" type="text" maxlength="120" placeholder="z. B. Trinkwasser für die Fahrt"></div>';
+    html += '<div class="fuel-grid"><div class="field"><label>Menge</label><input id="shop-quantity" type="text" maxlength="40" placeholder="z. B. 2 Packungen"></div>';
+    html += '<div class="field"><label>Kategorie</label><select id="shop-category"><option>Lebensmittel & Getränke</option><option>Camping & Haushalt</option><option>Auto & Reise</option><option>Drogerie & Gesundheit</option><option>Technik</option><option>Sonstiges</option></select></div></div>';
+    html += '<div class="field"><label>Notiz (optional)</label><input id="shop-note" type="text" maxlength="180" placeholder="z. B. am ersten Tag in Windhoek"></div>';
+    html += '<button class="save-btn" id="shop-add">＋ Zur Einkaufsliste hinzufügen</button></div>';
+    var cats = ['Lebensmittel & Getränke','Camping & Haushalt','Auto & Reise','Drogerie & Gesundheit','Technik','Sonstiges'];
+    cats.forEach(function(cat){
+      var list = items.filter(function(x){ return (x.category||'Sonstiges')===cat; });
+      if(!list.length) return;
+      html += '<div class="section-title">'+escapeAttr(cat)+'</div><div class="card list-transparent">';
+      list.forEach(function(x){
+        html += '<div class="check-row '+(x.done?'done':'')+'" style="display:flex;align-items:flex-start;gap:10px;padding:10px 0">';
+        html += '<button class="chip confirm-chip'+(x.done?' active':'')+'" data-shop-done="'+escapeAttr(x.id)+'" style="cursor:pointer;flex-shrink:0">'+(x.done?'✓ Erledigt':'○ Offen')+'</button>';
+        html += '<div style="flex:1;min-width:0;'+(x.done?'text-decoration:line-through;opacity:.65':'')+'"><b>'+escapeAttr(x.text)+'</b>';
+        if(x.quantity) html += '<div style="font-size:12px;color:var(--sand-dim);margin-top:3px">Menge: '+escapeAttr(x.quantity)+'</div>';
+        if(x.note) html += '<div style="font-size:12px;color:var(--sand-dim);margin-top:3px">'+escapeAttr(x.note)+'</div>';
+        html += '</div><button class="del-btn" data-shop-del="'+escapeAttr(x.id)+'" style="position:static">✕</button></div>';
+      });
+      html += '</div>';
+    });
+    if(!items.length) html += '<div class="empty">Noch keine Einkäufe eingetragen. Fügt hier alles hinzu, was ihr in Namibia besorgen möchtet.</div>';
     return html;
   }
 
@@ -2229,7 +2263,7 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
   function renderNav(){
     var items=[['dashboard','⌂','Start'],['trip','▣','Reise'],['packing','🎒','Packliste'],['more','•••','Mehr']];
     return items.map(function(t){
-      var moreTabs=['history','form','stats','route','experiences','currency','checklist','personal-antje','personal-dirk','wildlife','fuel','insurance','emergency','cancellation','settings'];
+      var moreTabs=['history','form','stats','route','experiences','currency','checklist','personal-antje','personal-dirk','wildlife','fuel','insurance','emergency','cancellation','shopping','settings'];
       var active=state.tab===t[0] || (t[0]==='more' && moreTabs.indexOf(state.tab)!==-1);
       return '<button data-tab="'+t[0]+'" class="'+(active?'active':'')+'"><span class="primary-nav-icon">'+t[1]+'</span><span class="nav-label">'+t[2]+'</span></button>';
     }).join('');
@@ -2334,6 +2368,7 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
       ['insurance','🛡️','Versicherungen','Policen und wichtige Daten'],
       ['emergency','🆘','Notfall & medizinische Hilfe','Notrufnummern · Kliniken · Botschaften · Karte'],
       ['cancellation','⏰','Stornierungsfristen','Kostenlose Stornierung · Zahlungsfristen · Mietwagen'],
+      ['shopping','🛒','Einkaufsliste','Einkäufe für Namibia planen'],
       ['settings','⚙️','Einstellungen','Personen und App-Verwaltung']
     ];
     (state.settings.customTabs||[]).forEach(function(t){
@@ -2820,6 +2855,7 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
     else if(state.tab==='personal-dirk') html = renderPersonalPacking('Dirk');
     else if(state.tab==='packing') html = renderPacking();
     else if(state.tab==='checklist') html = renderChecklist();
+    else if(state.tab==='shopping') html = renderShoppingList();
     else if(state.tab==='stats') html = renderStats();
     else if(state.tab==='trip') html = renderTrip();
     else if(state.tab==='route') html = renderRoute();
@@ -2921,6 +2957,40 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
         scheduleNavHide();
       });
     });
+
+    if(state.tab==='shopping'){
+      if(!Array.isArray(state.settings.shoppingList)) state.settings.shoppingList=[];
+      var shopAdd=document.getElementById('shop-add');
+      if(shopAdd) shopAdd.addEventListener('click',function(){
+        var field=document.getElementById('shop-text');
+        var itemText=field ? field.value.trim() : '';
+        if(!itemText){showToast('Bitte einen Einkauf eintragen');return;}
+        state.settings.shoppingList.push({
+          id:String(Date.now())+'-'+Math.floor(Math.random()*10000),
+          text:itemText,
+          quantity:document.getElementById('shop-quantity').value.trim(),
+          category:document.getElementById('shop-category').value || 'Sonstiges',
+          note:document.getElementById('shop-note').value.trim(),
+          done:false
+        });
+        persistSettings();render();showToast('Zur Einkaufsliste hinzugefügt');
+      });
+      document.querySelectorAll('[data-shop-done]').forEach(function(btn){
+        btn.addEventListener('click',function(){
+          var id=btn.getAttribute('data-shop-done');
+          var item=state.settings.shoppingList.find(function(x){return String(x.id)===String(id);});
+          if(!item)return;
+          item.done=!item.done;persistSettings();render();
+        });
+      });
+      document.querySelectorAll('[data-shop-del]').forEach(function(btn){
+        btn.addEventListener('click',function(){
+          var id=btn.getAttribute('data-shop-del');
+          state.settings.shoppingList=state.settings.shoppingList.filter(function(x){return String(x.id)!==String(id);});
+          persistSettings();render();showToast('Eintrag gelöscht');
+        });
+      });
+    }
     if(state.tab==='notes'){
       document.querySelectorAll('[data-travel-note]').forEach(function(area){
         area.addEventListener('input',function(){
