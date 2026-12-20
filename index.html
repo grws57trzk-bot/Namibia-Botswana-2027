@@ -56,8 +56,9 @@
     overflow:hidden;
   }
   #app{
-    max-width:520px;
-    margin:0 auto;
+    width:100%;
+    max-width:none;
+    margin:0;
     height:100vh;
     height:100dvh;
     display:flex;
@@ -4089,5 +4090,45 @@ header div[style*="opacity:.6"]{
 })();
 </script>
 
+
+
+<style id="responsive-device-layout-v2">
+/* Responsive layout: nutzt die komplette Gerätebreite, ohne das bestehende Design zu verändern. */
+html, body { width:100%; min-width:0; }
+#app { width:100vw!important; max-width:none!important; margin:0!important; }
+main { min-width:0; width:100%; }
+main > * { min-width:0; }
+img, video, canvas, svg { max-width:100%; }
+
+/* Tablet / größere Displays: Inhalte bekommen mehr Platz und ordnen sich in Spalten. */
+@media (min-width:700px) {
+  header { padding-left:clamp(22px,3vw,48px)!important; padding-right:clamp(22px,3vw,48px)!important; }
+  main { padding-left:clamp(22px,3vw,48px)!important; padding-right:clamp(22px,3vw,48px)!important; }
+  .home-shortcuts, .more-tools-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+  .home-trip-image { height:clamp(190px,24vw,300px); }
+  .polaroid-entry { width:min(100%,460px); }
+}
+@media (min-width:1050px) {
+  main { padding-left:clamp(36px,5vw,84px)!important; padding-right:clamp(36px,5vw,84px)!important; }
+  .home-shortcuts, .more-tools-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
+}
+
+/* Querformat auf iPhone und iPad: kompakter Kopfbereich, bessere Nutzung der Höhe. */
+@media (orientation:landscape) and (max-height:600px) {
+  header { padding-top:8px!important; padding-bottom:8px!important; }
+  header h1 { font-size:clamp(20px,3vw,26px)!important; }
+  main { padding-top:12px!important; padding-bottom:calc(78px + env(safe-area-inset-bottom))!important; }
+  .home-trip-image { height:clamp(120px,32vh,220px); }
+  .home-welcome { padding:13px 16px 14px; margin-bottom:12px; }
+  .home-welcome h2 { font-size:clamp(28px,4vw,36px); }
+  .home-shortcuts, .more-tools-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+
+/* Schmale Geräte bleiben bewusst einspaltig und behalten die vorhandene Schriftgestaltung. */
+@media (max-width:699px) and (orientation:portrait) {
+  main { padding-left:16px!important; padding-right:16px!important; }
+  .home-trip-image { height:clamp(142px,25vh,220px); }
+}
+</style>
 </body>
 </html>
