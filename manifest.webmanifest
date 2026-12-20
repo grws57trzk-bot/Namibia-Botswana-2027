@@ -1,0 +1,10 @@
+{
+  "name": "Namibia & Botswana 2027",
+  "short_name": "Namibia 2027",
+  "start_url": "./index-test-offline.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#17212b",
+  "theme_color": "#17212b",
+  "icons": []
+}
