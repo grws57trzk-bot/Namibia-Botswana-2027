@@ -1,8 +1,8 @@
-/* Namibia & Botswana 2027 – Offline Cache */
-const CACHE_NAME = 'namibia-botswana-2027-offline-v1';
+/* Namibia & Botswana 2027 – Offline Cache V5 */
+const CACHE_NAME = 'namibia-botswana-2027-offline-v5';
 const APP_SHELL = [
   './',
-  './index-test-offline.html',
+  './index-test-offline-v5.html',
   './manifest.webmanifest'
 ];
 
@@ -17,8 +17,9 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys().then(keys => Promise.all(
-      keys.filter(key => key.startsWith('namibia-botswana-2027-offline-') && key !== CACHE_NAME)
-          .map(key => caches.delete(key))
+      keys
+        .filter(key => key.startsWith('namibia-botswana-2027-offline-') && key !== CACHE_NAME)
+        .map(key => caches.delete(key))
     )).then(() => self.clients.claim())
   );
 });
@@ -30,37 +31,39 @@ self.addEventListener('fetch', event => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Navigation: try the network first so normal online updates are seen,
-  // then fall back to the cached test app when the device is offline.
   if (request.mode === 'navigate') {
-    event.respondWith(
-      fetch(request).then(response => {
+    event.respondWith((async () => {
+      try {
+        const response = await fetch(request);
         if (response && response.ok) {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
+          const cache = await caches.open(CACHE_NAME);
+          await cache.put(request, response.clone());
         }
         return response;
-      }).catch(async () => {
+      } catch (err) {
         const cache = await caches.open(CACHE_NAME);
-        return (await cache.match(request)) ||
-               (await cache.match('./index-test-offline.html')) ||
-               (await cache.match('./'));
-      })
-    );
+        return (await cache.match(request, { ignoreSearch: true })) ||
+               (await cache.match('./index-test-offline-v5.html', { ignoreSearch: true })) ||
+               (await cache.match('./', { ignoreSearch: true })) ||
+               new Response('Die Offline-Version wurde noch nicht vollständig gespeichert. Bitte einmal mit Internetverbindung öffnen.', {
+                 status: 503,
+                 headers: { 'Content-Type': 'text/plain; charset=utf-8' }
+               });
+      }
+    })());
     return;
   }
 
-  // Same-origin app assets are cache-first; save successful responses.
-  event.respondWith(
-    caches.match(request).then(cached => {
-      if (cached) return cached;
-      return fetch(request).then(response => {
-        if (response && response.ok) {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
-        }
-        return response;
-      });
-    })
-  );
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    const cached = await cache.match(request, { ignoreSearch: true });
+    if (cached) return cached;
+    try {
+      const response = await fetch(request);
+      if (response && response.ok) await cache.put(request, response.clone());
+      return response;
+    } catch (err) {
+      return new Response('', { status: 504, statusText: 'Offline' });
+    }
+  })());
 });
