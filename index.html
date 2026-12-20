@@ -3,7 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<style id="double-tap-reset-info">/* Doppeltipp-Zurücksetzen wird per JS unten realisiert, da CSS allein kein Zoom-Reset kann */</style>
+<style id="double-tap-reset-info">/* Doppeltipp-Zurücksetzen wird per JS unten realisiert, da CSS allein kein Zoom-Reset kann */
+  .spar-month{padding:15px!important}
+  .spar-month-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:10px}
+  .spar-month-head span{font-weight:700;color:#e5b96e}
+  .spar-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .spar-fields label,.spar-note-label{display:flex;flex-direction:column;gap:6px;font-size:12px;color:#e8d8bd}
+  .spar-fields input,.spar-note-label input{width:100%;box-sizing:border-box;border:1px solid rgba(255,255,255,.16);border-radius:11px;padding:10px;background:rgba(0,0,0,.24);color:#fff}
+  .spar-note-label{margin-top:10px}
+  .spar-goal{padding:18px!important}
+  .spar-total-label{font-size:12px;color:#d9c7aa;margin-top:16px}
+  .spar-total{font-size:32px;font-weight:800;margin:3px 0 12px}
+  .spar-summary{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;margin-top:9px;color:#e5d7c1}
+  .spar-summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .spar-summary-grid .card{padding:13px!important;margin:0}
+  .spar-summary-grid small{display:block;color:#d7c4a6;font-size:11px;margin-bottom:6px}
+  .spar-summary-grid b{font-size:15px}
+  .spar-hint{font-size:12px;color:#d7c4a6;margin:0 2px 12px}
+</style>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#171310">
@@ -2174,6 +2191,56 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
     return html;
   }
 
+
+  // ---------- Spartracker ----------
+  var SPAR_MONTHS = [
+    'September 2026','Oktober 2026','November 2026','Dezember 2026',
+    'Januar 2027','Februar 2027','März 2027','April 2027','Mai 2027','Juni 2027'
+  ];
+  function getSparData(){
+    if(!state.settings.sparTracker || typeof state.settings.sparTracker!=='object'){
+      state.settings.sparTracker={
+        goal:12000, start:0,
+        months:[
+          {dirk:4000,antje:100,note:'Übrig geblieben von 2026'},
+          {dirk:800,antje:100,note:''},
+          {dirk:3000,antje:100,note:'Weihnachtsgeld und Spargeld'},
+          {dirk:'',antje:100,note:''},{dirk:'',antje:100,note:''},
+          {dirk:'',antje:100,note:''},{dirk:'',antje:100,note:''},
+          {dirk:'',antje:100,note:''},{dirk:'',antje:100,note:''},
+          {dirk:'',antje:100,note:''}
+        ]
+      };
+      persistSettings();
+    }
+    var d=state.settings.sparTracker;
+    if(!Array.isArray(d.months)) d.months=[];
+    while(d.months.length<SPAR_MONTHS.length) d.months.push({dirk:'',antje:'',note:''});
+    return d;
+  }
+  function sparNum(v){ var n=Number(String(v===null||v===undefined?'':v).replace(',','.')); return isFinite(n)?n:0; }
+  function sparEuro(v){ return sparNum(v).toLocaleString('de-DE',{style:'currency',currency:'EUR'}); }
+  function renderSpartracker(){
+    var d=getSparData(), totalDirk=0,totalAntje=0, rows='';
+    d.months.forEach(function(m,i){
+      totalDirk+=sparNum(m.dirk); totalAntje+=sparNum(m.antje);
+      rows+='<div class="card spar-month"><div class="spar-month-head"><b>'+SPAR_MONTHS[i]+'</b><span>'+sparEuro(sparNum(m.dirk)+sparNum(m.antje))+'</span></div>';
+      rows+='<div class="spar-fields"><label>Dirk (€)<input inputmode="decimal" type="number" step="0.01" min="0" data-spar-month="'+i+'" data-spar-key="dirk" value="'+(m.dirk===''?'':escapeAttr(m.dirk))+'" placeholder="0,00"></label>';
+      rows+='<label>Antje (€)<input inputmode="decimal" type="number" step="0.01" min="0" data-spar-month="'+i+'" data-spar-key="antje" value="'+(m.antje===''?'':escapeAttr(m.antje))+'" placeholder="0,00"></label></div>';
+      rows+='<label class="spar-note-label">Notiz<input type="text" data-spar-month="'+i+'" data-spar-key="note" value="'+escapeAttr(m.note||'')+'" placeholder="Optionale Notiz"></label></div>';
+    });
+    var saved=sparNum(d.start)+totalDirk+totalAntje, goal=sparNum(d.goal), left=Math.max(0,goal-saved);
+    var progress=goal>0?Math.min(100,saved/goal*100):0;
+    var remainingMonths=d.months.filter(function(m){return m.dirk==='' && m.antje==='';}).length;
+    var average=remainingMonths?left/remainingMonths:0;
+    return '<div class="home-welcome"><div class="home-kicker">REISEBUDGET 2027</div><h2>💰 Unser Spartracker</h2><p>Gemeinsam auf Namibia &amp; Botswana sparen.</p></div>'+
+      '<div class="card spar-goal"><div class="spar-fields"><label>Sparziel (€)<input inputmode="decimal" type="number" min="0" step="0.01" data-spar-setting="goal" value="'+escapeAttr(d.goal)+'"></label><label>Startguthaben (€)<input inputmode="decimal" type="number" min="0" step="0.01" data-spar-setting="start" value="'+escapeAttr(d.start)+'"></label></div>'+
+      '<div class="spar-total-label">Gesamt gespart</div><div class="spar-total">'+sparEuro(saved)+'</div><div class="progress"><i style="width:'+progress.toFixed(1)+'%"></i></div><div class="spar-summary"><span>'+progress.toFixed(1).replace('.',',')+' % erreicht</span><span>Noch offen: <b>'+sparEuro(left)+'</b></span></div></div>'+
+      '<div class="spar-summary-grid"><div class="card"><small>Dirk eingezahlt</small><b>'+sparEuro(totalDirk)+'</b></div><div class="card"><small>Antje eingezahlt</small><b>'+sparEuro(totalAntje)+'</b></div><div class="card"><small>Ø nötig pro Restmonat</small><b>'+sparEuro(average)+'</b></div></div>'+
+      '<div class="section-title">Monatliche Einzahlungen</div><p class="spar-hint">Beträge und Notizen lassen sich jederzeit ändern. Änderungen werden mit der App synchronisiert.</p>'+rows+
+      '<button class="tool-btn" type="button" id="spar-reset">Spartracker auf Tabellenwerte zurücksetzen</button>';
+  }
+
   function renderMore(){
     var tools=[
       ['history','📒','Ausgabenverlauf','Alle Buchungen und Belege'],
@@ -2189,6 +2256,7 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
       ['personal-dirk','👨🏻‍🧳','Dirks Packliste','Kleidung und Persönliches'],
       ['wildlife','🦁','Safari-Tagebuch','Tiersichtungen festhalten'],
       ['fuel','⛽','Tankbuch','Tankstopps und Verbrauch'],
+      ['spartracker','💰','Spartracker','Sparziel und monatliche Einzahlungen'],
       ['insurance','🛡️','Versicherungen','Policen und wichtige Daten'],
       ['emergency','🆘','Notfallkontakte','Wichtige Telefonnummern'],
       ['settings','⚙️','Einstellungen','Personen und App-Verwaltung']
@@ -2687,6 +2755,7 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
     else if(state.tab==='currency') html = renderCurrency();
     else if(state.tab==='wildlife') html = renderWildlife();
     else if(state.tab==='fuel') html = renderFuel();
+    else if(state.tab==='spartracker') html = renderSpartracker();
     else if(state.tab==='settings') html = renderSettings();
     else if(state.tab==='insurance') html = renderInsurance();
     else if(state.tab==='emergency') html = renderEmergency();
@@ -2737,6 +2806,28 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
 
   // ---------- Events ----------
   function bindEvents(){
+    if(state.tab==='spartracker'){
+      document.querySelectorAll('[data-spar-month]').forEach(function(input){
+        input.addEventListener('change',function(){
+          var d=getSparData(),i=Number(input.getAttribute('data-spar-month')),key=input.getAttribute('data-spar-key');
+          if(!d.months[i]) d.months[i]={dirk:'',antje:'',note:''};
+          d.months[i][key]=key==='note'?input.value:(input.value===''?'':Math.max(0,sparNum(input.value)));
+          persistSettings(); render();
+        });
+      });
+      document.querySelectorAll('[data-spar-setting]').forEach(function(input){
+        input.addEventListener('change',function(){
+          var d=getSparData(),key=input.getAttribute('data-spar-setting');
+          d[key]=Math.max(0,sparNum(input.value)); persistSettings(); render();
+        });
+      });
+      var resetSpar=document.getElementById('spar-reset');
+      if(resetSpar) resetSpar.addEventListener('click',function(){
+        if(!confirm('Spartracker wirklich auf die ursprünglichen Tabellenwerte zurücksetzen?')) return;
+        delete state.settings.sparTracker; getSparData(); persistSettings(); render(); showToast('Spartracker zurückgesetzt');
+      });
+    }
+
     var logoOpen=document.getElementById('open-trip-from-logo');
     if(logoOpen) logoOpen.addEventListener('click',function(){
       homeLogoOpened=true;
@@ -3763,6 +3854,44 @@ header div[style*="opacity:.6"]{
 .lodge-plan-tags{display:flex;flex-wrap:wrap;gap:6px}
 .lodge-plan-tags span{padding:5px 9px;border-radius:20px;background:#e8eee6;color:#355746;font-size:11px;font-weight:600}
 @media(max-width:390px){.lodge-plan-day{grid-template-columns:58px minmax(0,1fr);gap:8px}.lodge-plan-title h3{font-size:17px}.lodge-plan-copy p{font-size:12px}}
+
+
+/* Spartracker: bessere Lesbarkeit auf hellen Karten */
+.spar-month .spar-fields label,
+.spar-month .spar-note-label,
+.spar-goal .spar-fields label {
+  color: #30271f !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  line-height: 1.35 !important;
+}
+.spar-month .spar-fields input,
+.spar-month .spar-note-label input,
+.spar-goal .spar-fields input {
+  color: #211b15 !important;
+  background: #fffdf6 !important;
+  border: 1px solid rgba(48,39,31,.28) !important;
+}
+.spar-month .spar-fields input::placeholder,
+.spar-month .spar-note-label input::placeholder {
+  color: #776e64 !important;
+  opacity: 1;
+}
+.spar-month-head b {
+  color: #30271f !important;
+  font-size: 17px !important;
+  font-weight: 800 !important;
+}
+.spar-month-head span {
+  color: #98601f !important;
+  font-weight: 800 !important;
+}
+.spar-total-label,
+.spar-summary,
+.spar-hint,
+.spar-summary-grid small {
+  color: #30271f !important;
+}
 
 </style>
 <script>
