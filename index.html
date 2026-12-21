@@ -2065,9 +2065,8 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
       (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   }
   function updateReiseColumnsV10(){
-    if(!isIPadReiseV11()) return;
-    // Wichtig: die alten Inline-Regeln mit !important entfernen.
-    // Sie hatten die Querformat-CSS-Regeln uebersteuert.
+    // V14: Auch auf dem iPhone die aus V10 stammenden Inline-!important
+    // entfernen. Danach steuert das bestehende Original-CSS die Ausrichtung.
     document.querySelectorAll('.lodge-itinerary-grid,.flight-rental-grid').forEach(function(el){
       el.style.removeProperty('grid-template-columns');
       el.style.removeProperty('display');
@@ -2103,7 +2102,7 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
     var entries=state.settings.itineraryEntries.slice().sort(function(a,b){return a.date.localeCompare(b.date)||a.id-b.id;});
     var tripName = state.settings.tripName || 'Namibia & Botswana 2027';
     var editEntry = state.editingTripId ? state.settings.itineraryEntries.find(function(e){return e.id===state.editingTripId;}) : null;
-    var html='<div class="section-title">Reiseplan <span style="font-size:10px;color:#f3d18d">TEST V13</span></div><div class="trip-hero"><h2>🗺️ '+escapeAttr(tripName)+'</h2><div class="route">'+dayLabel(state.settings.tripStart)+' bis '+dayLabel(state.settings.tripEnd)+'</div></div>';
+    var html='<div class="section-title">Reiseplan <span style="font-size:10px;color:#f3d18d">TEST V14</span></div><div class="trip-hero"><h2>🗺️ '+escapeAttr(tripName)+'</h2><div class="route">'+dayLabel(state.settings.tripStart)+' bis '+dayLabel(state.settings.tripEnd)+'</div></div>';
     // Die Reisedaten bleiben gespeichert und werden oben angezeigt. Die Bearbeitungsfelder
     // werden auf dieser Seite ausgeblendet, damit hier nur die gebuchten Lodges erscheinen.
     state.tripAddOpen=false;
