@@ -945,7 +945,7 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
 
   async function cloudRequest(method, body){
     var token = await getValidAccessToken();
-    var url = SUPABASE_URL + '/rest/v1/reisekasse_sync?id=eq.' + encodeURIComponent(CLOUD_ID);
+    var url = SUPABASE_URL + '/rest/v1/reisekasse_sync' + (method === 'GET' ? '?id=eq.' + encodeURIComponent(CLOUD_ID) : '');
     var headers = {
       'apikey': SUPABASE_KEY,
       'Authorization': 'Bearer ' + token,
@@ -985,7 +985,7 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
         var incomingRaw = JSON.stringify(d);
         if(incomingRaw === lastCloudSnapshot) return;
         if(isPoll && isEditingNow()) return;
-        if(Date.now() - lastLocalChangeAt < 2000) return;
+        if(cloudSaveTimer || Date.now() - lastLocalChangeAt < 2000) return;
         lastCloudSnapshot = incomingRaw;
         if(Array.isArray(d.expenses)) state.expenses = d.expenses;
         if(d.settings) state.settings = Object.assign(state.settings, d.settings);
@@ -1022,6 +1022,7 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
       cloudStatus = 'error';
       lastCloudError = 'Cloud-Speichern fehlgeschlagen: ' + e.message;
       console.warn('Cloud-Speicherung fehlgeschlagen.', e);
+      showToast('Cloud-Speicherung fehlgeschlagen. Bitte Statuspunkt prüfen.');
       render();
     }
   }
@@ -1063,7 +1064,7 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
     if(!authSession) return;
     lastLocalChangeAt = Date.now();
     clearTimeout(cloudSaveTimer);
-    cloudSaveTimer = setTimeout(saveCloudData, 350);
+    cloudSaveTimer = setTimeout(function(){cloudSaveTimer=null;saveCloudData();}, 350);
   }
 
   function startCloudSync(){
@@ -1372,12 +1373,13 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
     // Die gebuchten Lodges auch ohne aktive Cloud-Anmeldung lokal anzeigen.
     // Nach dem Cloud-Laden wird derselbe Import erneut geprüft; vorhandene
     // Einträge werden anhand Kategorie + Name nicht doppelt angelegt.
-    importAloegroveLodgesOnce();
+    if(!authSession) importAloegroveLodgesOnce();
     render();
 
     if(authSession){
       loadCloudData().then(function(){
-        importAloegroveLodgesOnce();
+        // Never automatically overwrite shared data with device-local imports.
+        // Existing cloud data is authoritative when signed in.
         checkAccessGate();
         render();
         startCloudSync();
@@ -2102,7 +2104,7 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
     var entries=state.settings.itineraryEntries.slice().sort(function(a,b){return a.date.localeCompare(b.date)||a.id-b.id;});
     var tripName = state.settings.tripName || 'Namibia & Botswana 2027';
     var editEntry = state.editingTripId ? state.settings.itineraryEntries.find(function(e){return e.id===state.editingTripId;}) : null;
-    var html='<div class="section-title">Reiseplan <span style="font-size:10px;color:#f3d18d">TEST V14</span></div><div class="trip-hero"><h2>🗺️ '+escapeAttr(tripName)+'</h2><div class="route">'+dayLabel(state.settings.tripStart)+' bis '+dayLabel(state.settings.tripEnd)+'</div></div>';
+    var html='<div class="section-title">Reiseplan <span style="font-size:10px;color:#f3d18d">TEST SYNC V15</span></div><div class="trip-hero"><h2>🗺️ '+escapeAttr(tripName)+'</h2><div class="route">'+dayLabel(state.settings.tripStart)+' bis '+dayLabel(state.settings.tripEnd)+'</div></div>';
     // Die Reisedaten bleiben gespeichert und werden oben angezeigt. Die Bearbeitungsfelder
     // werden auf dieser Seite ausgeblendet, damit hier nur die gebuchten Lodges erscheinen.
     state.tripAddOpen=false;
