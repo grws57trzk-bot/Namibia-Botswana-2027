@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="de">
-<head>
+<head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style id="double-tap-reset-info">/* Doppeltipp-Zurücksetzen wird per JS unten realisiert, da CSS allein kein Zoom-Reset kann */
@@ -2059,19 +2059,58 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
     return html;
   }
 
+  // V11: Nur iPad; iPhone behaelt exakt den bestehenden DOM- und CSS-Aufbau.
+  function isIPadReiseV11(){
+    return /iPad/i.test(navigator.userAgent) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  }
+  function updateReiseColumnsV10(){
+    if(!isIPadReiseV11()) return;
+    // Wichtig: die alten Inline-Regeln mit !important entfernen.
+    // Sie hatten die Querformat-CSS-Regeln uebersteuert.
+    document.querySelectorAll('.lodge-itinerary-grid,.flight-rental-grid').forEach(function(el){
+      el.style.removeProperty('grid-template-columns');
+      el.style.removeProperty('display');
+    });
+  }
+  function fixIPadReisePhotosV11(){
+    if(!isIPadReiseV11()) return;
+    document.querySelectorAll('.lodge-itinerary-grid details.lodge-tap-details, .flight-rental-item details.lodge-tap-details').forEach(function(details){
+      var summary = details.querySelector('summary');
+      if(!summary || details.previousElementSibling && details.previousElementSibling.classList.contains('reise-ipad-photo-v11')) return;
+      var first = summary.firstElementChild;
+      if(!first || !first.querySelector('img')) return;
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'reise-ipad-photo-v11';
+      button.setAttribute('aria-label','Reisedetails aufklappen');
+      button.setAttribute('aria-expanded',details.open?'true':'false');
+      while(first.firstChild) button.appendChild(first.firstChild);
+      first.remove();
+      while(summary.firstChild) button.appendChild(summary.firstChild);
+      summary.style.setProperty('display','none','important');
+      details.parentNode.insertBefore(button,details);
+      button.addEventListener('click',function(){
+        details.open=!details.open;
+        button.setAttribute('aria-expanded',details.open?'true':'false');
+      });
+    });
+  }
+  window.addEventListener('resize',function(){if(state.tab==='trip') updateReiseColumnsV10();});
+  window.addEventListener('orientationchange',function(){setTimeout(function(){if(state.tab==='trip') updateReiseColumnsV10();},300);});
   function renderTrip(){
     ensureAloegroveTripStages();
     var entries=state.settings.itineraryEntries.slice().sort(function(a,b){return a.date.localeCompare(b.date)||a.id-b.id;});
     var tripName = state.settings.tripName || 'Namibia & Botswana 2027';
     var editEntry = state.editingTripId ? state.settings.itineraryEntries.find(function(e){return e.id===state.editingTripId;}) : null;
-    var html='<div class="section-title">Reiseplan</div><div class="trip-hero"><h2>🗺️ '+escapeAttr(tripName)+'</h2><div class="route">'+dayLabel(state.settings.tripStart)+' bis '+dayLabel(state.settings.tripEnd)+'</div></div>';
+    var html='<div class="section-title">Reiseplan <span style="font-size:10px;color:#f3d18d">TEST V13</span></div><div class="trip-hero"><h2>🗺️ '+escapeAttr(tripName)+'</h2><div class="route">'+dayLabel(state.settings.tripStart)+' bis '+dayLabel(state.settings.tripEnd)+'</div></div>';
     // Die Reisedaten bleiben gespeichert und werden oben angezeigt. Die Bearbeitungsfelder
     // werden auf dieser Seite ausgeblendet, damit hier nur die gebuchten Lodges erscheinen.
     state.tripAddOpen=false;
     html+='<div class="route-heading" style="display:flex;align-items:center;gap:12px;margin:26px 4px 17px;padding:0 0 12px;border-bottom:1px solid rgba(125,105,73,.28)"><span style="display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:13px;background:linear-gradient(145deg,#f4dfb6,#e8bd79);color:#67451f;font-size:19px;box-shadow:0 4px 12px rgba(90,65,35,.12)">⌁</span><span style="font-family:Fraunces,Georgia,serif;font-size:27px;font-weight:700;letter-spacing:.01em;color:#f8edda;text-shadow:0 2px 8px rgba(0,0,0,.28)">Eure Route</span></div>';
     var booked=entries.filter(function(e){return e.catalogKey && e.catalogKey.indexOf('aloegrove2027-lodge-')===0;});
     if(!booked.length) html+='<div class="empty">Noch keine Reiseetappen eingetragen.</div>';
-    else html+='<div class="lodge-itinerary-grid">';
+    else html+='<div class="lodge-itinerary-grid" style="display:grid!important;grid-template-columns:minmax(0,1fr)!important">';
     booked.forEach(function(e,i){
       var start=new Date(e.date+'T00:00:00');
       var end=new Date((e.dateEnd||e.date)+'T00:00:00');
@@ -2096,7 +2135,7 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
     if(booked.length) html+='</div>';
 
     // Flüge und Mietwagen – feste Reisebuchungsdaten
-    html+='<div class="flight-rental-grid">';
+    html+='<div class="flight-rental-grid" style="display:grid!important;grid-template-columns:minmax(0,1fr)!important">';
     html+='<div class="flight-rental-item">';
     html+='<div style="margin:30px 0 14px;padding:0 0 11px;border-bottom:1px solid rgba(125,105,73,.28);display:flex;align-items:center;gap:12px"><span style="font-size:25px">✈️</span><span style="font-family:Fraunces,Georgia,serif;font-size:25px;font-weight:700;color:#f8edda">Flüge</span></div>';
     html+='<article style="margin:0 0 18px;border-radius:20px;overflow:hidden;background:rgba(255,255,255,.97);box-shadow:0 8px 24px rgba(20,35,28,.13);border:1px solid rgba(255,255,255,.8);color:#26382f">';
@@ -2934,6 +2973,7 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
       });
     }
     main.innerHTML = html;
+    if(state.tab==='trip'){ if(isIPadReiseV11()) document.body.classList.add('reise-ipad-v12'); fixIPadReisePhotosV11(); updateReiseColumnsV10(); }
     nav.innerHTML = homeLogoOpened ? renderNav() : '';
     if(!tabChanged && openDetails.length){
       var newDetails = main.querySelectorAll('details');
@@ -4212,6 +4252,41 @@ img, video, canvas, svg { max-width:100%; }
 }
 @media (min-width:700px) and (orientation:portrait){
   .lodge-itinerary-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important;}
+}
+</style>
+
+<style id="ipad-only-reise-v11">
+/* Diese Regeln werden ausschliesslich auf dem iPad per JS-Klasse aktiviert. */
+.reise-ipad-photo-v11{
+ display:block!important;position:relative!important;width:100%!important;
+ aspect-ratio:16/9!important;box-sizing:border-box!important;overflow:hidden!important;
+ margin:0!important;padding:0!important;border:0!important;
+ -webkit-appearance:none!important;appearance:none!important;
+ background:#d9ded6!important;text-align:left!important;cursor:pointer!important;
+ font-size:0!important;line-height:0!important;
+}
+.reise-ipad-photo-v11 > img{
+ position:absolute!important;inset:0!important;display:block!important;
+ width:100%!important;height:100%!important;object-fit:cover!important;
+ object-position:center!important;max-width:none!important;margin:0!important;
+}
+.reise-ipad-photo-v11:focus-visible{outline:3px solid #cda365;outline-offset:-3px;}
+</style>
+
+<style id="reise-ipad-orientation-v12">
+@media (orientation:landscape) {
+  body.reise-ipad-v12 .lodge-itinerary-grid, body.reise-ipad-v12 .flight-rental-grid {
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:16px!important;
+  }
+}
+@media (orientation:portrait) {
+  body.reise-ipad-v12 .lodge-itinerary-grid, body.reise-ipad-v12 .flight-rental-grid {
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:16px!important;
+  }
 }
 </style>
 </body>
