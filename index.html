@@ -855,6 +855,77 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
 .emergency-alert span{color:#302820!important;font-size:13px!important;line-height:1.55!important;}
 </style>
 
+<style id="payment-status-test">
+/* TEST: Farbige Zahlungskennzeichnung im Ausgabenverlauf */
+.pay-status-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+.pay-status-label{font-size:11px;font-weight:700;opacity:.8}
+.pay-status-select{max-width:100%;min-width:165px;border:1px solid currentColor;border-radius:9px;padding:7px 28px 7px 9px;font-size:12px;font-weight:700;background-color:var(--bg-elev,#221c17);color:inherit;cursor:pointer}
+.pay-status-select.status-paid{color:#62d6a1;border-color:#398f69;background-color:#173c30}
+.pay-status-select.status-deposit{color:#f4c46e;border-color:#ae8336;background-color:#443317}
+.pay-status-select.status-open{color:#ff9292;border-color:#bd5d5d;background-color:#482525}
+.pay-status-select.status-lodge{color:#8cc9ff;border-color:#568ebc;background-color:#1c354a}
+.pay-status-select.status-unknown{color:var(--sand,#efe3c8);border-color:#776957}
+.exp-item:has(.status-paid){border-left:4px solid #398f69;padding-left:9px}
+.exp-item:has(.status-deposit){border-left:4px solid #d7a449;padding-left:9px}
+.exp-item:has(.status-open){border-left:4px solid #e77b7b;padding-left:9px}
+.exp-item:has(.status-lodge){border-left:4px solid #72b8ed;padding-left:9px}
+.pay-status-legend{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 16px}
+.pay-status-legend span{font-size:11px;padding:5px 8px;border-radius:9px;border:1px solid currentColor}
+.pay-status-legend .status-paid{color:#62d6a1}.pay-status-legend .status-deposit{color:#f4c46e}.pay-status-legend .status-open{color:#ff9292}.pay-status-legend .status-lodge{color:#8cc9ff}
+</style>
+<style id="payment-status-safari-fix">
+/* Safari: große, direkt antippbare Status-Schaltflächen statt nativer Auswahl */
+.pay-status-row{display:block!important;width:100%;margin-top:10px}
+.pay-status-label{font-size:12px!important;margin-bottom:7px;line-height:1.4}
+.pay-status-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;width:100%}
+.pay-choice{display:block;min-height:46px;white-space:normal;text-align:center;line-height:1.25;padding:9px 5px;border:2px solid #8b8173;border-radius:11px;background:#fffaf0;color:#3d342b;font-size:12px;font-weight:700;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.pay-choice.status-paid{border-color:#369368;color:#17623f}
+.pay-choice.status-deposit{border-color:#bb8730;color:#80560f}
+.pay-choice.status-open{border-color:#cf6767;color:#8e3030}
+.pay-choice.status-lodge{border-color:#5798c9;color:#215f8a}
+.pay-choice.chosen.status-paid{background:#23794f;color:white}
+.pay-choice.chosen.status-deposit{background:#ae7922;color:white}
+.pay-choice.chosen.status-open{background:#b94e4e;color:white}
+.pay-choice.chosen.status-lodge{background:#317db2;color:white}
+.pay-choice.chosen.status-unknown{background:#51483d;color:white}
+.exp-item .meta{min-width:0;flex:1}
+@media(max-width:380px){.pay-status-buttons{grid-template-columns:1fr}}
+</style>
+<style id="payment-status-compact-v3">
+/* V3: kompakte, elegante Status-Pille mit aufklappbarem Menü */
+.pay-compact{margin-top:7px;max-width:100%}
+.pay-picker{display:inline-block;max-width:100%;vertical-align:top;position:relative}
+.pay-picker>summary{list-style:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.pay-picker>summary::-webkit-details-marker{display:none}
+.pay-current{display:inline-flex;align-items:center;gap:7px;max-width:100%;box-sizing:border-box;padding:6px 10px;border:1px solid currentColor;border-radius:999px;background:rgba(255,255,255,.78);font-size:11px;font-weight:750;line-height:1.35;color:#6c6156}
+.pay-current span:nth-child(2){min-width:0;white-space:normal}
+.pay-current.status-paid{color:#23794f}.pay-current.status-deposit{color:#9b6a1d}.pay-current.status-open{color:#b54d4d}.pay-current.status-lodge{color:#287bb1}
+.pay-dot{display:inline-block;flex:none;width:8px;height:8px;border-radius:50%;background:#a6a09a}
+.status-paid .pay-dot{background:#2b9b62}.status-deposit .pay-dot{background:#d5a03d}.status-open .pay-dot{background:#d46a6a}.status-lodge .pay-dot{background:#4e9ed3}
+.pay-chevron{font-size:16px;line-height:10px;margin-left:3px}
+.pay-picker[open] .pay-chevron{transform:rotate(180deg)}
+.pay-menu{display:flex;flex-direction:column;gap:4px;width:min(250px,calc(100vw - 120px));box-sizing:border-box;margin-top:6px;padding:6px;border:1px solid #c8bba7;border-radius:13px;background:#fffaf0;box-shadow:0 8px 18px rgba(35,25,15,.16)}
+.pay-option{display:flex;align-items:center;gap:9px;text-align:left;width:100%;min-height:38px;padding:8px 10px;border:0;border-radius:8px;background:transparent;color:#3c332b;font-size:12px;font-weight:600;line-height:1.3;cursor:pointer;touch-action:manipulation}
+.pay-option.chosen{background:#ede5d6;font-weight:800}
+.pay-option:active{background:#e6dccb}
+.exp-item:has(.pay-current.status-paid){border-left:3px solid #2b9b62;padding-left:9px}
+.exp-item:has(.pay-current.status-deposit){border-left:3px solid #d5a03d;padding-left:9px}
+.exp-item:has(.pay-current.status-open){border-left:3px solid #d46a6a;padding-left:9px}
+.exp-item:has(.pay-current.status-lodge){border-left:3px solid #4e9ed3;padding-left:9px}
+</style>
+<style id="payment-form-v4">
+/* V4: Nur kompakte Statusanzeige im Verlauf; Bearbeitung ausschließlich im Formular */
+.pay-current{cursor:default}
+.form-payment-select{width:100%;min-height:48px;border-radius:12px;border:1px solid #c8bba7;background:#fffaf0;color:#3d342b;padding:11px 12px;font-size:16px}
+</style>
+<style id="route-separated-v5">
+/* V5: Fahrtage als eigenständige Karten, sichtbarer Landschaftshintergrund dazwischen */
+.route-stages-separated{display:flex;flex-direction:column;gap:18px;background:transparent!important;border:0!important;padding:0!important;box-shadow:none!important}
+.route-stages-separated>.route-stage-island{display:block;box-sizing:border-box;width:100%;margin:0!important;padding:0 16px!important;border:1px solid rgba(207,190,163,.7)!important;border-radius:22px!important;background:rgba(250,246,235,.92)!important;box-shadow:0 7px 18px rgba(21,26,18,.15)!important;overflow:hidden;color:#3c332b}
+.route-stage-island>summary{min-height:88px}
+.route-stage-island[open]{padding-bottom:5px!important}
+@media(max-width:380px){.route-stages-separated{gap:14px}.route-stages-separated>.route-stage-island{padding:0 12px!important}}
+</style>
 </head>
 <body>
 <div id="app">
@@ -1290,6 +1361,7 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
       date: new Date().toISOString().slice(0,10),
       receipt: null,
       note: '',
+      paymentStatus: 'unset',
       owedBy: ''
     };
   }
@@ -1561,6 +1633,9 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
     html += '<div class="field"><label>Betrag</label><input type="number" inputmode="decimal" step="0.01" id="f-amount" placeholder="0.00" value="'+escapeAttr(f.amount)+'"></div>';
 
     html += '<div class="field"><label>Notiz (optional)</label><input type="text" id="f-note" placeholder="z.B. Belegnummer, Details …" value="'+escapeAttr(f.note||'')+'"></div>';
+    html += '<div class="field"><label for="f-payment-status">Zahlungsstatus</label><select id="f-payment-status" class="form-payment-select"><option value="unset"'+(!f.paymentStatus || f.paymentStatus==='unset'?' selected':'')+'>Nicht festgelegt</option>';
+    PAYMENT_STATUSES.forEach(function(st){html += '<option value="'+st.key+'"'+(f.paymentStatus===st.key?' selected':'')+'>'+st.label+'</option>';});
+    html += '</select><div class="sub" style="margin-top:6px">Gilt auch für Lodges, Flüge und Mietwagen. Der Status erscheint farbig im Ausgabenverlauf.</div></div>';
 
     html += '<div class="field"><label>Währung</label><div class="currency-row">';
     CURRENCIES.forEach(function(cur){
@@ -1606,9 +1681,28 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
     return String(s==null?'':s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
   }
 
+  // Bestehende Einträge nur anhand eindeutiger Notizen vorsortieren; manuelle Wahl hat Vorrang.
+  var PAYMENT_STATUSES = [
+    {key:'paid',label:'Bereits bezahlt'},
+    {key:'deposit',label:'Anzahlung gemacht · Rest offen'},
+    {key:'open',label:'Noch zu zahlen'},
+    {key:'lodge',label:'In der Lodge zu zahlen'}
+  ];
+  function paymentStatusOf(e){
+    if(e.paymentStatus==='unset') return '';
+    if(e.paymentStatus && PAYMENT_STATUSES.some(function(x){return x.key===e.paymentStatus;})) return e.paymentStatus;
+    var n=String(e.note||'').toLowerCase();
+    if(/anzahlung/.test(n) && /rest|offen|fällig/.test(n)) return 'deposit';
+    if(/zahlung in der unterkunft|in der lodge zu zahlen|vor ort zu zahlen|zahlung vor ort/.test(n)) return 'lodge';
+    if(/bereits bezahlt|vollständig bezahlt|komplett bezahlt/.test(n)) return 'paid';
+    if(/noch zu zahlen|noch offen|zahlung ausstehend/.test(n)) return 'open';
+    return '';
+  }
+
   // ---------- Render: History ----------
   function renderHistory(){
     var html = '<div class="section-title">Verlauf</div>';
+    html += '<div class="pay-status-legend"><span class="status-paid">● Bereits bezahlt</span><span class="status-deposit">● Anzahlung · Rest offen</span><span class="status-open">● Noch zu zahlen</span><span class="status-lodge">● In der Lodge zahlen</span></div>';
     html += '<div class="filters">';
     html += '<span class="chip'+(state.histFilterCat==='all'?' active':'')+'" data-fcat="all">Alle</span>';
     CATEGORIES.forEach(function(c){
@@ -1651,7 +1745,10 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
       html += '<div class="exp-item" data-id="'+e.id+'">';
       html += e.receipt ? '<img class="receipt-thumb" data-edit="'+e.id+'" src="'+e.receipt+'" alt="Beleg">' : '<div class="stamp sm" data-edit="'+e.id+'">'+cat.icon+'</div>';
       html += '<div class="meta" data-edit="'+e.id+'"><div class="desc">'+escapeAttr(e.description||cat.label)+'<span class="payer-tag">'+e.payer+'</span>'+((e.type==='persoenlich')?'<span class="payer-tag" style="color:var(--rust);border-color:var(--rust);">🔒 '+(e.owedBy?('schuldet: '+escapeAttr(e.owedBy)):'privat')+'</span>':'')+'</div>';
-      html += '<div class="sub">'+cat.label+(e.note?' · '+escapeAttr(e.note):'')+'</div></div>';
+      html += '<div class="sub">'+cat.label+(e.note?' · '+escapeAttr(e.note):'')+'</div>';
+      var ps=paymentStatusOf(e);
+      var psLabel=ps ? PAYMENT_STATUSES.filter(function(st){return st.key===ps;})[0].label : 'Nicht festgelegt';
+      html += '<div class="pay-compact"><span class="pay-current status-'+(ps||'unknown')+'"><span class="pay-dot"></span><span>'+psLabel+'</span></span></div></div>';
       html += '<div class="amt" data-edit="'+e.id+'">'+fmt(e.amount, e.currency)+'</div>';
       if(pendingThis){
         html += '<div class="del-confirm"><button class="yes" data-del-yes="'+e.id+'">Löschen</button><button data-del-no="1">Abbr.</button></div>';
@@ -2858,11 +2955,11 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
     if(BOOKED_ROUTE_MAP){
       html+='<div class="card" style="padding:8px;overflow:hidden"><img src="'+BOOKED_ROUTE_MAP+'" alt="Reiseroute Namibia und Botswana mit den Lodge-Standorten" style="display:block;width:100%;height:auto;border-radius:12px"></div>';
     }
-    html+='<div class="section-title">Fahretappen</div><div class="card">';
+    html+='<div class="section-title">Fahretappen</div><div class="route-stages-separated">';
     BOOKED_ROUTE_STAGES.forEach(function(x,i){
       var travelDay = i===0 ? '20.06.2027' : x[2];
       var a=routeAdvice[i] || {};
-      html+='<details style="border:1px solid var(--border);border-radius:13px;padding:0 12px;margin:0 0 18px;background:rgba(255,255,255,.025);overflow:hidden">';
+      html+='<details class="route-stage-island">';
       html+='<summary style="list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0;cursor:pointer">';
       html+='<div style="min-width:0;flex:1"><div style="font-size:11px;color:var(--sand-dim);margin-bottom:4px">FAHRTAG · '+escapeAttr(travelDay)+'</div>';
       html+='<div style="font-weight:600;line-height:1.35">'+escapeAttr(x[0])+' → '+escapeAttr(x[1])+'</div></div>';
@@ -3666,6 +3763,8 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
       var descEl = document.getElementById('f-desc');
       var amtEl = document.getElementById('f-amount');
       var noteEl = document.getElementById('f-note');
+      var paymentEl = document.getElementById('f-payment-status');
+      if(paymentEl) paymentEl.addEventListener('change',function(){state.form.paymentStatus=paymentEl.value;});
       var dateEl = document.getElementById('f-date');
       var owedByEl = document.getElementById('f-owedby');
       if(owedByEl) owedByEl.addEventListener('change', function(){ state.form.owedBy = owedByEl.value; });
@@ -3696,6 +3795,22 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
     }
 
     if(state.tab==='history'){
+      document.querySelectorAll('[data-payment-choice]').forEach(function(el){
+        el.addEventListener('click',function(ev){
+          ev.preventDefault(); ev.stopPropagation();
+          var id=Number(el.getAttribute('data-payment-choice'));
+          var exp=state.expenses.find(function(e){return e.id===id;});
+          if(!exp) return;
+          var value=el.getAttribute('data-payment-value') || '';
+          if(value && !PAYMENT_STATUSES.some(function(x){return x.key===value;})) return;
+          exp.paymentStatus=value;
+          // Auch "Nicht festgelegt" muss eine frühere automatische Erkennung überschreiben.
+          if(!value) exp.paymentStatus='unset';
+          persist();
+          render();
+          showToast('Zahlungsstatus gespeichert');
+        });
+      });
       document.querySelectorAll('[data-fcat]').forEach(function(el){
         el.addEventListener('click', function(){
           state.histFilterCat = el.getAttribute('data-fcat');
@@ -3723,7 +3838,7 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
           state.form = {
             category: exp.category, description: exp.description, amount: exp.amount,
             currency: exp.currency, payer: exp.payer, date: exp.date, type: exp.type || 'gemeinsam',
-            receipt: exp.receipt || null, note: exp.note || '', owedBy: exp.owedBy || ''
+            receipt: exp.receipt || null, note: exp.note || '', owedBy: exp.owedBy || '', paymentStatus: exp.paymentStatus || paymentStatusOf(exp) || 'unset'
           };
           state.tab = 'form';
           render();
@@ -3769,6 +3884,7 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
         exp.category = f.category; exp.description = f.description; exp.amount = Number(f.amount);
         exp.currency = f.currency; exp.payer = f.payer; exp.date = f.date; exp.type = f.type; exp.receipt = f.receipt || null;
         exp.note = f.note || '';
+        exp.paymentStatus = f.paymentStatus || 'unset';
         exp.owedBy = (f.type==='persoenlich' && f.owedBy) ? f.owedBy : '';
       }
       state.editingId = null;
@@ -3778,6 +3894,7 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
         category: f.category, description: f.description, amount: Number(f.amount),
         currency: f.currency, payer: f.payer, date: f.date, type: f.type, receipt: f.receipt || null,
         note: f.note || '',
+        paymentStatus: f.paymentStatus || 'unset',
         owedBy: (f.type==='persoenlich' && f.owedBy) ? f.owedBy : ''
       });
     }
