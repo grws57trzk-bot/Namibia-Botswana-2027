@@ -927,7 +927,13 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
 @media(max-width:380px){.route-stages-separated{gap:14px}.route-stages-separated>.route-stage-island{padding:0 12px!important}}
 </style>
 <style id="postit-v6">.pack-sticky-note{position:relative;display:flex;align-items:center;gap:13px;padding:18px 20px 18px 15px;margin:0 3px 17px 0;min-height:65px;box-sizing:border-box;background:#fff1b9;border:1px solid #e5d38d;border-radius:3px 15px 4px 5px;color:#334b3e;box-shadow:2px 5px 0 rgba(93,72,34,.11),0 8px 15px rgba(15,22,16,.16);transform:rotate(-.45deg)}.pack-sticky-note:nth-child(even){background:#f6edc9;transform:rotate(.55deg)}.pack-sticky-note::after,.notes-card::after{content:'';position:absolute;top:0;right:0;width:25px;height:25px;background:linear-gradient(225deg,rgba(255,255,255,.8) 0 48%,rgba(139,116,64,.16) 50%,transparent 54%);pointer-events:none;border-radius:0 0 0 5px}.pack-sticky-note.sticky-done{background:#dcebcf;border-color:#b9cfa7;opacity:.85}.pack-sticky-note button{position:relative;z-index:1}.notes-card{position:relative!important;overflow:hidden!important;border-radius:4px 19px 5px 5px!important;border:1px solid #dfce91!important;box-shadow:3px 6px 0 rgba(75,66,34,.12),0 12px 22px rgba(14,23,16,.18)!important;padding:19px!important;margin:0 4px 24px 0!important}.notes-card.notes-antje{background:#fff1b9!important;transform:rotate(-.3deg)}.notes-card.notes-dirk{background:#dfeccf!important;border-color:#bdd1a9!important;transform:rotate(.3deg)}.notes-card .travel-note-input{box-sizing:border-box;width:100%;background:rgba(255,255,255,.28)!important;border:1px solid rgba(100,90,55,.18)!important;border-radius:5px!important;color:#354638!important;box-shadow:none!important;line-height:1.7!important}.notes-card .notes-card-head h3{color:#315543!important}.notes-card .notes-live{background:rgba(255,255,255,.5)!important}@media(max-width:380px){.pack-sticky-note{padding:14px 17px 14px 12px}.notes-card{padding:14px!important}}</style>
-</head>
+<style id="editable-route-v7">
+.route-stage-list{display:flex;flex-direction:column;gap:17px;margin-bottom:18px}.route-stage-card{border-radius:21px;padding:17px;background:rgba(252,247,234,.94);color:#3b342d;box-shadow:0 7px 17px rgba(0,0,0,.16)}.route-stage-card strong{display:block;font-size:18px;line-height:1.4;margin:7px 0}.route-stage-top{display:flex;justify-content:space-between;align-items:center}.route-number{font-size:12px;color:#88735d}.route-remove{border:1px solid #bd7770;border-radius:20px;padding:7px 10px;background:#fff7ef;color:#9d4b43}.route-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.route-stage-card label,.route-edit-box label{display:block;font-size:12px;margin:10px 0;color:#68594b}.route-stage-card input,.route-edit-box input,.route-edit-box select{box-sizing:border-box;width:100%;min-width:0;min-height:43px;border:1px solid #c8bba7;border-radius:10px;padding:9px;background:#fffdf5;color:#3b342d;font-size:16px}.route-km{font-weight:800;color:#b97424;margin-top:14px;border-top:1px solid #ddd1b9;padding-top:12px}.route-edit-box{margin-bottom:18px}.route-edit-box .save-btn{margin-top:12px}
+</style><style id="route-advice-v9">
+.route-info-details{margin-top:12px;border-top:1px solid #d7cbb5;padding-top:12px}.route-info-details summary{cursor:pointer;color:#a76b27;font-weight:750;font-size:13px;padding:6px 0;list-style:none}.route-info-details summary::-webkit-details-marker{display:none}.route-info-line{padding:8px 0;border-bottom:1px solid rgba(95,80,50,.12)}.route-info-line b{font-size:12px;color:#315544}.route-info-line p{font-size:13px;line-height:1.5;margin:4px 0;color:#453d33}.route-info-edit{margin-top:14px;border-top:1px solid #d9cbb5;padding-top:10px}.route-info-edit textarea{width:100%;box-sizing:border-box;min-height:62px;border:1px solid #c8bba7;border-radius:10px;padding:10px;background:#fffdf5;color:#3b342d;font:14px/1.4 inherit;resize:vertical}
+</style><style id="route-design-v10">
+.route-stage-v10{background:rgba(252,248,237,.94)!important;color:#40372e!important;padding:0 17px!important;border-radius:22px!important;overflow:hidden}.route-stage-v10 .route-stage-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 0;cursor:pointer;list-style:none}.route-stage-summary::-webkit-details-marker{display:none}.route-stage-heading{flex:1;min-width:0}.route-stage-heading small{display:block;color:#81715f;font-size:11px;margin-bottom:7px}.route-stage-heading strong{font-size:17px;line-height:1.35;display:block}.route-stage-right{display:flex;align-items:center;gap:10px;flex:none}.route-stage-right>b{color:#c77b23;font-size:17px;white-space:nowrap}.route-plus{width:30px;height:30px;border-radius:50%;background:#c77b23;color:white;display:flex;align-items:center;justify-content:center;font-size:25px;font-weight:700}.route-stage-v10[open] .route-plus{transform:rotate(45deg)}.route-stage-content{border-top:1px solid #d7cab5;padding:16px 0}.route-stage-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 12px;margin-bottom:17px}.route-stage-facts small{display:block;color:#7d6b59;font-size:10px;line-height:1.4;margin-bottom:4px}.route-stage-facts b{display:block;font-size:14px;line-height:1.35}.route-advice-box{border-radius:13px;padding:14px;margin:10px 0;background:rgba(190,145,83,.11)}.route-advice-box b{display:block;font-size:14px}.route-advice-box p{margin:8px 0 0;font-size:13px;line-height:1.55}.route-roads-note{background:rgba(115,155,110,.12);border:1px solid rgba(95,142,85,.25)}.route-fuel-note{background:rgba(204,125,65,.11);border:1px solid rgba(190,115,55,.23)}@media(max-width:380px){.route-stage-right{gap:6px}.route-stage-right>b{font-size:14px}.route-stage-heading strong{font-size:15px}}
+</style><style id="lodge-editor-v11">.lodge-edit-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.lodge-edit-fields label{font-size:12px;display:block;color:var(--sand-dim)}.lodge-edit-fields input{display:block;box-sizing:border-box;width:100%;min-width:0;margin-top:5px;padding:10px;border:1px solid #c9bda9;border-radius:10px;background:#fffaf0;color:#332c25;font-size:16px}.lodge-editor-card{margin-top:16px}.lodge-editor-card h3{overflow-wrap:anywhere}.le-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.le-actions button{border:1px solid #bba98e;border-radius:10px;background:#fff9ee;color:#5a4532;padding:9px;font-size:12px}.le-thumb{display:block;width:100%;max-height:150px;object-fit:cover;margin-top:10px;border-radius:10px}@media(max-width:380px){.lodge-edit-fields{grid-template-columns:1fr}}</style></head>
 <body>
 <div id="app">
   <header>
@@ -2209,6 +2215,57 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
     'aloegrove2027-lodge-9':'https://kukamabushcamp.com/',
     'aloegrove2027-lodge-10':'https://www.eningukalaharilodge.com/'
   };
+  function lodgeEntries(){ensureAloegroveTripStages();return state.settings.itineraryEntries.filter(function(e){return e.catalogKey && (e.catalogKey.indexOf('aloegrove2027-lodge-')===0||e.catalogKey.indexOf('custom-lodge-')===0);}).sort(function(a,b){return a.date.localeCompare(b.date);});}
+  function renderLodgeEditor(){
+    var entries=lodgeEntries(),html='<div class="section-title">Mehr · Lodges verwalten</div><div class="trip-hero"><h2>🏡 Unterkünfte bearbeiten</h2><div class="route">Nur die Angaben der Reisekarten</div></div>';
+    html+='<div class="card"><h3>Neue Lodge hinzufügen</h3><div class="lodge-edit-fields"><label>Name<input id="le-new-name" placeholder="Name der Lodge"></label><label>Land / Ort<input id="le-new-place" placeholder="Namibia"></label><label>Anreise<input type="date" id="le-new-start"></label><label>Abreise<input type="date" id="le-new-end"></label><label>Webseite<input type="url" id="le-new-url" placeholder="https://..."></label><label>Bild<input type="file" accept="image/*" id="le-new-photo"></label></div><button type="button" class="save-btn" id="le-add">Lodge hinzufügen</button><p class="sub" id="le-feedback" aria-live="polite">Neue Lodges erscheinen nach dem Speichern unter Reise.</p></div>';
+    entries.forEach(function(e){
+      html+='<div class="card lodge-editor-card" data-lodge-card="'+e.id+'"><h3>'+escapeAttr(e.title)+'</h3><div class="lodge-edit-fields">';
+      [['title','Name','text'],['place','Land / Ort','text'],['date','Anreise','date'],['dateEnd','Abreise','date'],['website','Webseite','url']].forEach(function(f){
+        var value=f[0]==='website'?(e.website||LODGE_WEBSITES_V16[e.catalogKey]||''):(e[f[0]]||'');
+        html+='<label>'+f[1]+'<input data-le-field="'+f[0]+'" type="'+f[2]+'" value="'+escapeAttr(value)+'"></label>';
+      });
+      html+='<label>Bild ersetzen<input type="file" accept="image/*" data-le-photo="'+e.id+'"></label></div>';
+      if(e.photo)html+='<img class="le-thumb" src="'+e.photo+'" alt="Lodge-Bild">';
+      html+='<div class="le-actions"><button type="button" data-le-save="'+e.id+'">Änderungen speichern</button><button type="button" data-le-clear="'+e.id+'">Bild entfernen</button><button type="button" data-le-hide="'+e.id+'">'+(e.tripHidden?'Wieder anzeigen':'Lodge entfernen')+'</button></div>';
+      if(e.tripHidden)html+='<p class="sub">Derzeit unter Reise ausgeblendet.</p>';
+      html+='</div>';
+    });
+    return html;
+  }
+  function bindLodgeEditor(){
+    if(state.tab!=='lodge-editor')return;
+    function feedback(t){var el=document.getElementById('le-feedback');if(el)el.textContent=t;else showToast(t);}
+    function readPhoto(input,done){
+      var f=input&&input.files&&input.files[0];if(!f){done(null);return;}
+      if(!f.type.startsWith('image/')){feedback('Bitte ein Bild auswählen.');return;}
+      if(f.size>4000000){feedback('Bild zu groß: maximal 4 MB.');return;}
+      var reader=new FileReader();reader.onload=function(){done(String(reader.result));};reader.onerror=function(){feedback('Bild konnte nicht gelesen werden.');};reader.readAsDataURL(f);
+    }
+    var add=document.getElementById('le-add');if(add)add.addEventListener('click',function(){
+      var name=document.getElementById('le-new-name').value.trim(),place=document.getElementById('le-new-place').value.trim(),date=document.getElementById('le-new-start').value,dateEnd=document.getElementById('le-new-end').value,url=document.getElementById('le-new-url').value.trim();
+      if(!name||!date||!dateEnd||dateEnd<=date){feedback('Name und gültige Anreise-/Abreisedaten eingeben.');return;}
+      if(url&&!/^https?:\/\//i.test(url)){feedback('Webseite muss mit https:// beginnen.');return;}
+      readPhoto(document.getElementById('le-new-photo'),function(photo){
+        state.settings.itineraryEntries.push({id:Date.now(),catalogKey:'custom-lodge-'+Date.now(),title:name,place:place,date:date,dateEnd:dateEnd,website:url,photo:photo||'',type:'lodge'});
+        persistSettings();render();
+      });
+    });
+    document.querySelectorAll('[data-le-save]').forEach(function(btn){btn.addEventListener('click',function(){
+      var id=Number(btn.getAttribute('data-le-save')),e=state.settings.itineraryEntries.find(function(x){return x.id===id;}),card=btn.closest('[data-lodge-card]');if(!e)return;
+      var vals={};card.querySelectorAll('[data-le-field]').forEach(function(el){vals[el.getAttribute('data-le-field')]=el.value.trim();});
+      if(!vals.title||!vals.date||!vals.dateEnd||vals.dateEnd<=vals.date){showToast('Bitte gültige Daten eingeben.');return;}
+      if(vals.website&&!/^https?:\/\//i.test(vals.website)){showToast('Webseite muss mit https:// beginnen.');return;}
+      Object.assign(e,vals);persistSettings();render();showToast('Lodge gespeichert');
+    });});
+    document.querySelectorAll('[data-le-photo]').forEach(function(input){input.addEventListener('change',function(){
+      var e=state.settings.itineraryEntries.find(function(x){return x.id===Number(input.getAttribute('data-le-photo'));});if(!e)return;
+      readPhoto(input,function(photo){if(photo){e.photo=photo;e.photoRemoved=false;persistSettings();render();}});
+    });});
+    document.querySelectorAll('[data-le-clear]').forEach(function(btn){btn.addEventListener('click',function(){var e=state.settings.itineraryEntries.find(function(x){return x.id===Number(btn.getAttribute('data-le-clear'));});if(e){e.photo='';e.photoRemoved=true;persistSettings();render();}});});
+    document.querySelectorAll('[data-le-hide]').forEach(function(btn){btn.addEventListener('click',function(){var e=state.settings.itineraryEntries.find(function(x){return x.id===Number(btn.getAttribute('data-le-hide'));});if(e){e.tripHidden=!e.tripHidden;persistSettings();render();}});});
+  }
+
   function renderTrip(){
     ensureAloegroveTripStages();
     var entries=state.settings.itineraryEntries.slice().sort(function(a,b){return a.date.localeCompare(b.date)||a.id-b.id;});
@@ -2219,7 +2276,7 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
     // werden auf dieser Seite ausgeblendet, damit hier nur die gebuchten Lodges erscheinen.
     state.tripAddOpen=false;
     html+='<div class="route-heading" style="display:flex;align-items:center;gap:12px;margin:26px 4px 17px;padding:0 0 12px;border-bottom:1px solid rgba(125,105,73,.28)"><span style="display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:13px;background:linear-gradient(145deg,#f4dfb6,#e8bd79);color:#67451f;font-size:19px;box-shadow:0 4px 12px rgba(90,65,35,.12)">⌁</span><span style="font-family:Fraunces,Georgia,serif;font-size:27px;font-weight:700;letter-spacing:.01em;color:#f8edda;text-shadow:0 2px 8px rgba(0,0,0,.28)">Eure Route</span></div>';
-    var booked=entries.filter(function(e){return e.catalogKey && e.catalogKey.indexOf('aloegrove2027-lodge-')===0;});
+    var booked=entries.filter(function(e){return e.catalogKey && (e.catalogKey.indexOf('aloegrove2027-lodge-')===0 || e.catalogKey.indexOf('custom-lodge-')===0) && !e.tripHidden;});
     if(!booked.length) html+='<div class="empty">Noch keine Reiseetappen eingetragen.</div>';
     else html+='<div class="lodge-itinerary-grid" style="display:grid!important;grid-template-columns:minmax(0,1fr)!important">';
     booked.forEach(function(e,i){
@@ -2238,7 +2295,7 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
       html+='<div style="padding:15px 16px 16px;color:#26382f">';
       html+='<div style="font-family:Fraunces,Georgia,serif;font-size:21px;line-height:1.2;font-weight:700;color:#244638">'+escapeAttr(e.title)+'</div>';
       html+='<div style="font-size:13px;color:#68776f;margin-top:5px">'+escapeAttr(e.place||'')+'</div>';
-      var lodgeWebsite = LODGE_WEBSITES_V16[e.catalogKey];
+      var lodgeWebsite = e.website || LODGE_WEBSITES_V16[e.catalogKey];
       if(lodgeWebsite){
         html+='<a href="'+lodgeWebsite+'" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:8px;margin-top:13px;padding:11px 14px;border-radius:12px;background:#e7eee7;color:#245b45;font-size:14px;font-weight:700;text-decoration:underline;line-height:1.4">🌐 Internetseite der Unterkunft öffnen ↗</a>';
       }
@@ -2535,6 +2592,8 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
 
   function renderMore(){
     var tools=[
+      ['lodge-editor','🏡','Lodges verwalten','Lodges, Fotos und Webseiten bearbeiten'],
+      ['route-editor','🗺️','Reiseroute bearbeiten','Lodges hinzufügen, entfernen · Kilometer berechnen'],
       ['history','📒','Ausgabenverlauf','Alle Buchungen und Belege'],
       ['form','＋','Neue Ausgabe','Kosten erfassen'],
       ['stats','📊','Statistik','Auswertung und Überblick'],
@@ -2838,7 +2897,7 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
         state.settings.itineraryEntries.push(entry);
         changed=true;
       }else{
-        if(!entry.photo && LODGE_PHOTOS[b[6]]) {entry.photo=LODGE_PHOTOS[b[6]];changed=true;}
+        if(!entry.photo && !entry.photoRemoved && LODGE_PHOTOS[b[6]]) {entry.photo=LODGE_PHOTOS[b[6]];changed=true;}
         if(!entry.dateEnd) {entry.dateEnd=b[1];changed=true;}
         if(!entry.note) {entry.note=b[5];changed=true;}
         if(!entry.catalogKey) {entry.catalogKey=key;changed=true;}
@@ -2920,7 +2979,21 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
     return html;
   }
 
-  function renderRoute(){
+  // Bearbeitbare Routenstopps. Buchungen und Ausgaben werden nicht verändert.
+  function routeStops(){
+    if(!Array.isArray(state.settings.customRouteStops)){
+      var stops=[{name:BOOKED_ROUTE_STAGES[0][0],date:'2027-06-20',lat:'',lon:''}];
+      BOOKED_ROUTE_STAGES.forEach(function(x){stops.push({name:x[1],date:'',lat:'',lon:''});});
+      state.settings.customRouteStops=stops;
+    }
+    return state.settings.customRouteStops;
+  }
+  function routeSafe(v){return escapeAttr(v).replace(/>/g,'&gt;').replace(/'/g,'&#39;');}
+  function routeDistanceLabel(a,b){
+    if(a.km!=null && a.to===b.name) return Math.round(a.km)+' km · ca. '+Math.round(a.minutes)+' Min.';
+    return 'Kilometer noch berechnen';
+  }
+  function routeLegacyInfo(){
     var routeAdvice = [
       {depart:"Abhängig von der Landung und Fahrzeugübernahme",arrival:"Nach Mietwagenübernahme",note:"Erster Fahrtag. Plane Zeit für Einreise, Gepäck und Fahrzeugübernahme ein. Keine feste Sundowner-Zusage einplanen.",roads:"B6 ab Flughafen Richtung Windhoek, anschließend über die B1 nach Norden Richtung Otjiwarongo. Die Lodge liegt laut Betreiber 18 km abseits der B1 auf einer Schotterzufahrt. Höher gelegener Wagen empfohlen; die letzten Kilometer sind ausdrücklich Gravel.",surface:"B6/B1 asphaltiert; letzte ca. 18 km Schotter (Lodge-Zufahrt)."},
       {depart:"06:00 Uhr",arrival:"ca. 14:00–15:00 Uhr",note:"Lange Etappe. Früh starten und unterwegs nur kurze Pausen einplanen. Bei pünktlicher Ankunft bleibt eventuell Zeit für eine Aktivität am späten Nachmittag – bitte vorab bei Mobola bestätigen.",roads:"Voraussichtlich ab Aloegrove zurück zur B1, dann über B1/B8 Richtung Rundu/Divundu; die letzten Kilometer zur Mobola Lodge über lokale Zufahrtsstraßen. Mobola beschreibt die Anfahrt ab Rundu über die B8 und anschließend über Abzweige zur Lodge.",surface:"Hauptstraßen B1/B8; lokale Lodge-Zufahrt. Exakte Streckenführung und Zustand der Nebenstraßen vor Abfahrt prüfen."},
@@ -2951,39 +3024,140 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
       '09.07.2027': 'In Ghanzi volltanken und in Gobabis (Namibia) auffüllen. Zweitlängste Etappe – Grenzübertritt bei Buitepos einplanen.',
       '10.07.2027': 'Vorgaben des Vermieters prüfen (Tank voll zurückgeben?). In Windhoek oder kurz vor dem Flughafen tanken. Tankbeleg aufbewahren.'
     };
-    var html='<div class="section-title">Reiseroute · Namibia & Botswana 2027</div>';
-    html+='<div class="trip-hero"><h2>🗺️ Unsere Reiseroute</h2><div class="route">20. Juni – 10. Juli 2027</div></div>';
-    if(BOOKED_ROUTE_MAP){
-      html+='<div class="card" style="padding:8px;overflow:hidden"><img src="'+BOOKED_ROUTE_MAP+'" alt="Reiseroute Namibia und Botswana mit den Lodge-Standorten" style="display:block;width:100%;height:auto;border-radius:12px"></div>';
-    }
-    html+='<div class="section-title">Fahretappen</div><div class="route-stages-separated">';
-    BOOKED_ROUTE_STAGES.forEach(function(x,i){
-      var travelDay = i===0 ? '20.06.2027' : x[2];
-      var a=routeAdvice[i] || {};
-      html+='<details class="route-stage-island">';
-      html+='<summary style="list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0;cursor:pointer">';
-      html+='<div style="min-width:0;flex:1"><div style="font-size:11px;color:var(--sand-dim);margin-bottom:4px">FAHRTAG · '+escapeAttr(travelDay)+'</div>';
-      html+='<div style="font-weight:600;line-height:1.35">'+escapeAttr(x[0])+' → '+escapeAttr(x[1])+'</div></div>';
-      html+='<div style="display:flex;align-items:center;gap:9px;flex-shrink:0"><span style="font-size:17px;font-weight:700;color:var(--gold)">'+escapeAttr(x[3])+'</span><span aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;width:27px;height:27px;border-radius:50%;background:var(--gold);color:white;font-size:19px;font-weight:600">+</span></div></summary>';
-      html+='<div style="padding:2px 0 15px 0;border-top:1px solid var(--border);font-size:13px;line-height:1.5">';
-      html+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 0">';
-      html+='<div><div style="font-size:10px;color:var(--sand-dim);text-transform:uppercase">Empfohlene Abfahrt</div><strong>'+escapeAttr(a.depart||'Bitte vor Ort abstimmen')+'</strong></div>';
-      html+='<div><div style="font-size:10px;color:var(--sand-dim);text-transform:uppercase">Reine Fahrzeit</div><strong>'+escapeAttr(x[4]||'Nicht angegeben')+'</strong></div>';
-      html+='<div><div style="font-size:10px;color:var(--sand-dim);text-transform:uppercase">Geschätzte Ankunft</div><strong>'+escapeAttr(a.arrival||'Abhängig von Pausen')+'</strong></div>';
-      html+='<div><div style="font-size:10px;color:var(--sand-dim);text-transform:uppercase">Aufenthalt</div><strong>'+escapeAttr(x[5]||'')+'</strong></div></div>';
-      html+='<div style="background:rgba(190,130,55,.10);border-radius:10px;padding:10px 12px"><strong>Hinweis zur Tagesplanung</strong><div style="margin-top:4px">'+escapeAttr(a.note||'Pausen und Ankunftszeit vor Ort berücksichtigen.')+'</div></div>';
-      html+='<div style="margin-top:10px;background:rgba(124,154,95,.10);border:1px solid rgba(124,154,95,.22);border-radius:10px;padding:10px 12px"><strong>🛣️ Straßen &amp; Fahrbahnbelag</strong><div style="margin-top:5px">'+escapeAttr(a.roads||'Straßenfolge und Zufahrt vor Abfahrt anhand aktueller Navigation und Lodge-Angaben prüfen.')+'</div><div style="margin-top:6px;color:var(--sand-dim)"><strong>Belag:</strong> '+escapeAttr(a.surface||'Nicht verifiziert – bitte vor Abfahrt prüfen.')+'</div><div style="margin-top:6px;color:var(--sand-dim);font-size:11px">Hinweis: Straßen- und Zufahrtszustand kann sich ändern. Keine Garantie für Schlaglöcher, Sand- oder Baustellenfreiheit.</div></div>';
-      var tankTip = tankAdvice[travelDay];
-      if(tankTip){
-        html+='<div style="margin-top:10px;background:rgba(190,75,35,.14);border:1px solid rgba(220,105,55,.38);border-left:4px solid #d56a35;border-radius:10px;padding:10px 12px;color:var(--sand)"><div style="font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#e58a55;margin-bottom:5px">⛽ Tankstopp · Empfehlung</div><div>'+escapeAttr(tankTip)+'</div></div>';
-      }
-      html+='</div></details>';
-    });
-    html+='</div>';
-    html+='<p style="font-size:11px;color:var(--sand-dim);line-height:1.45;margin:10px 2px">Abfahrts- und Ankunftszeiten sind Planungsvorschläge, keine garantierten Zeiten. Pausen, Straßenverhältnisse und Grenzformalitäten können die Fahrtdauer verlängern. Aktivitäten und Sundowner bitte direkt bei der jeweiligen Lodge bestätigen.</p>';
-    return html;
+    return {advice:routeAdvice,tank:tankAdvice};
+  }
+  function routeLegInfo(stops,i){
+    var a=stops[i],b=stops[i+1];if(!a||!b)return {};
+    if(a.legInfo && a.legInfo.to===b.name)return a.legInfo;
+    var index=BOOKED_ROUTE_STAGES.findIndex(function(x){return x[0]===a.name&&x[1]===b.name;});
+    if(index<0)return {};
+    var legacy=routeLegacyInfo(),d=legacy.advice[index]||{};
+    var dates=['21.06.2027','22.06.2027','25.06.2027','26.06.2027','28.06.2027','01.07.2027','02.07.2027','05.07.2027','08.07.2027','09.07.2027','10.07.2027'];
+    return {depart:d.depart||'',arrival:d.arrival||'',fuel:legacy.tank[dates[index]]||'',roads:(d.roads||'')+(d.surface?' · '+d.surface:''),note:d.note||'',to:b.name};
+  }
+  function routeInfoHtml(info){
+    var parts=[['🌅 Abfahrt',info.depart],['🏡 Ankunft',info.arrival],['⛽ Tanken',info.fuel],['🛣️ Straßen & Belag',info.roads],['🦁 Tagesplanung',info.note]];
+    return parts.filter(function(x){return !!x[1];}).map(function(x){return '<div class="route-info-line"><b>'+x[0]+'</b><p>'+routeSafe(x[1])+'</p></div>';}).join('')||'<p class="sub">Noch keine Fahrthinweise hinterlegt.</p>';
   }
 
+  function routeDuration(min){
+    if(!Number.isFinite(Number(min))||Number(min)<0)return 'Noch nicht berechnet';
+    var m=Math.round(Number(min)),h=Math.floor(m/60),r=m%60;
+    return h ? h+' h'+(r?' '+r+' min':'') : r+' min';
+  }
+  function routeStageDate(a,b){
+    var stage=BOOKED_ROUTE_STAGES.find(function(x){return x[0]===a.name&&x[1]===b.name;});
+    return stage?(stage[2]||'').split('–').pop():'';
+  }
+  function routeStageStay(a,b){
+    var stage=BOOKED_ROUTE_STAGES.find(function(x){return x[0]===a.name&&x[1]===b.name;});
+    return stage?stage[5]||'':'Neu geplanter Stopp';
+  }
+  function routeAdviceBox(label,value,kind){return '<div class="route-advice-box '+kind+'"><b>'+label+'</b><p>'+routeSafe(value||'Noch keine Angabe hinterlegt.')+'</p></div>';}
+  function renderRoute(){
+    var stops=routeStops();
+    var html='<div class="section-title">Reiseroute · Namibia & Botswana 2027</div>';
+    html+='<div class="trip-hero"><h2>🗺️ Unsere Reiseroute</h2><div class="route">20. Juni – 10. Juli 2027</div></div>';
+    html+='<div class="section-title">Fahretappen</div><div class="route-stage-list">';
+    var total=0,complete=true;
+    for(var i=0;i<stops.length-1;i++){
+      var a=stops[i],b=stops[i+1],info=routeLegInfo(stops,i),valid=a.km!=null&&a.to===b.name;
+      var original=BOOKED_ROUTE_STAGES.find(function(x){return x[0]===a.name&&x[1]===b.name;});
+      var km=valid?Math.round(Number(a.km))+' km':(original?original[3]:'km offen');
+      var duration=valid?routeDuration(a.minutes):(original?original[4]:'Noch nicht berechnet');
+      if(valid)total+=Number(a.km);else complete=false;
+      html+='<details class="route-stage-island route-stage-v10"><summary class="route-stage-summary"><div class="route-stage-heading"><small>FAHRTAG · '+routeSafe(routeStageDate(a,b)||'Neu geplant')+'</small><strong>'+routeSafe(a.name)+' → '+routeSafe(b.name)+'</strong></div><span class="route-stage-right"><b>'+routeSafe(km)+'</b><span class="route-plus">+</span></span></summary>';
+      html+='<div class="route-stage-content"><div class="route-stage-facts">';
+      [['EMPFOHLENE ABFAHRT',info.depart||'Noch offen'],['REINE FAHRZEIT',duration],['GESCHÄTZTE ANKUNFT',info.arrival||'Noch offen'],['AUFENTHALT',routeStageStay(a,b)]].forEach(function(x){html+='<div><small>'+x[0]+'</small><b>'+routeSafe(x[1])+'</b></div>';});
+      html+='</div>';
+      html+=routeAdviceBox('Hinweis zur Tagesplanung',info.note,'route-day-note');
+      html+=routeAdviceBox('🛣️ Straßen & Fahrbahnbelag',info.roads,'route-roads-note');
+      html+=routeAdviceBox('⛽ Tanken',info.fuel,'route-fuel-note');
+      html+='</div></details>';
+    }
+    html+='</div><div class="card route-edit-box"><strong>Gesamtstrecke: '+(complete?Math.round(total)+' km':'noch nicht vollständig neu berechnet')+'</strong><p class="sub">Lodges und Fahrtinformationen bearbeitest du unter Mehr → Reiseroute bearbeiten. Die Kilometer aus dem bisherigen Reiseplan sind nur Referenzwerte, bis du sie neu berechnest.</p></div>';
+    return html;
+  }
+  function renderRouteEditor(){
+    var stops=routeStops();
+    var html='<div class="section-title">Mehr · Reiseroute bearbeiten</div><div class="trip-hero"><h2>🗺️ Routenplanung</h2><div class="route">Lodges hinzufügen, entfernen und Kilometer berechnen</div></div>';
+    html+='<div class="card route-edit-box"><h3>➕ Lodge / Stopp hinzufügen</h3><p class="sub">Standort als Breiten- und Längengrad eingeben. Damit kann der Routingdienst die Straßenstrecke berechnen.</p>';
+    html+='<label>Name der Lodge<input id="route-name" placeholder="z. B. neue Safari Lodge" maxlength="100"></label>';
+    html+='<div class="route-fields"><label>Breitengrad<input id="route-lat" inputmode="decimal" type="number" step="any" placeholder="-19.1234"></label><label>Längengrad<input id="route-lon" inputmode="decimal" type="number" step="any" placeholder="23.1234"></label></div>';
+    html+='<label>Einfügen nach<select id="route-after">';
+    stops.slice(0,-1).forEach(function(x,i){html+='<option value="'+i+'">'+routeSafe(x.name)+'</option>';});
+    html+='</select></label><button type="button" class="save-btn" id="route-add">Stopp hinzufügen</button>';
+    html+='<p class="sub" id="route-message" aria-live="polite">Die erste und letzte Station sind als Start/Ziel geschützt.</p></div>';
+    html+='<div class="section-title">Stopps bearbeiten</div><div class="route-stage-list">';
+    stops.forEach(function(x,i){
+      html+='<article class="route-stage-card"><div class="route-stage-top"><span class="route-number">'+(i+1)+'. Stopp</span>';
+      if(i>0&&i<stops.length-1)html+='<button type="button" class="route-remove" data-route-remove="'+i+'">Entfernen ✕</button>';
+      html+='</div><strong>'+routeSafe(x.name)+'</strong>';
+      html+='<div class="route-fields"><label>Breitengrad<input type="number" inputmode="decimal" step="any" data-route-lat="'+i+'" value="'+routeSafe(x.lat||'')+'" placeholder="Breitengrad"></label><label>Längengrad<input type="number" inputmode="decimal" step="any" data-route-lon="'+i+'" value="'+routeSafe(x.lon||'')+'" placeholder="Längengrad"></label></div>';
+      if(i<stops.length-1){
+        var info=routeLegInfo(stops,i);
+        html+='<div class="route-info-edit"><div class="sub">Fahrthinweise für die Strecke zur nächsten Lodge</div>';
+        [['depart','🌅 Empfohlene Abfahrt'],['arrival','🏡 Geplante Ankunft'],['fuel','⛽ Tanken'],['roads','🛣️ Straßen & Fahrbahnbelag'],['note','🦁 Tagesplanung / Bemerkungen']].forEach(function(field){
+          html+='<label>'+field[1]+'<textarea rows="2" data-leg-field="'+field[0]+'" data-leg-index="'+i+'">'+routeSafe(info[field[0]]||'')+'</textarea></label>';
+        });
+        html+='</div>';
+      }
+      html+='</article>';
+    });
+    html+='</div><div class="card route-edit-box"><button type="button" class="save-btn" id="route-calculate">↻ Alle Kilometer neu berechnen</button><p class="sub" id="route-calc-status" aria-live="polite">Internet und Koordinaten aller Stopps erforderlich. © OpenStreetMap · OSRM-Testdienst.</p></div>';
+    html+='<button type="button" class="save-btn" data-tab="route">✓ Reiseroute ansehen</button>';
+    return html;
+  }
+  function bindRouteEditor(){
+    if(state.tab!=='route-editor')return;
+    function msg(t){var el=document.getElementById('route-message');if(el)el.textContent=t;}
+    var add=document.getElementById('route-add');
+    if(add)add.addEventListener('click',function(){
+      var name=document.getElementById('route-name').value.trim(),lat=document.getElementById('route-lat').value,lon=document.getElementById('route-lon').value;
+      if(!name||!routeCoordsValid(lat,lon)){msg('Bitte Namen und gültige Koordinaten eingeben.');return;}
+      var i=Number(document.getElementById('route-after').value);routeStops().splice(i+1,0,{name:name,lat:lat,lon:lon});
+      clearRouteDistances();persistSettings();render();
+    });
+    document.querySelectorAll('[data-route-remove]').forEach(function(btn){btn.addEventListener('click',function(){
+      var i=Number(btn.getAttribute('data-route-remove'));if(i<=0||i>=routeStops().length-1)return;
+      if(!confirm('Stopp „'+routeStops()[i].name+'“ aus der Reiseroute entfernen? Buchungen bleiben erhalten.'))return;
+      routeStops().splice(i,1);clearRouteDistances();persistSettings();render();
+    });});
+    document.querySelectorAll('[data-route-lat],[data-route-lon]').forEach(function(el){el.addEventListener('change',function(){
+      var attr=el.hasAttribute('data-route-lat')?'data-route-lat':'data-route-lon',idx=Number(el.getAttribute(attr));
+      routeStops()[idx][attr==='data-route-lat'?'lat':'lon']=el.value;clearRouteDistances();persistSettings();render();
+    });});
+    document.querySelectorAll('[data-leg-field]').forEach(function(el){el.addEventListener('change',function(){
+      var i=Number(el.getAttribute('data-leg-index')),key=el.getAttribute('data-leg-field'),stops=routeStops();
+      if(!stops[i]||!stops[i+1]||['depart','arrival','fuel','roads','note'].indexOf(key)<0)return;
+      var current=routeLegInfo(stops,i);
+      if(!stops[i].legInfo||stops[i].legInfo.to!==stops[i+1].name)stops[i].legInfo=Object.assign({},current,{to:stops[i+1].name});
+      stops[i].legInfo[key]=el.value;persistSettings();
+    });});
+    var calc=document.getElementById('route-calculate');if(calc)calc.addEventListener('click',calculateRouteKm);
+  }
+  function routeCoordsValid(lat,lon){return String(lat).trim()!==''&&String(lon).trim()!==''&&Number.isFinite(Number(lat))&&Number.isFinite(Number(lon))&&Math.abs(Number(lat))<=90&&Math.abs(Number(lon))<=180;}
+  function clearRouteDistances(){routeStops().forEach(function(x){delete x.km;delete x.minutes;delete x.to;});}
+  async function calculateRouteKm(){
+    var stops=routeStops(),status=document.getElementById('route-calc-status'),btn=document.getElementById('route-calculate');
+    if(stops.some(function(x){return !routeCoordsValid(x.lat,x.lon);})){
+      if(status)status.textContent='Bitte zuerst bei jedem Stopp Breiten- und Längengrad ergänzen.';return;
+    }
+    btn.disabled=true;status.textContent='Berechne Straßenkilometer …';
+    try{
+      var result=[];
+      for(var i=0;i<stops.length-1;i++){
+        var a=stops[i],b=stops[i+1];
+        var url='https://router.project-osrm.org/route/v1/driving/'+Number(a.lon)+','+Number(a.lat)+';'+Number(b.lon)+','+Number(b.lat)+'?overview=false';
+        var res=await fetch(url);if(!res.ok)throw Error('Routingdienst HTTP '+res.status);
+        var data=await res.json();if(data.code!=='Ok'||!data.routes||!data.routes[0])throw Error('Keine befahrbare Route für '+a.name+' → '+b.name);
+        result.push({km:data.routes[0].distance/1000,minutes:data.routes[0].duration/60});
+        if(i<stops.length-2)await new Promise(function(resolve){setTimeout(resolve,1100);});
+      }
+      result.forEach(function(r,i){stops[i].km=r.km;stops[i].minutes=r.minutes;stops[i].to=stops[i+1].name;});
+      persistSettings();render();
+    }catch(e){btn.disabled=false;status.textContent='Berechnung nicht möglich: '+e.message+'. Keine Kilometer erfunden. Bitte später erneut versuchen.';}
+  }
 
   // ---------- Persönliche Packlisten (unabhängig von der gemeinsamen Packliste) ----------
   function renderPersonalPacking(person){
@@ -3064,6 +3238,8 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
     else if(state.tab==='stats') html = renderStats();
     else if(state.tab==='trip') html = renderTrip();
     else if(state.tab==='route') html = renderRoute();
+    else if(state.tab==='route-editor') html = renderRouteEditor();
+    else if(state.tab==='lodge-editor') html = renderLodgeEditor();
     else if(state.tab==='experiences') html = renderLodgeExperiences();
     else if(state.tab==='country-info') html = renderCountryInfo();
     else if(state.tab==='park-fees') html = renderParkFees();
@@ -3795,6 +3971,8 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
       });
     }
 
+    if(state.tab==='route-editor') bindRouteEditor();
+    if(state.tab==='lodge-editor') bindLodgeEditor();
     if(state.tab==='history'){
       document.querySelectorAll('[data-payment-choice]').forEach(function(el){
         el.addEventListener('click',function(ev){
