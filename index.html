@@ -20,6 +20,8 @@
   .spar-summary-grid small{display:block;color:#d7c4a6;font-size:11px;margin-bottom:6px}
   .spar-summary-grid b{font-size:15px}
   .spar-hint{font-size:12px;color:#d7c4a6;margin:0 2px 12px}
+
+.payv15{display:grid;gap:15px;margin:14px 0 26px}.payv15-card{padding:22px;background:rgba(255,250,240,.94);border:1px solid rgba(95,81,60,.17);border-radius:25px;box-shadow:0 9px 24px rgba(0,0,0,.13)}.payv15-card.paid{border-left:6px solid #48a66b}.payv15-card.before{border-left:6px solid #e4aa41}.payv15-card.local{border-left:6px solid #599ecb}.payv15-title{font-size:16px;font-weight:700;color:#344d3d}.payv15-value{font-size:clamp(27px,7vw,37px);font-weight:750;color:#31483a;margin-top:7px}.payv15 details{background:rgba(255,250,240,.94);border-radius:20px;padding:17px 18px;border:1px solid #d6cdbd}.payv15 summary{cursor:pointer;color:#3e5849;font-weight:700}.payv15-row{display:grid;grid-template-columns:minmax(0,1fr) 105px 35px;gap:8px;margin-top:12px;align-items:center}.payv15-row input,.payv15-add input,.payv15-add select{min-width:0;width:100%;font-size:14px;border:1px solid #c9bda9;border-radius:9px;padding:10px;background:#fffaf0;color:#332e27}.payv15-row button,.payv15-add button{border:1px solid #c9bda9;border-radius:9px;padding:9px;background:#f5e8d3;color:#614a2b}.payv15-add{display:grid;gap:8px;margin-top:16px}.payv15-help{font-size:12px;line-height:1.5;color:#5e5b53}
 </style>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -2189,10 +2191,59 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
     return html;
   }
 
+
+  // Eigenständiger Zahlungsplan. Buchungen bleiben unverändert; Beträge können bei Änderungen angepasst werden.
+  var PAYMENT_PLAN_DEFAULT_V15=[
+    ['Satellitentelefon',161,'paid'],['Discover Airlines Antje',991.91,'paid'],['Flug Dirk',372.91,'paid'],
+    ['Naankuse Lodge',305.87,'paid'],['Namushasha River Camping2Go',111.30,'paid'],
+    ['Chobe River Camp',461.14,'paid'],['Travelodge Kasane',384.12,'paid'],
+    ['Leopard Plains',794,'paid'],['Boteti Tented Safari Lodge',783.27,'paid'],
+    ['Aloegrove Safari Lodge Anzahlung',115.75,'paid'],['Toyota Hilux Anzahlung',231,'paid'],
+    ['Aloegrove Safari Lodge Rest',115.75,'before'],['Toyota Hilux Rest 24.05.2027',923,'before'],
+    ['Nata Lodge (Termin offen)',142,'before'],['Mobola Island Lodge',377,'local'],['Kukama Bush Camp',152,'local']
+  ];
+  function paymentPlanV15(){
+    if(!Array.isArray(state.settings.paymentPlanV15)){
+      state.settings.paymentPlanV15=PAYMENT_PLAN_DEFAULT_V15.map(function(x,i){return {id:i+1,name:x[0],amount:x[1],bucket:x[2]};});
+    }
+    return state.settings.paymentPlanV15;
+  }
+  function paymentTotalsV15(){
+    var t={paid:0,before:0,local:0};
+    paymentPlanV15().forEach(function(x){if(Object.prototype.hasOwnProperty.call(t,x.bucket))t[x.bucket]+=Math.round(Number(x.amount||0)*100);});
+    return {paid:t.paid/100,before:t.before/100,local:t.local/100};
+  }
+  function renderPaymentV15(){
+    var t=paymentTotalsV15();
+    var groups=[['paid','🟢 Bereits bezahlt'],['before','🟠 Vor der Reise noch zu bezahlen'],['local','🔵 Vor Ort zu bezahlen']];
+    var html='<div class="section-title">Zahlungsübersicht</div><div class="payv15">';
+    groups.forEach(function(g){html+='<div class="payv15-card '+g[0]+'"><div class="payv15-title">'+g[1]+'</div><div class="payv15-value">'+fmt(t[g[0]],'EUR')+'</div></div>';});
+    html+='<details id="payv15-editor"><summary>✏️ Zahlungsübersicht bearbeiten</summary><p class="payv15-help">Hier kannst du Beträge ändern, hinzufügen oder löschen. Die Buchungen im Ausgabenverlauf werden dadurch nicht verändert.</p>';
+    paymentPlanV15().forEach(function(x){
+      html+='<div class="payv15-row" data-pay-row="'+x.id+'"><input aria-label="Buchung" data-pay-name="'+x.id+'" value="'+escapeAttr(x.name)+'"><input aria-label="Betrag in Euro" type="number" min="0" step="0.01" inputmode="decimal" data-pay-amount="'+x.id+'" value="'+x.amount+'"><button type="button" aria-label="Löschen" data-pay-del="'+x.id+'">×</button></div>';
+      html+='<div style="margin:5px 0 12px"><select aria-label="Zahlungsgruppe" data-pay-bucket="'+x.id+'">';
+      groups.forEach(function(g){html+='<option value="'+g[0]+'"'+(x.bucket===g[0]?' selected':'')+'>'+g[1]+'</option>';});
+      html+='</select></div>';
+    });
+    html+='<div class="payv15-add"><input id="payv15-new-name" placeholder="Neue Zahlung / Buchung" aria-label="Neue Buchung"><input id="payv15-new-amount" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Betrag in €" aria-label="Neuer Betrag"><select id="payv15-new-bucket" aria-label="Neue Zahlungsgruppe">';
+    groups.forEach(function(g){html+='<option value="'+g[0]+'">'+g[1]+'</option>';});
+    html+='</select><button type="button" id="payv15-add">+ Zahlung hinzufügen</button></div><p class="payv15-help">Die Summe wird nach jeder gespeicherten Änderung neu berechnet. Eningu Kalahari Lodge ist als storniert nicht enthalten.</p></details></div>';
+    return html;
+  }
+  function bindPaymentV15(){
+    var panel=document.getElementById('payv15-editor');if(panel){panel.open=window._payv15Open||false;panel.addEventListener('toggle',function(){window._payv15Open=panel.open;});}
+    function update(id,key,value){var e=paymentPlanV15().find(function(x){return x.id===id;});if(!e)return;e[key]=value;persistSettings();}
+    document.querySelectorAll('[data-pay-name]').forEach(function(el){el.addEventListener('change',function(){update(Number(el.dataset.payName),'name',el.value.trim());render();});});
+    document.querySelectorAll('[data-pay-amount]').forEach(function(el){el.addEventListener('change',function(){var v=Number(el.value);if(!isFinite(v)||v<0){showToast('Bitte gültigen Betrag eingeben');return;}update(Number(el.dataset.payAmount),'amount',Math.round(v*100)/100);render();});});
+    document.querySelectorAll('[data-pay-bucket]').forEach(function(el){el.addEventListener('change',function(){update(Number(el.dataset.payBucket),'bucket',el.value);render();});});
+    document.querySelectorAll('[data-pay-del]').forEach(function(el){el.addEventListener('click',function(){state.settings.paymentPlanV15=paymentPlanV15().filter(function(x){return x.id!==Number(el.dataset.payDel);});persistSettings();render();});});
+    var add=document.getElementById('payv15-add');if(add)add.addEventListener('click',function(){var name=document.getElementById('payv15-new-name').value.trim(),amount=Number(document.getElementById('payv15-new-amount').value),bucket=document.getElementById('payv15-new-bucket').value;if(!name||!isFinite(amount)||amount<=0){showToast('Name und gültigen Betrag eingeben');return;}paymentPlanV15().push({id:Date.now(),name:name,amount:Math.round(amount*100)/100,bucket:bucket});persistSettings();render();});
+  }
+
   function renderStats(){
     var totals=totalsByCurrency(state.expenses), shared=state.expenses.filter(function(e){return e.type!=='persoenlich';});
     var receipts=state.expenses.filter(function(e){return !!e.receipt;}).length;
-    var html='<div class="section-title">Statistik & Export</div><div class="stat-grid">';
+    var html=renderPaymentV15()+'<div class="section-title">Statistik & Export</div><div class="stat-grid">';
     html+='<div class="stat-card"><b>'+state.expenses.length+'</b><span>Ausgaben gesamt</span></div>';
     html+='<div class="stat-card"><b>'+shared.length+'</b><span>Gemeinsame Ausgaben</span></div>';
     html+='<div class="stat-card"><b>'+receipts+'</b><span>Gespeicherte Belege</span></div>';
@@ -3538,6 +3589,7 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
       document.querySelectorAll('[data-check-del]').forEach(function(b){b.addEventListener('click',function(){var id=Number(b.getAttribute('data-check-del'));state.settings.checklistEntries=state.settings.checklistEntries.filter(function(i){return i.id!==id;});if(state.editingChecklistId===id)state.editingChecklistId=null;persistSettings();render();});});
     }
     if(state.tab==='stats'){
+      bindPaymentV15();
       var csv=document.getElementById('csv-export');if(csv)csv.addEventListener('click',exportCSV);
       var pr=document.getElementById('print-report');if(pr)pr.addEventListener('click',function(){window.print();});
     }
