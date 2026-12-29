@@ -1981,7 +1981,17 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
         html += '<div style="flex:1;min-width:0;'+(x.done?'text-decoration:line-through;opacity:.65':'')+'"><b>'+escapeAttr(x.text)+'</b>';
         if(x.quantity) html += '<div style="font-size:12px;color:var(--sand-dim);margin-top:3px">Menge: '+escapeAttr(x.quantity)+'</div>';
         if(x.note) html += '<div style="font-size:12px;color:var(--sand-dim);margin-top:3px">'+escapeAttr(x.note)+'</div>';
-        html += '</div><button class="del-btn" data-shop-del="'+escapeAttr(x.id)+'" style="position:static">✕</button></div>';
+        html += '</div><button type="button" class="chip" data-shop-edit="'+escapeAttr(x.id)+'" style="position:static;flex-shrink:0">✏️</button><button class="del-btn" data-shop-del="'+escapeAttr(x.id)+'" style="position:static">✕</button></div>';
+        if(state.shopEditingId && String(state.shopEditingId)===String(x.id)){
+          html += '<div class="card" style="margin:8px 0 15px;padding:15px;border:1px solid var(--border-strong)"><div class="section-title">Eintrag bearbeiten</div>';
+          html += '<div class="field"><label>Artikel</label><input data-shop-field="text" maxlength="120" value="'+escapeAttr(x.text||'')+'"></div>';
+          html += '<div class="field"><label>Menge</label><input data-shop-field="quantity" maxlength="40" value="'+escapeAttr(x.quantity||'')+'"></div>';
+          html += '<div class="field"><label>Kategorie</label><select data-shop-field="category">';
+          cats.forEach(function(c){html+='<option value="'+escapeAttr(c)+'"'+(c===(x.category||'Sonstiges')?' selected':'')+'>'+escapeAttr(c)+'</option>';});
+          html += '</select></div>';
+          html += '<div class="field"><label>Notiz</label><input data-shop-field="note" maxlength="180" value="'+escapeAttr(x.note||'')+'"></div>';
+          html += '<div style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" class="save-btn" data-shop-save="'+escapeAttr(x.id)+'">✓ Änderungen speichern</button><button type="button" class="chip" data-shop-cancel>Abbrechen</button></div></div>';
+        }
       });
       html += '</div>';
     });
@@ -3643,6 +3653,22 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
           item.done=!item.done;persistSettings();render();
         });
       });
+      document.querySelectorAll('[data-shop-edit]').forEach(function(btn){btn.addEventListener('click',function(){
+        state.shopEditingId=btn.getAttribute('data-shop-edit');render();
+      });});
+      document.querySelectorAll('[data-shop-cancel]').forEach(function(btn){btn.addEventListener('click',function(){state.shopEditingId=null;render();});});
+      document.querySelectorAll('[data-shop-save]').forEach(function(btn){btn.addEventListener('click',function(){
+        var id=btn.getAttribute('data-shop-save');
+        var item=state.settings.shoppingList.find(function(x){return String(x.id)===String(id);});
+        if(!item)return;
+        var values={};
+        document.querySelectorAll('[data-shop-field]').forEach(function(field){values[field.getAttribute('data-shop-field')]=field.value.trim();});
+        if(!values.text){showToast('Bitte einen Artikelnamen eingeben');return;}
+        item.text=values.text.slice(0,120);item.quantity=(values.quantity||'').slice(0,40);
+        item.category=values.category||'Sonstiges';item.note=(values.note||'').slice(0,180);
+        state.shopEditingId=null;
+        persistSettings();render();showToast('Einkauf aktualisiert');
+      });});
       document.querySelectorAll('[data-shop-del]').forEach(function(btn){
         btn.addEventListener('click',function(){
           var id=btn.getAttribute('data-shop-del');
