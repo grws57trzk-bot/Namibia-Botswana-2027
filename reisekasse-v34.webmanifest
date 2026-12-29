@@ -1,0 +1,9 @@
+{
+  "name": "Reisekasse Namibia & Botswana 2027",
+  "short_name": "Reisekasse 2027",
+  "start_url": "./reisekasse-offline-test-v34.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f0e4",
+  "theme_color": "#315247"
+}
