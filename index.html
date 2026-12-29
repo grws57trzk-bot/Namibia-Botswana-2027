@@ -964,7 +964,23 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
 .settings-edit-link strong{display:block;font-size:17px}.settings-edit-link small{display:block;font-size:12px;margin-top:4px;opacity:.7}.settings-edit-icon{font-size:25px}.settings-edit-arrow{margin-left:auto;font-size:30px;color:#b17d43}
 .settings-accordion{margin:0 0 14px}.settings-accordion>summary{list-style:none;cursor:pointer;border-radius:16px;padding:16px 18px;background:rgba(250,242,225,.96);color:#345548;font-weight:750;box-shadow:0 3px 12px rgba(0,0,0,.12)}.settings-accordion>summary::-webkit-details-marker{display:none}.settings-accordion>summary:after{content:'＋';float:right;color:#ad7a43}.settings-accordion[open]>summary:after{content:'−'}.settings-accordion>.card{margin-top:7px}
 </style>
-<style>.editor-banner-v29{display:block;width:100%;height:auto;border-radius:24px;margin:12px 0 20px;box-shadow:0 8px 25px rgba(0,0,0,.16)}.cancellation-item-v29{margin-bottom:12px}.cancellation-item-v29>summary{font-size:14px;line-height:1.45}</style></head>
+<style>.editor-banner-v29{display:block;width:100%;height:auto;border-radius:24px;margin:12px 0 20px;box-shadow:0 8px 25px rgba(0,0,0,.16)}.cancellation-item-v29{margin-bottom:12px}.cancellation-item-v29>summary{font-size:14px;line-height:1.45}</style><style>
+.shop-guide-note{background:#f4e9d5;border-radius:18px;padding:17px;margin:14px 0;color:#315247;line-height:1.5}
+.shop-guide-town{background:#f7f2e8;border:1px solid #d7c7ac;border-radius:20px;margin:13px 0;overflow:hidden;color:#344e43}
+.shop-guide-town summary{display:flex;align-items:center;gap:12px;padding:17px;cursor:pointer;list-style:none}
+.shop-guide-town summary::-webkit-details-marker{display:none}
+.shop-guide-town summary>span:nth-child(2){flex:1;min-width:0}
+.shop-guide-town summary strong{display:block;font-size:18px}
+.shop-guide-town small,.shop-guide-store small{display:block;font-size:12px;opacity:.8;margin-top:4px}
+.shop-guide-date{background:#e6d5b6;border-radius:12px;padding:10px 7px;font-size:12px;font-weight:700;min-width:72px;text-align:center}
+.shop-guide-body{padding:0 13px 13px}
+.shop-guide-store{padding:13px;background:#fffaf0;border-radius:13px;margin:9px 0;overflow-wrap:anywhere}
+.shop-guide-actions{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap;margin-top:11px;font-size:13px}
+.shop-guide-actions label{display:flex;align-items:center;gap:6px}
+.shop-guide-actions input{width:18px;height:18px;accent-color:#42745d}
+.shop-guide-actions a{background:#e8d8b7;color:#314f41;padding:9px 11px;border-radius:11px;text-decoration:none;font-weight:700}
+</style>
+</head>
 <body>
 <div id="app">
   <header>
@@ -2735,6 +2751,32 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
     FUEL_PLAN_2027.forEach(function(r){h+='<article class="tankplan-day-v23"><div class="tankplan-date-v22">'+r[0]+'</div><div><b>'+r[1]+'</b><small>'+r[2]+'</small><p>⛽ '+r[3]+'</p><p class="tankplan-hint-v22">ℹ '+r[4]+'</p></div></article>';});
     h+='</div></div>';return h;
   }
+
+  // Einkaufsführer: eigenständig, ohne Änderung der vorhandenen Einkaufsliste.
+  var shoppingPlacesData=[["21.06.", "Windhoek", "Namibia", "Großeinkauf", [["SUPERSPAR Maerua", "Maerua Lifestyle Centre"], ["The Grove SUPERSPAR", "The Grove Mall"], ["Klein Windhoek SPAR", "Berg Street"], ["Hochland SPAR", "Hochland Park"], ["Westlane SPAR", "Pionierspark"], ["Woermann Brock /Ae//Gams", "36 Stein Street, Klein Windhoek"], ["Checkers Windhoek", "Nelson Mandela Avenue"], ["Pick n Pay Windhoek", "Windhoek, Standort prüfen"]]], ["21.06.", "Okahandja", "Namibia", "Ergänzungseinkauf", [["SPAR Okahandja", "Martin Neib Avenue"]]], ["22.06.", "Otjiwarongo", "Namibia", "Vorräte für lange Etappe", [["SUPERSPAR Theo’s", "B1"], ["Shoprite Otjiwarongo", "Tuinweg Shopping Centre"], ["Woermann Brock Otjiwarongo", "Otjiwarongo, Standort prüfen"]]], ["22.06.", "Grootfontein", "Namibia", "Optionaler Stopp", [["Grootfontein Supermarket (ehemals SPAR)", "Hidipo Hamutenya Street"]]], ["22.06.", "Rundu", "Namibia", "Vorräte für mehrere Tage", [["SPAR Kavango", "Markus Siwarongo Street"], ["Shoprite Rundu", "Galaxy Mall"], ["Shoprite Rundu Mall", "Eugene Kakukuru Street"], ["Choppies Rundu", "Rundu"], ["Woermann Brock Rundu", "Rundu, Standort prüfen"]]], ["22.–25.06.", "Divundu", "Namibia", "Kein bestätigter SPAR; größere Einkäufe in Rundu", []], ["25.–26.06.", "Kongola", "Namibia", "Kleine lokale Geschäfte; möglichst vorher in Rundu einkaufen", []], ["26.06.", "Katima Mulilo", "Namibia", "Einkauf vor Botswana", [["SPAR Katima Mulilo", "Hage Geingob Street"], ["Shoprite Katima Mulilo", "Ngweze Mall"], ["Choppies Katima", "Hage Geingob Street"], ["Metro Zambezi Cash & Carry", "Zambezi Shopping Mall"], ["Shakar Supermarket", "Ngweze"], ["Woermann Brock Katima Mulilo", "Katima Mulilo, Standort prüfen"]]], ["30.06.–01.07.", "Kasane", "Botswana", "Vorräte für Nata", [["SPAR Kasane", "Kasane"], ["Shoprite Mini Kasane", "Plot 2133"], ["Choppies Kasane", "54WX+34G, Kasane"]]], ["01.07.", "Nata", "Botswana", "Ergänzungseinkauf", [["Choppies Superstore Nata", "Plot 1571"]]], ["05.–08.07.", "Maun", "Botswana", "Großeinkauf vor Safari-Etappen", [["SPAR Safari", "Ngami Centre"], ["SPAR Delta", "Makoro Shopping Centre"], ["SPAR Boseja", "Sekgoma Road"], ["Shoprite Maun", "Tsheko Tsheko Road"], ["Choppies Superstore", "A3"], ["Woolworths Maun", "Maun"]]], ["09.07.", "Ghanzi", "Botswana", "Snacks für Rückfahrt", [["SPAR Ghanzi", "Ghanzi"], ["Shoprite Mini Ghanzi", "Plot 8624"], ["GFS Supermarket", "Plot 155"]]], ["09.07.", "Gobabis", "Namibia", "Optionaler letzter Einkauf", [["SPAR Gobabis", "98 Church Street"]]]];
+  function renderShoppingPlaces(){
+    var html='<div class="home-welcome"><div class="home-kicker">NAMIBIA & BOTSWANA 2027</div><h2>🛒 Einkaufsmöglichkeiten</h2><p>Supermärkte in eurer Reiserichtung · Orte einzeln aufklappen.</p></div>';
+    html+='<div class="shop-guide-note">⭐ Große Einkäufe: Windhoek, Otjiwarongo, Rundu und Maun. Woermann Brock, Checkers und Pick n Pay ergänzt. Nicht alle Filialstandorte sind bestätigt; Öffnungszeiten und tatsächliche Zufahrt vor Ort prüfen. Google Maps öffnet eine <b>Suche</b>, keinen verifizierten Standort-Pin.</div>';
+    shoppingPlacesData.forEach(function(t,i){
+      html+='<details class="shop-guide-town"'+(i===0?' open':'')+'><summary><span class="shop-guide-date">'+escapeAttr(t[0])+'</span><span><strong>'+escapeAttr(t[1])+'</strong><small>'+escapeAttr(t[3])+'</small></span><span>⌄</span></summary><div class="shop-guide-body">';
+      if(!t[4].length) html+='<p>Kleinere Lebensmittelgeschäfte möglich; keine konkrete Filiale bestätigt. Größere Einkäufe vorher erledigen.</p>';
+      t[4].forEach(function(store,j){
+        var key='reisekasse-shop-v30-'+i+'-'+j,checked=false;
+        try{checked=localStorage.getItem(key)==='1';}catch(e){}
+        var query=store[0]+', '+store[1]+', '+t[1]+', '+t[2];
+        var url='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(query);
+        html+='<div class="shop-guide-store"><div><b>'+escapeAttr(store[0])+'</b><small>📍 '+escapeAttr(store[1])+'</small></div><div class="shop-guide-actions"><label><input type="checkbox" data-shop-check="'+key+'"'+(checked?' checked':'')+'> Erledigt</label><a href="'+escapeAttr(url)+'" target="_blank" rel="noopener noreferrer">🧭 Google Maps ↗</a></div></div>';
+      });
+      html+='</div></details>';
+    });
+    return html;
+  }
+  document.addEventListener('change',function(e){
+    if(e.target && e.target.matches('[data-shop-check]')){
+      try{localStorage.setItem(e.target.getAttribute('data-shop-check'),e.target.checked?'1':'0');}catch(err){}
+    }
+  });
+
   function renderMore(){
     var tools=[
       ['history','📒','Ausgabenverlauf','Alle Buchungen und Belege'],
@@ -2756,6 +2798,7 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
       ['emergency','🆘','Notfall & medizinische Hilfe','Notrufnummern · Kliniken · Botschaften · Karte'],
       ['cancellation','⏰','Stornierungsfristen','Kostenlose Stornierung · Zahlungsfristen · Mietwagen'],
       ['shopping','🛒','Einkaufsliste','Einkäufe für Namibia planen'],
+      ['shopping-places','🛒','Einkaufsmöglichkeiten','Supermärkte entlang eurer Route'],
       ['settings','⚙️','Einstellungen','Personen und App-Verwaltung']
     ];
     (state.settings.customTabs||[]).forEach(function(t){
@@ -3429,6 +3472,7 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
     else if(state.tab==='packing') html = renderPacking();
     else if(state.tab==='checklist') html = renderChecklist();
     else if(state.tab==='shopping') html = renderShoppingList();
+    else if(state.tab==='shopping-places') html = renderShoppingPlaces();
     else if(state.tab==='stats') html = renderStats();
     else if(state.tab==='trip') html = renderTrip();
     else if(state.tab==='route') html = renderRoute();
