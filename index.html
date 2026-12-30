@@ -32,6 +32,20 @@
 .route-map-link-v16[open] summary:after{content:'−'}
 .route-map-link-v16 a{display:block;margin:2px 0 6px;padding:13px 16px;text-align:center;border-radius:13px;background:#315e4d;color:#fff!important;text-decoration:none;font-weight:750}
 .route-leg-google-v17{display:block;margin:18px 0 8px;padding:15px 12px;border-radius:15px;text-align:center;background:#e5eee7;color:#275b48!important;border:1px solid #a9c5b2;font-weight:750;text-decoration:none;}
+
+/* BotsNami Budget 2027: vierte Kachel im vorhandenen Spartracker-Raster */
+.botsnami-budget-card small{line-height:1.35}
+.botsnami-budget-card b{display:block;margin-bottom:9px;overflow-wrap:anywhere}
+.botsnami-budget-edit{display:block;font-size:12px;font-weight:600;color:#3c352b}
+.botsnami-budget-edit input{display:block;box-sizing:border-box;width:100%;margin-top:5px;padding:8px;border-radius:10px;border:1px solid #b9aea0;background:#fffaf4;color:#302820;font-size:16px}
+.botsnami-budget-help{display:block;margin-top:8px!important;font-size:10px!important;color:#514738!important}
+
+.botsnami-budget-card{align-self:start!important;min-height:0!important}
+.botsnami-budget-details summary{list-style:none;cursor:pointer;outline-offset:3px}
+.botsnami-budget-details summary::-webkit-details-marker{display:none}
+.botsnami-budget-details summary::marker{content:""}
+.botsnami-budget-details summary b{margin-bottom:0}
+.botsnami-budget-details[open] .botsnami-budget-edit{margin-top:12px}
 </style>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -2739,6 +2753,21 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
       rows+='<label>Antje (€)<input inputmode="decimal" type="number" step="0.01" min="0" data-spar-month="'+i+'" data-spar-key="antje" value="'+(m.antje===''?'':escapeAttr(m.antje))+'" placeholder="0,00"></label></div>';
       rows+='<label class="spar-note-label">Notiz<input type="text" data-spar-month="'+i+'" data-spar-key="note" value="'+escapeAttr(m.note||'')+'" placeholder="Optionale Notiz"></label></div>';
     });
+    // Eigenständiges Vor-Ort-Budget: Ausgangsbetrag plus Änderungen an Monatsbeiträgen
+    // seit dem ersten Aufruf. Bestehende Monatsbeträge werden nicht erneut addiert.
+    var monthlyTotal=Math.round((totalDirk+totalAntje)*100)/100;
+    if(!d.onsiteBudget || typeof d.onsiteBudget!=='object' || !isFinite(Number(d.onsiteBudget.referenceTotal))){
+      d.onsiteBudget={base:3242.99,referenceTotal:monthlyTotal,expenseBaselineIds:state.expenses.map(function(e){return String(e.id);})};
+      persistSettings();
+    }
+    if(!Array.isArray(d.onsiteBudget.expenseBaselineIds)){
+      d.onsiteBudget.expenseBaselineIds=state.expenses.map(function(e){return String(e.id);});
+      persistSettings();
+    }
+    var onsiteExpenseTotal=state.expenses.reduce(function(sum,e){
+      return d.onsiteBudget.expenseBaselineIds.indexOf(String(e.id))>=0?sum:sum+sparNum(e.onsiteBudgetEUR);
+    },0);
+    var onsiteBudget=Math.round((sparNum(d.onsiteBudget.base)+monthlyTotal-sparNum(d.onsiteBudget.referenceTotal)-onsiteExpenseTotal)*100)/100;
     var saved=sparNum(d.start)+totalDirk+totalAntje, goal=sparNum(d.goal), left=Math.max(0,goal-saved);
     var progress=goal>0?Math.min(100,saved/goal*100):0;
     var remainingMonths=d.months.filter(function(m){return m.dirk==='' && m.antje==='';}).length;
@@ -2746,7 +2775,7 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
     return '<div class="home-welcome"><div class="home-kicker">REISEBUDGET 2027</div><h2>💰 Unser Spartracker</h2><p>Gemeinsam auf Namibia &amp; Botswana sparen.</p></div>'+
       '<div class="card spar-goal"><div class="spar-fields"><label>Sparziel (€)<input inputmode="decimal" type="number" min="0" step="0.01" data-spar-setting="goal" value="'+escapeAttr(d.goal)+'"></label><label>Startguthaben (€)<input inputmode="decimal" type="number" min="0" step="0.01" data-spar-setting="start" value="'+escapeAttr(d.start)+'"></label></div>'+
       '<div class="spar-total-label">Gesamt gespart</div><div class="spar-total">'+sparEuro(saved)+'</div><div class="progress"><i style="width:'+progress.toFixed(1)+'%"></i></div><div class="spar-summary"><span>'+progress.toFixed(1).replace('.',',')+' % erreicht</span><span>Noch offen: <b>'+sparEuro(left)+'</b></span></div></div>'+
-      '<div class="spar-summary-grid"><div class="card"><small>Dirk eingezahlt</small><b>'+sparEuro(totalDirk)+'</b></div><div class="card"><small>Antje eingezahlt</small><b>'+sparEuro(totalAntje)+'</b></div><div class="card"><small>Ø nötig pro Restmonat</small><b>'+sparEuro(average)+'</b></div></div>'+
+      '<div class="spar-summary-grid"><div class="card"><small>Dirk eingezahlt</small><b>'+sparEuro(totalDirk)+'</b></div><div class="card"><small>Antje eingezahlt</small><b>'+sparEuro(totalAntje)+'</b></div><div class="card"><small>Ø nötig pro Restmonat</small><b>'+sparEuro(average)+'</b></div><div class="card botsnami-budget-card"><details class="botsnami-budget-details"><summary><small>BotsNami Budget 2027 vor Ort</small><b id="botsnami-budget-value">'+sparEuro(onsiteBudget)+'</b></summary><label class="botsnami-budget-edit">Betrag manuell ändern (€)<input id="botsnami-budget-input" type="number" inputmode="decimal" step="0.01" min="0" value="'+onsiteBudget.toFixed(2)+'" aria-label="BotsNami Budget 2027 vor Ort ändern"></label></details></div></div>'+
       '<div class="section-title">Monatliche Einzahlungen</div><p class="spar-hint">Beträge und Notizen lassen sich jederzeit ändern. Änderungen werden mit der App synchronisiert.</p>'+rows+
       '<button class="tool-btn" type="button" id="spar-reset">Spartracker auf Tabellenwerte zurücksetzen</button>';
   }
@@ -3603,6 +3632,18 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
           d[key]=Math.max(0,sparNum(input.value)); persistSettings(); render();
         });
       });
+      var onsiteInput=document.getElementById('botsnami-budget-input');
+      if(onsiteInput) onsiteInput.addEventListener('change',function(){
+        if(onsiteInput.value.trim()==='' || !isFinite(Number(onsiteInput.value)) || Number(onsiteInput.value)<0){
+          showToast('Bitte einen gültigen Betrag eingeben'); render(); return;
+        }
+        var d=getSparData();
+        var currentTotal=d.months.reduce(function(sum,m){return sum+sparNum(m.dirk)+sparNum(m.antje);},0);
+        var wanted=Math.round(Number(onsiteInput.value)*100)/100;
+        var spent=state.expenses.reduce(function(sum,e){return d.onsiteBudget.expenseBaselineIds.indexOf(String(e.id))>=0?sum:sum+sparNum(e.onsiteBudgetEUR);},0);
+        d.onsiteBudget.base=Math.round((wanted-currentTotal+sparNum(d.onsiteBudget.referenceTotal)+spent)*100)/100;
+        persistSettings(); render(); showToast('Vor-Ort-Budget gespeichert');
+      });
       var resetSpar=document.getElementById('spar-reset');
       if(resetSpar) resetSpar.addEventListener('click',function(){
         if(!confirm('Spartracker wirklich auf die ursprünglichen Tabellenwerte zurücksetzen?')) return;
@@ -4356,13 +4397,54 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
     }
   }
 
-  function saveForm(){
+  // Für jede neue Ausgabe wird der EUR-Gegenwert einmalig fixiert.
+  // Der vorhandene Währungsrechner nutzt dieselbe Kursquelle.
+  async function onsiteConversion(amount,currency){
+    if(currency==='EUR') return {eur:Math.round(amount*100)/100,rate:1,rateDate:new Date().toISOString().slice(0,10),rateSource:'EUR'};
+    if(currency!=='NAD' && currency!=='BWP') throw new Error('Unbekannte Währung');
+    var rate=0,rateDate='',source='';
+    try{
+      var resp=await fetch('https://open-rates.currencyfreaks.com/rates?base=EUR',{cache:'no-store'});
+      if(!resp.ok) throw new Error('Kursdienst nicht erreichbar');
+      var json=await resp.json();
+      var rates=json.rates||json;
+      rate=Number(rates[currency]);
+      if(!isFinite(rate)||rate<=0) throw new Error('Kein gültiger Kurs');
+      rateDate=json.date||new Date().toISOString().slice(0,10);
+      source='online';
+      localStorage.setItem('nb2027_currency_rates_v1',JSON.stringify({rates:{NAD:Number(rates.NAD),BWP:Number(rates.BWP)},date:rateDate,savedAt:Date.now()}));
+    }catch(err){
+      var cache=null;
+      try{cache=JSON.parse(localStorage.getItem('nb2027_currency_rates_v1')||'null');}catch(ignore){}
+      rate=cache&&cache.rates?Number(cache.rates[currency]):0;
+      if(!isFinite(rate)||rate<=0) throw new Error('Kein Wechselkurs verfügbar. Bitte online erneut versuchen.');
+      rateDate=cache.date||'unbekannt';source='gespeicherter Kurs';
+      if(!confirm('Aktueller Kurs nicht abrufbar. Gespeicherten Kurs vom '+rateDate+' verwenden?')) throw new Error('Speichern abgebrochen');
+    }
+    return {eur:Math.round(amount/rate*100)/100,rate:rate,rateDate:rateDate,rateSource:source};
+  }
+  var onsiteSaving=false;
+  async function saveForm(){
+    if(onsiteSaving)return;
     var f = state.form;
     if(!f.amount || Number(f.amount) <= 0){
       var amtEl = document.getElementById('f-amount');
       if(amtEl){ amtEl.style.borderColor = 'var(--red)'; amtEl.focus(); }
       return;
     }
+    // Budget-Basis vor dem ersten neuen Ausgaben-Eintrag sichern,
+    // auch wenn der Spartracker noch nicht geöffnet wurde.
+    var spar=getSparData();
+    if(!spar.onsiteBudget || !Array.isArray(spar.onsiteBudget.expenseBaselineIds)){
+      var currentMonthly=spar.months.reduce(function(sum,m){return sum+sparNum(m.dirk)+sparNum(m.antje);},0);
+      if(!spar.onsiteBudget) spar.onsiteBudget={base:3242.99,referenceTotal:currentMonthly};
+      if(!isFinite(Number(spar.onsiteBudget.referenceTotal))) spar.onsiteBudget.referenceTotal=currentMonthly;
+      spar.onsiteBudget.expenseBaselineIds=state.expenses.map(function(e){return String(e.id);});
+      persistSettings();
+    }
+    onsiteSaving=true;
+    var conversion;
+    try{conversion=await onsiteConversion(Number(f.amount),f.currency);}catch(err){onsiteSaving=false;showToast(err.message||'Kurs nicht verfügbar');return;}
     if(state.editingId !== null){
       var exp = state.expenses.find(function(e){return e.id===state.editingId;});
       if(exp){
@@ -4370,6 +4452,7 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
         exp.currency = f.currency; exp.payer = f.payer; exp.date = f.date; exp.type = f.type; exp.receipt = f.receipt || null;
         exp.note = f.note || '';
         exp.paymentStatus = f.paymentStatus || 'unset';
+        exp.onsiteBudgetEUR=conversion.eur; exp.onsiteRate=conversion.rate; exp.onsiteRateDate=conversion.rateDate; exp.onsiteRateSource=conversion.rateSource;
         exp.owedBy = (f.type==='persoenlich' && f.owedBy) ? f.owedBy : '';
       }
       state.editingId = null;
@@ -4380,9 +4463,11 @@ input,select,.tool-btn,.receipt-btn,.wild-btn,.count-box,.receipt-box{
         currency: f.currency, payer: f.payer, date: f.date, type: f.type, receipt: f.receipt || null,
         note: f.note || '',
         paymentStatus: f.paymentStatus || 'unset',
+        onsiteBudgetEUR:conversion.eur, onsiteRate:conversion.rate, onsiteRateDate:conversion.rateDate, onsiteRateSource:conversion.rateSource,
         owedBy: (f.type==='persoenlich' && f.owedBy) ? f.owedBy : ''
       });
     }
+    onsiteSaving=false;
     persist();
     state.form = blankForm();
     state.tab = 'history';
